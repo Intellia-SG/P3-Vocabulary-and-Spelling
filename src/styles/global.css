@@ -911,7 +911,6 @@ svg {
   object-fit: cover;
   object-position: center;
   display: block;
-  animation: gentleSceneMotion 9s ease-in-out infinite;
   transition: transform 0.35s ease;
 }
 
