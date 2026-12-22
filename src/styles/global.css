@@ -2447,3 +2447,83 @@ body {
   border-bottom-color: #059669;
   color: #047857;
 }
+
+/* === Interactive Animated Topic Stage (Step 1 Visuals) === */
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.anim-stage {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+  border: 2px solid #bae6fd;
+  border-bottom: 5px solid #38bdf8;
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.anim-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #0369a1;
+  margin-bottom: 12px;
+}
+
+.anim-twin-row,
+.anim-seesaw,
+.anim-snap-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: gap 0.3s ease;
+}
+
+.anim-snap-row.is-snapped {
+  gap: 4px;
+}
+
+.anim-card {
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 16px;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.anim-card.is-blue { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+.anim-card.is-green { background: #d1fae5; border-color: #6ee7b7; color: #047857; }
+.anim-card.is-amber { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+.anim-card.is-rose { background: #ffe4e6; border-color: #fda4af; color: #be123c; }
+.anim-card.is-teal { background: #ccfbf1; border-color: #5eead4; color: #0f766e; }
+
+.anim-symbol {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0284c7;
+}
+
+.anim-pop {
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-highlight-blue {
+  background: #bae6fd;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.anim-highlight-amber {
+  background: #fde047;
+  padding: 2px 8px;
+  border-radius: 8px;
+  transition: background 0.25s ease;
+}

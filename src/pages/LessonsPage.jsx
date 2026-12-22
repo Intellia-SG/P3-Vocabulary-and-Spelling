@@ -6,6 +6,7 @@ import { VocabLab } from '../labs/VocabLabs';
 import { SubtopicVisual } from '../components/SubtopicVisuals';
 import { SceneImage } from '../components/SceneImage';
 import { InteractiveScene } from '../components/InteractiveScene';
+import { AnimatedTopicStage } from '../components/AnimatedTopicStage';
 import { FeedbackPanel } from '../components/FeedbackPanel';
 import { MasteryBadge } from '../components/MasteryBadge';
 import { AudioButton } from '../components/AudioButton';
@@ -415,6 +416,7 @@ export function LessonsPage({
               </div>
             </div>
           ) : null}
+          <AnimatedTopicStage topicId={lesson.id} soundEnabled={soundEnabled} />
           <InteractiveScene topicId={lesson.id} src={lesson.image} alt={`${lesson.title} interactive scene`} soundEnabled={soundEnabled} />
           <div className="kid-card-band" style={{ background: 'var(--purple-soft)', borderColor: 'var(--purple-border)', marginTop: 14 }}>
             <div className="small-label" style={{ color: 'var(--purple-primary)' }}>✨ Magic Rule</div>
