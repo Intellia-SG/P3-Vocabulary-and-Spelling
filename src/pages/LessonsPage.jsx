@@ -13,12 +13,8 @@ import { Icon } from '../components/Icons';
 import { checkAnswer, shuffleArray } from '../utils/quizLogic';
 import { playAudioById, playSound, stopNarration } from '../utils/sound';
 
-const SHORT_LESSONS = new Set(['completing-sentences', 'writing-messages-notes', 'spelling-punctuation']);
-
-function buildLessonPages(lesson) {
-  if (!lesson) return [];
-  if (SHORT_LESSONS.has(lesson.id)) return ['intro-rules', 'lab-examples-mistakes', 'check-summary'];
-  return ['intro-sec1', 'sec2-lab', 'examples-mistakes', 'check-summary'];
+function buildLessonPages() {
+  return ['story-picture', 'play-try', 'check-summary'];
 }
 
 export function LessonsPage({
@@ -57,18 +53,11 @@ export function LessonsPage({
 
   const pageAudio = useMemo(() => {
     if (!lesson) return null;
-    if (currentView === 'sec2-lab' && sec2) {
+    if (currentView === 'play-try' && sec1) {
       return {
-        id: `lesson-${lesson.id}-sec2`,
-        text: `${sec2.title}. ${sec2.points.map((pt) => `${pt.name}. ${pt.desc}`).join(' ')}`,
+        id: `lesson-${lesson.id}-sec1`,
+        text: `${sec1.title}. ${sec1.points.map((pt) => `${pt.name}. ${pt.desc}`).join(' ')}`,
         label: 'Listen to Rules',
-      };
-    }
-    if (currentView === 'examples-mistakes' || currentView === 'lab-examples-mistakes') {
-      return {
-        id: `lesson-${lesson.id}-mistakes`,
-        text: lesson.mistakes.map((m) => `Avoid: ${m.wrong} Better: ${m.right} Why: ${m.why}`).join(' '),
-        label: 'Listen to Mistakes',
       };
     }
     if (currentView === 'check-summary') {
@@ -83,7 +72,7 @@ export function LessonsPage({
       text: `${lesson.title}. ${lesson.intro} ${lesson.definition}`,
       label: 'Listen to Lesson',
     };
-  }, [lesson, currentView, sec2]);
+  }, [lesson, currentView, sec1]);
 
   useEffect(() => {
     stopNarration();
@@ -103,25 +92,25 @@ export function LessonsPage({
   // === 12 LESSONS CARD GRID VIEW ===
   if (!lesson) {
     return (
-      <section aria-label="Vocabulary & Spelling Lessons">
+      <section aria-label="Word Adventure Map">
         <div className="page-toolbar">
           <div className="page-title-row">
-            <h1>Vocabulary &amp; Spelling Lessons</h1>
+            <h1>🗺️ Word Adventure Map</h1>
             <span className="count-pill">{completedLessons.length} / {LESSONS.length} Completed</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button type="button" className="btn btn-outline btn-sm" onClick={onOpenPractice}>
               <Icon name="compass" size={16} />
-              <span>Practice Sets</span>
+              <span>🎯 Practice</span>
             </button>
             <button type="button" className="btn btn-outline btn-sm" onClick={onOpenChallenge}>
               <Icon name="spark" size={16} />
-              <span>Challenge</span>
+              <span>🎮 Word Games</span>
             </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
               <Icon name="check" size={16} />
-              <span>Exam</span>
+              <span>🏆 Big Quiz</span>
             </button>
           </div>
         </div>
@@ -364,12 +353,35 @@ export function LessonsPage({
         />
       </div>
 
-      <span className="eyebrow is-purple">{lesson.code} · Lesson {lesson.number} · {lesson.title}</span>
+      <span className="eyebrow is-purple">{lesson.code} · Adventure {lesson.number} · {lesson.title}</span>
 
-      {currentView === 'intro-rules' ? (
+      <div className="kid-step-bar" role="tablist" aria-label="Adventure Steps">
+        {[
+          { idx: 0, label: '1. 📖 Story' },
+          { idx: 1, label: '2. 🧩 Play' },
+          { idx: 2, label: '3. ⭐ Quiz' },
+        ].map((step) => (
+          <button
+            key={step.idx}
+            type="button"
+            role="tab"
+            aria-selected={lessonPage === step.idx}
+            className={`kid-step-tab ${lessonPage === step.idx ? 'is-active' : lessonPage > step.idx ? 'is-done' : ''}`}
+            onClick={() => {
+              stopNarration();
+              playSound('tap', soundEnabled);
+              setLessonPage(step.idx);
+            }}
+          >
+            {step.label}
+          </button>
+        ))}
+      </div>
+
+      {currentView === 'story-picture' ? (
         <div style={{ marginTop: 6 }}>
           <h1 className="screen-title" style={{ marginBottom: 4 }}>{lesson.title}</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: 14.5, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 15, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
           {lesson.story ? (
             <div className="story-dialogue-box">
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
@@ -403,87 +415,21 @@ export function LessonsPage({
               </div>
             </div>
           ) : null}
-          {renderIntroHero()}
-          <div className="visual-pair-grid">
+          <InteractiveScene topicId={lesson.id} src={lesson.image} alt={`${lesson.title} interactive scene`} soundEnabled={soundEnabled} />
+          <div className="kid-card-band" style={{ background: 'var(--purple-soft)', borderColor: 'var(--purple-border)', marginTop: 14 }}>
+            <div className="small-label" style={{ color: 'var(--purple-primary)' }}>✨ Magic Rule</div>
+            <p style={{ margin: '4px 0 0', fontWeight: 700, fontSize: 15.5, color: 'var(--text)' }}>{lesson.definition}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {currentView === 'play-try' ? (
+        <div style={{ marginTop: 6 }}>
+          <h1 className="screen-title" style={{ marginBottom: 10 }}>🧩 Play &amp; Try · {lesson.title}</h1>
+          {renderLab('Try It · Interactive Game')}
+          <div style={{ marginTop: 16 }}>
             {renderSection(sec1, true, true, 'sec1')}
-            {renderSection(sec2, true, true, 'sec2')}
           </div>
-        </div>
-      ) : null}
-
-      {currentView === 'lab-examples-mistakes' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 6 }}>Try It & Common Mistakes</h1>
-          {renderLab('Try It Live')}
-          <div style={{ marginTop: 14 }}>{renderMistakes()}</div>
-        </div>
-      ) : null}
-
-      {currentView === 'intro-sec1' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 4 }}>{lesson.title}</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: 14.5, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
-          {lesson.story ? (
-            <div className="story-dialogue-box">
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                <span className="step-chip" style={{ background: '#f59e0b', color: '#fff' }}>
-                  📖 Story Episode · {lesson.story.title}
-                </span>
-                <AudioButton
-                  audioId={`lesson-${lesson.id}-story`}
-                  text={lesson.story.lines.join(' ')}
-                  soundEnabled={soundEnabled}
-                  compact
-                  label="Listen to Story"
-                />
-              </div>
-              <div className="story-bubbles">
-                {lesson.story.lines.map((line, i) => {
-                  const isPip = line.includes('Pip');
-                  const isMei = line.includes('Mei') || line.includes('Maya') || line.includes('Mum');
-                  const avatar = isPip ? '🦉' : isMei ? '👧' : '🧒';
-                  const speaker = isPip ? 'Pip the Owl' : isMei ? 'Mei' : 'Leo';
-                  return (
-                    <div key={i} className="story-bubble">
-                      <div className="story-avatar" aria-hidden="true">{avatar}</div>
-                      <div>
-                        <div className="story-speaker">{speaker}</div>
-                        <p className="story-line-text">{line}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
-          {renderIntroHero()}
-          {renderSection(sec1, true, true, 'sec1')}
-        </div>
-      ) : null}
-
-      {currentView === 'sec2-lab' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 10 }}>{sec2?.title} & Try It</h1>
-          {renderSection(sec2, true, false, 'sec2')}
-          {renderLab('Try It · Interactive Mini-Lab')}
-        </div>
-      ) : null}
-
-      {currentView === 'examples-mistakes' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 10 }}>Model Examples & Common Mistakes</h1>
-          <div className="clue-example-box">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
-              <span className="small-label">Strong Examples</span>
-              <AudioButton audioId={`lesson-${lesson.id}-examples`} text={lesson.examples.join(' ')} soundEnabled={soundEnabled} compact label="Listen to examples" />
-            </div>
-            <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 5, fontWeight: 700, color: 'var(--text)' }}>
-              {lesson.examples.map((ex) => (
-                <li key={ex}>{ex}</li>
-              ))}
-            </ul>
-          </div>
-          {renderMistakes(false)}
         </div>
       ) : null}
 

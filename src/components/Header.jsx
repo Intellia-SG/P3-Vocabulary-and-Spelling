@@ -36,26 +36,26 @@ export function Header({ stage, xp = 0, soundEnabled, onToggleSound, onBack, onH
 
           <button type="button" className={`nav-pill ${stage === 'lessons' ? 'is-active' : ''}`} onClick={() => onGo('lessons')}>
             <Icon name="book" size={16} />
-            <span className="hide-xs">All Lessons</span>
+            <span className="hide-xs">Adventure Map</span>
           </button>
 
           <button type="button" className={`nav-pill ${stage === 'practice' ? 'is-active' : ''}`} onClick={() => onGo('practice')}>
             <Icon name="compass" size={16} />
-            <span className="hide-xs">Exam Practise</span>
+            <span className="hide-xs">Practice</span>
           </button>
 
           <button type="button" className={`nav-pill ${stage === 'challenge' ? 'is-active' : ''}`} onClick={() => onGo('challenge')}>
             <Icon name="spark" size={16} />
-            <span className="hide-xs">Challenge</span>
+            <span className="hide-xs">Word Games</span>
           </button>
 
           <button type="button" className={`nav-pill ${stage === 'quiz' || stage === 'results' ? 'is-active' : ''}`} onClick={() => onGo('quiz')}>
             <Icon name="check" size={16} />
-            <span className="hide-xs">Exam</span>
+            <span className="hide-xs">Big Quiz</span>
           </button>
 
-          <span className="count-pill" style={{ padding: '6px 12px', fontSize: 13 }} title="Earn XP by completing lessons, practice questions & exam!">
-            ⭐ {xp} XP
+          <span className="count-pill" style={{ padding: '6px 12px', fontSize: 13, background: '#fef3c7', color: '#b45309', border: '1.5px solid #fde68a' }} title="Earn stars by completing stories, games & quizzes!">
+            ⭐ {xp} Stars
           </span>
 
           {audio.playing ? (
