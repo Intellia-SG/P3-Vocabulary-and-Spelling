@@ -2295,3 +2295,54 @@ svg {
   color: #1e1b4b;
   line-height: 1.48;
 }
+
+/* === Mobile & Tablet Responsive Polish (360px - 768px) === */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.header-nav .count-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .scene-hotspot {
+    padding: 3px 7px 3px 5px;
+    font-size: 10.5px;
+    gap: 4px;
+    border-width: 1.5px;
+  }
+
+  .hotspot-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .hotspot-caption {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .story-dialogue-box {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .story-bubble {
+    padding: 9px 10px;
+    gap: 9px;
+  }
+
+  .story-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .story-line-text {
+    font-size: 14px;
+  }
+}
