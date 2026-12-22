@@ -5,7 +5,6 @@ import { PRACTICE_WORLDS } from '../data/practiceData';
 import { VocabLab } from '../labs/VocabLabs';
 import { SubtopicVisual } from '../components/SubtopicVisuals';
 import { SceneImage } from '../components/SceneImage';
-import { InteractiveScene } from '../components/InteractiveScene';
 import { AnimatedTopicStage } from '../components/AnimatedTopicStage';
 import { FeedbackPanel } from '../components/FeedbackPanel';
 import { MasteryBadge } from '../components/MasteryBadge';
@@ -384,11 +383,15 @@ export function LessonsPage({
           <h1 className="screen-title" style={{ marginBottom: 4 }}>{lesson.title}</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: 15, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
           {lesson.story ? (
-            <div className="story-dialogue-box">
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                <span className="step-chip" style={{ background: '#f59e0b', color: '#fff' }}>
-                  📖 Story Episode · {lesson.story.title}
-                </span>
+            <div className="story-dialogue-box" style={{ padding: '12px 14px', marginBottom: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div className="story-avatar" aria-hidden="true">🦉</div>
+                  <div>
+                    <div className="story-speaker">Pip’s Story · {lesson.story.title}</div>
+                    <p className="story-line-text" style={{ fontSize: 14.5 }}>{lesson.story.lines[0]}</p>
+                  </div>
+                </div>
                 <AudioButton
                   audioId={`lesson-${lesson.id}-story`}
                   text={lesson.story.lines.join(' ')}
@@ -397,27 +400,9 @@ export function LessonsPage({
                   label="Listen to Story"
                 />
               </div>
-              <div className="story-bubbles">
-                {lesson.story.lines.map((line, i) => {
-                  const isPip = line.includes('Pip');
-                  const isMei = line.includes('Mei') || line.includes('Maya') || line.includes('Mum');
-                  const avatar = isPip ? '🦉' : isMei ? '👧' : '🧒';
-                  const speaker = isPip ? 'Pip the Owl' : isMei ? 'Mei' : 'Leo';
-                  return (
-                    <div key={i} className="story-bubble">
-                      <div className="story-avatar" aria-hidden="true">{avatar}</div>
-                      <div>
-                        <div className="story-speaker">{speaker}</div>
-                        <p className="story-line-text">{line}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           ) : null}
           <AnimatedTopicStage topicId={lesson.id} soundEnabled={soundEnabled} />
-          <InteractiveScene topicId={lesson.id} src={lesson.image} alt={`${lesson.title} interactive scene`} soundEnabled={soundEnabled} />
           <div className="kid-card-band" style={{ background: 'var(--purple-soft)', borderColor: 'var(--purple-border)', marginTop: 14 }}>
             <div className="small-label" style={{ color: 'var(--purple-primary)' }}>✨ Magic Rule</div>
             <p style={{ margin: '4px 0 0', fontWeight: 700, fontSize: 15.5, color: 'var(--text)' }}>{lesson.definition}</p>
