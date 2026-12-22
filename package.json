@@ -1,0 +1,24 @@
+{
+  "name": "p3-english-vocabulary-spelling",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vocabulary Explorer — Module B: 12 interactive Primary 3 English vocabulary and spelling lessons (V-01 to V-12), 12 practice sets (60 unique questions), interactive word & block puzzle simulations, ElevenLabs voice narration, scored exam, and bonus word-craft task.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^5.1.0",
+    "@fontsource/nunito": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

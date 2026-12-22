@@ -1,0 +1,54 @@
+:root {
+  /* Intellia360 Explorer Visual Tokens */
+  --bg-page-top: #eeeafe;
+  --bg-page-mid: #f7f8fc;
+  --bg-page-end: #eef7f6;
+
+  --purple-deep: #2e1065;
+  --purple-dark: #4c1d95;
+  --purple-primary: #6d28d9;
+  --purple-bright: #7c3aed;
+  --purple-soft: #f1edff;
+  --purple-border: #d8cffe;
+
+  --teal: #0f766e;
+  --teal-soft: #e6f7f5;
+  --blue: #1d4ed8;
+  --blue-soft: #eaf1ff;
+  --amber: #b45309;
+  --amber-soft: #fff7e6;
+  --rose: #be185d;
+  --rose-soft: #fdf0f6;
+  --emerald: #15803d;
+  --emerald-soft: #e8f8ee;
+
+  --surface: #ffffff;
+  --surface-warm: #fffbf0;
+  --surface-muted: #f3f4f8;
+  --text: #1e1b4b;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-warm: #f2e4c7;
+
+  --color-success: #15803d;
+  --color-success-soft: #e8f8ee;
+  --color-retry: #b45309;
+  --color-retry-soft: #fef3e2;
+
+  --font-body: 'Andika', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Nunito', 'Andika', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(30, 27, 75, 0.06);
+  --shadow-card: 0 12px 36px rgba(46, 16, 101, 0.09);
+  --shadow-cta: 0 10px 24px rgba(109, 40, 217, 0.34);
+  --shadow-focus: 0 0 0 3px #fbbf24, 0 0 0 6px #6d28d9;
+  --ease-ui: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 1100px;
+}
