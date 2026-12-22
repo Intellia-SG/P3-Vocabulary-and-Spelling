@@ -148,6 +148,17 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
       if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
         currentAudio = null;
         emit({ playing: false, loading: false, url: null });
+        if (err.name === 'NotAllowedError' && typeof window !== 'undefined') {
+          const resumeOnce = () => {
+            window.removeEventListener('pointerdown', resumeOnce, true);
+            window.removeEventListener('keydown', resumeOnce, true);
+            if (token === playbackToken) {
+              playAudioFile(resolvedUrl, fallbackText, true, tag);
+            }
+          };
+          window.addEventListener('pointerdown', resumeOnce, { once: true, capture: true });
+          window.addEventListener('keydown', resumeOnce, { once: true, capture: true });
+        }
         return;
       }
       failToFallback();

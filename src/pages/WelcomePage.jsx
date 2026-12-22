@@ -62,7 +62,6 @@ export function WelcomePage({ soundEnabled, hasSavedProgress, onStart, onReset }
                 audioId="welcome-pip"
                 text={MODULE_META.tagline}
                 soundEnabled={soundEnabled}
-                compact
                 label="Listen to Pip"
                 stopLabel="Stop Pip"
               />
