@@ -1,73 +1,52 @@
 import { useEffect, useState } from 'react';
-import { MODULE_META } from '../data/moduleMeta';
 import { Icon } from './Icons';
-import { IntelliaLogo } from './IntelliaLogo';
 import { stopNarration, subscribeAudioState } from '../utils/sound';
 
-export function Header({ stage, xp = 0, soundEnabled, onToggleSound, onBack, onHome, onGo }) {
+export function Header({ stage, xp = 0, soundEnabled, onToggleSound, onHome, onGo }) {
   const [audio, setAudio] = useState({ playing: false, url: null });
   useEffect(() => subscribeAudioState(setAudio), []);
 
-  const isWelcome = stage === 'welcome';
-
   return (
-    <header className="app-header">
-      <div className="header-inner">
-        <button type="button" className="brand-mark" onClick={onHome} aria-label="Return to Home">
-          <IntelliaLogo height={40} />
-          <span style={{ borderLeft: '1.5px solid #e2e0f0', paddingLeft: 10 }}>
-            <div className="brand-title">English</div>
-            <div className="brand-sub">{MODULE_META.eyebrow}</div>
+    <header className="theater-header">
+      <div className="theater-header-inner">
+        <button type="button" className="theater-brand" onClick={onHome} aria-label="Return to Home">
+          <span className="theater-brand-icon" aria-hidden="true">🦉</span>
+          <span>
+            <strong className="theater-brand-title">Word Theater</strong>
+            <span className="theater-brand-sub">Primary 3 · Vocabulary</span>
           </span>
         </button>
 
-        <nav className="header-nav" aria-label="Main navigation">
-          {!isWelcome ? (
-            <button type="button" className="nav-pill" onClick={onBack}>
-              <Icon name="back" size={16} />
-              <span className="hide-xs">Back</span>
-            </button>
-          ) : null}
-
-          <button type="button" className={`nav-pill ${stage === 'welcome' ? 'is-active' : ''}`} onClick={onHome}>
-            <Icon name="home" size={16} />
-            <span className="hide-xs">Home</span>
+        <nav className="theater-nav" aria-label="Main navigation">
+          <button type="button" className={`theater-nav-btn ${stage === 'lessons' ? 'is-active' : ''}`} onClick={() => onGo('lessons')}>
+            🗺️ <span className="hide-xs">Chapters</span>
+          </button>
+          <button type="button" className={`theater-nav-btn ${stage === 'practice' ? 'is-active' : ''}`} onClick={() => onGo('practice')}>
+            🎯 <span className="hide-xs">Practice</span>
+          </button>
+          <button type="button" className={`theater-nav-btn ${stage === 'challenge' ? 'is-active' : ''}`} onClick={() => onGo('challenge')}>
+            🎮 <span className="hide-xs">Games</span>
+          </button>
+          <button type="button" className={`theater-nav-btn ${stage === 'quiz' || stage === 'results' ? 'is-active' : ''}`} onClick={() => onGo('quiz')}>
+            🏆 <span className="hide-xs">Quiz</span>
           </button>
 
-          <button type="button" className={`nav-pill ${stage === 'lessons' ? 'is-active' : ''}`} onClick={() => onGo('lessons')}>
-            <Icon name="book" size={16} />
-            <span className="hide-xs">Adventure Map</span>
-          </button>
-
-          <button type="button" className={`nav-pill ${stage === 'practice' ? 'is-active' : ''}`} onClick={() => onGo('practice')}>
-            <Icon name="compass" size={16} />
-            <span className="hide-xs">Practice</span>
-          </button>
-
-          <button type="button" className={`nav-pill ${stage === 'challenge' ? 'is-active' : ''}`} onClick={() => onGo('challenge')}>
-            <Icon name="spark" size={16} />
-            <span className="hide-xs">Word Games</span>
-          </button>
-
-          <button type="button" className={`nav-pill ${stage === 'quiz' || stage === 'results' ? 'is-active' : ''}`} onClick={() => onGo('quiz')}>
-            <Icon name="check" size={16} />
-            <span className="hide-xs">Big Quiz</span>
-          </button>
-
-          <span className="count-pill" style={{ padding: '6px 12px', fontSize: 13, background: '#fef3c7', color: '#b45309', border: '1.5px solid #fde68a' }} title="Earn stars by completing stories, games & quizzes!">
-            ⭐ {xp} Stars
-          </span>
+          <span className="theater-stars-pill" title="Stars earned">⭐ {xp}</span>
 
           {audio.playing ? (
-            <button type="button" className="nav-pill is-stop" onClick={() => stopNarration()}>
+            <button type="button" className="theater-nav-btn is-stop" onClick={() => stopNarration()}>
               <Icon name="stop" size={14} />
               <span className="hide-xs">Stop</span>
             </button>
           ) : null}
 
-          <button type="button" className="nav-pill" onClick={onToggleSound} aria-pressed={soundEnabled}>
-            <Icon name={soundEnabled ? 'sound-on' : 'sound-off'} size={16} />
-            <span className="hide-xs">{soundEnabled ? 'Sound On' : 'Muted'}</span>
+          <button
+            type="button"
+            className={`theater-nav-btn ${soundEnabled ? 'is-sound-on' : ''}`}
+            onClick={onToggleSound}
+            aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
+          >
+            <Icon name={soundEnabled ? 'soundOn' : 'soundOff'} size={16} />
           </button>
         </nav>
       </div>

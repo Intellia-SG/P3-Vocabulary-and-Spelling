@@ -13,6 +13,21 @@ import { Icon } from '../components/Icons';
 import { checkAnswer, shuffleArray } from '../utils/quizLogic';
 import { playAudioById, playSound, stopNarration } from '../utils/sound';
 
+const CHAPTER_EMOJIS = {
+  'synonyms-antonyms': '⚖️',
+  'homophones-confused': '🔊',
+  'compound-words': '🧲',
+  'prefixes-suffixes': '🚂',
+  'word-families-roots': '🌳',
+  'contractions-expanded': '⚡',
+  'contextual-vocabulary': '🔍',
+  'emotions-actions-personalities': '🎭',
+  'descriptive-words-expressions': '🎨',
+  'commonly-misspelled': '🐀',
+  'idioms-expressions': '🍰',
+  'everyday-vocabulary': '🚌',
+};
+
 function buildLessonPages() {
   return ['story-picture', 'play-try', 'check-summary'];
 }
@@ -137,7 +152,7 @@ export function LessonsPage({
           ))}
         </div>
 
-        <div className="lessons-grid">
+        <div className="chapter-grid">
           {LESSONS.map((l, idx) => {
             const topicMeta = CORE_TOPICS[idx];
             if (phaseFilter !== 'ALL' && topicMeta?.phase !== phaseFilter) return null;
@@ -146,59 +161,39 @@ export function LessonsPage({
             const solvedInWorld = world ? world.questions.filter((q) => solvedPracticeIds.includes(q.id)).length : 0;
             const totalInWorld = world ? world.questions.length : 5;
             const done = completedLessons.includes(l.id);
-            const pct = Math.round(((done ? 1 : 0) * 0.4 + (solvedInWorld / totalInWorld) * 0.6) * 100);
+            const emoji = CHAPTER_EMOJIS[l.id] || '✨';
 
             return (
-              <article
+              <button
                 key={l.id}
-                className="explorer-card"
+                type="button"
+                className="chapter-tile"
                 style={{ '--card-accent': theme.accent }}
+                onClick={() => onSelectLessonIdx(idx)}
+                aria-label={`Open Chapter ${l.number}: ${l.title}`}
               >
-                <button
-                  type="button"
-                  className="explorer-card-main"
-                  onClick={() => onSelectLessonIdx(idx)}
-                  aria-label={`Open ${l.code} Lesson ${l.number}: ${l.title}`}
-                >
-                  <div className="explorer-media">
-                    <SceneImage src={topicMeta?.image || l.image} alt={`${l.title} illustration`} />
-                    <span className="card-lesson-badge">{done ? '✓ ' : ''}{l.code} · Lesson {l.number}</span>
-                    <span className="card-skill-pill">{topicMeta?.skillPill}</span>
-                  </div>
-
-                  <div className="explorer-body">
-                    <div className="explorer-title">
-                      <Icon name={topicMeta?.icon || 'book'} size={18} />
-                      <span>{l.title}</span>
-                    </div>
-                    <p className="explorer-sub">{l.subtitle}</p>
-                  </div>
-                </button>
-
-                <div className="explorer-foot explorer-foot-bar">
-                  <span style={{ color: 'var(--text-muted)' }}>Practise: {solvedInWorld}/{totalInWorld}</span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <AudioButton
-                      audioId={`lesson-${l.id}-card`}
-                      text={`Lesson ${l.number}: ${l.title}. ${l.subtitle}`}
-                      soundEnabled={soundEnabled}
-                      compact
-                      label={`Listen to Lesson ${l.number}: ${l.title}`}
-                    />
-                    <button
-                      type="button"
-                      className="explorer-open-btn"
-                      onClick={() => onSelectLessonIdx(idx)}
-                    >
-                      Open Lesson →
-                    </button>
-                  </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                  <span style={{ fontSize: 32, lineHeight: 1 }} aria-hidden="true">{emoji}</span>
+                  <span
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 900,
+                      padding: '4px 10px',
+                      borderRadius: 999,
+                      background: done ? '#d1fae5' : theme.bg,
+                      color: done ? '#047857' : theme.accent,
+                    }}
+                  >
+                    {done ? '⭐ Done' : `Chapter ${l.number}`}
+                  </span>
                 </div>
-
-                <div className="explorer-progress">
-                  <div className="explorer-progress-fill" style={{ width: `${pct}%` }} />
+                <strong style={{ fontSize: 17, color: '#0f172a', lineHeight: 1.25 }}>{l.title}</strong>
+                <span style={{ fontSize: 13.5, color: '#64748b', fontWeight: 700, lineHeight: 1.4 }}>{l.subtitle}</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginTop: 'auto', paddingTop: 6 }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: '#64748b' }}>🎯 {solvedInWorld}/{totalInWorld}</span>
+                  <span style={{ fontSize: 13, fontWeight: 900, color: theme.accent }}>Watch &amp; Play →</span>
                 </div>
-              </article>
+              </button>
             );
           })}
         </div>
@@ -337,12 +332,18 @@ export function LessonsPage({
   );
 
   return (
-    <section className="panel-card" aria-label={`Lesson ${lesson.number}: ${lesson.title}`}>
+    <section className="theater-screen" aria-label={`Chapter ${lesson.number}: ${lesson.title}`}>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
         <button type="button" className="btn btn-outline btn-sm" onClick={() => onSelectLessonIdx(null)}>
           <Icon name="back" size={16} />
-          <span>All Lesson Cards</span>
+          <span>All Chapters</span>
         </button>
+
+        <div className="theater-dots" aria-label={`Scene ${lessonPage + 1} of ${totalPages}`}>
+          {pageFlow.map((_, i) => (
+            <span key={i} className={`theater-dot ${lessonPage === i ? 'is-active' : lessonPage > i ? 'is-done' : ''}`} />
+          ))}
+        </div>
 
         <AudioButton
           audioId={pageAudio.id}
@@ -353,13 +354,13 @@ export function LessonsPage({
         />
       </div>
 
-      <span className="eyebrow is-purple">{lesson.code} · Adventure {lesson.number} · {lesson.title}</span>
+      <span className="eyebrow is-purple">{CHAPTER_EMOJIS[lesson.id] || '✨'} Chapter {lesson.number} · {lesson.title}</span>
 
-      <div className="kid-step-bar" role="tablist" aria-label="Adventure Steps">
+      <div className="kid-step-bar" role="tablist" aria-label="Chapter Steps">
         {[
-          { idx: 0, label: '1. 📖 Story' },
+          { idx: 0, label: '1. 🎬 Watch' },
           { idx: 1, label: '2. 🧩 Play' },
-          { idx: 2, label: '3. ⭐ Quiz' },
+          { idx: 2, label: '3. ⭐ Stars' },
         ].map((step) => (
           <button
             key={step.idx}
@@ -538,8 +539,8 @@ export function LessonsPage({
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: 15, marginBottom: 20 }}>
               {nextLesson
-                ? `Ready for the next lesson: Lesson ${nextLesson.number} — ${nextLesson.title}?`
-                : 'You finished all 12 writing lessons! Ready for Exam Practise?'}
+                ? `Ready for Chapter ${nextLesson.number}: ${nextLesson.title}?`
+                : 'You finished all 12 chapters! Ready for Practice?'}
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
@@ -552,7 +553,7 @@ export function LessonsPage({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                All Lessons
+                All Chapters
               </button>
               <button
                 type="button"
@@ -565,7 +566,7 @@ export function LessonsPage({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                <span>{nextLesson ? `Start Lesson ${nextLesson.number} →` : 'Go to Exam Practise →'}</span>
+                <span>{nextLesson ? `Start Chapter ${nextLesson.number} →` : 'Go to Practice →'}</span>
               </button>
             </div>
           </div>
