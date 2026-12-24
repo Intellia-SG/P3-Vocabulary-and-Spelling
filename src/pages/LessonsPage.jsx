@@ -107,11 +107,11 @@ export function LessonsPage({
   // === 12 LESSONS CARD GRID VIEW ===
   if (!lesson) {
     return (
-      <section aria-label="Word Adventure Map">
+      <section aria-label="Word Treasure Island Map">
         <div className="page-toolbar">
           <div className="page-title-row">
-            <h1>🗺️ Word Adventure Map</h1>
-            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Completed</span>
+            <h1>🏝️ Word Treasure Map</h1>
+            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Islands Cleared</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -125,14 +125,14 @@ export function LessonsPage({
             </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
               <Icon name="check" size={16} />
-              <span>🏆 Big Quiz</span>
+              <span>🏆 Treasure Quiz</span>
             </button>
           </div>
         </div>
 
         <div className="lab-pill-row" style={{ marginBottom: 16 }}>
           {[
-            { id: 'ALL', label: '✨ All 12 Skills' },
+            { id: 'ALL', label: '🏝️ All 12 Islands' },
             { id: 'Word Meaning', label: '🔍 Word Meaning' },
             { id: 'Word Building', label: '🧱 Word Building' },
             { id: 'Word Choice', label: '🎨 Word Choice' },
@@ -152,50 +152,48 @@ export function LessonsPage({
           ))}
         </div>
 
-        <div className="chapter-grid">
-          {LESSONS.map((l, idx) => {
-            const topicMeta = CORE_TOPICS[idx];
-            if (phaseFilter !== 'ALL' && topicMeta?.phase !== phaseFilter) return null;
-            const theme = CARD_THEMES[idx % CARD_THEMES.length];
-            const world = PRACTICE_WORLDS.find((w) => w.topicId === l.id);
-            const solvedInWorld = world ? world.questions.filter((q) => solvedPracticeIds.includes(q.id)).length : 0;
-            const totalInWorld = world ? world.questions.length : 5;
-            const done = completedLessons.includes(l.id);
-            const emoji = CHAPTER_EMOJIS[l.id] || '✨';
+        <div className="island-map-canvas">
+          <div className="island-path-list">
+            {LESSONS.map((l, idx) => {
+              const topicMeta = CORE_TOPICS[idx];
+              if (phaseFilter !== 'ALL' && topicMeta?.phase !== phaseFilter) return null;
+              const theme = CARD_THEMES[idx % CARD_THEMES.length];
+              const world = PRACTICE_WORLDS.find((w) => w.topicId === l.id);
+              const solvedInWorld = world ? world.questions.filter((q) => solvedPracticeIds.includes(q.id)).length : 0;
+              const totalInWorld = world ? world.questions.length : 5;
+              const done = completedLessons.includes(l.id);
+              const firstUndoneIdx = LESSONS.findIndex((x) => !completedLessons.includes(x.id));
+              const isCurrent = idx === (firstUndoneIdx === -1 ? 0 : firstUndoneIdx);
+              const emoji = CHAPTER_EMOJIS[l.id] || '✨';
+              const alignClass = idx % 3 === 1 ? 'is-right' : idx % 3 === 2 ? 'is-center' : '';
 
-            return (
-              <button
-                key={l.id}
-                type="button"
-                className="chapter-tile"
-                style={{ '--card-accent': theme.accent }}
-                onClick={() => onSelectLessonIdx(idx)}
-                aria-label={`Open Chapter ${l.number}: ${l.title}`}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                  <span style={{ fontSize: 32, lineHeight: 1 }} aria-hidden="true">{emoji}</span>
-                  <span
-                    style={{
-                      fontSize: 12,
-                      fontWeight: 900,
-                      padding: '4px 10px',
-                      borderRadius: 999,
-                      background: done ? '#d1fae5' : theme.bg,
-                      color: done ? '#047857' : theme.accent,
-                    }}
+              return (
+                <div key={l.id} className={`island-row ${alignClass}`}>
+                  <button
+                    type="button"
+                    className={`island-node ${done ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}`}
+                    style={{ '--card-accent': theme.accent }}
+                    onClick={() => onSelectLessonIdx(idx)}
+                    aria-label={`Open Island ${l.number}: ${l.title}`}
                   >
-                    {done ? '⭐ Done' : `Chapter ${l.number}`}
-                  </span>
+                    <div className="island-emblem" aria-hidden="true">{emoji}</div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                        <span style={{ fontSize: 11.5, fontWeight: 900, textTransform: 'uppercase', color: done ? '#059669' : theme.accent }}>
+                          {isCurrent ? '🦉 Pip is here · ' : ''}Island {l.number}
+                        </span>
+                        <span style={{ fontSize: 12, fontWeight: 900, color: done ? '#059669' : '#64748b' }}>
+                          {done ? '⭐ Cleared' : `🎯 ${solvedInWorld}/${totalInWorld}`}
+                        </span>
+                      </div>
+                      <strong style={{ display: 'block', fontSize: 16.5, color: '#0f172a', marginTop: 2 }}>{l.title}</strong>
+                      <span style={{ display: 'block', fontSize: 13, color: '#64748b', fontWeight: 700, marginTop: 2 }}>{l.subtitle}</span>
+                    </div>
+                  </button>
                 </div>
-                <strong style={{ fontSize: 17, color: '#0f172a', lineHeight: 1.25 }}>{l.title}</strong>
-                <span style={{ fontSize: 13.5, color: '#64748b', fontWeight: 700, lineHeight: 1.4 }}>{l.subtitle}</span>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginTop: 'auto', paddingTop: 6 }}>
-                  <span style={{ fontSize: 12, fontWeight: 800, color: '#64748b' }}>🎯 {solvedInWorld}/{totalInWorld}</span>
-                  <span style={{ fontSize: 13, fontWeight: 900, color: theme.accent }}>Watch &amp; Play →</span>
-                </div>
-              </button>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
     );
