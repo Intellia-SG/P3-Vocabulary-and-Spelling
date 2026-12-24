@@ -1,101 +1,111 @@
 import { useState } from 'react';
-import { SceneImage } from '../components/SceneImage';
+import { playSound } from '../utils/sound';
 
-/* Reusable interactive pill-choice lab helper */
-function PillChoiceLab({ prompt, items, successMsg }) {
-  const [picked, setPicked] = useState({});
-  const allDone = items.every((it) => picked[it.id] === it.answer);
+/* 1. V-01 Word Magnet Sorter (Same vs Opposite) */
+function SynonymAntonymLab() {
+  const cards = [
+    { id: 'c1', word: 'glad (for happy)', bucket: 'same' },
+    { id: 'c2', word: 'tiny (for giant)', bucket: 'opp' },
+    { id: 'c3', word: 'cautious (for careful)', bucket: 'same' },
+    { id: 'c4', word: 'selfish (for generous)', bucket: 'opp' },
+  ];
+  const [idx, setIdx] = useState(0);
+  const [msg, setMsg] = useState(null);
+  const done = idx >= cards.length;
+  const cur = cards[idx];
+
+  const sortTo = (bucket) => {
+    if (!cur) return;
+    if (cur.bucket === bucket) {
+      playSound(idx === cards.length - 1 ? 'celebrate' : 'correct', true);
+      setMsg({ ok: true, text: `✓ Nice! "${cur.word}" goes in ${bucket === 'same' ? 'SAME (=)' : 'OPPOSITE (↔)'}!` });
+      setIdx((i) => i + 1);
+    } else {
+      playSound('retry', true);
+      setMsg({ ok: false, text: '↻ Oops! Think: do those two words mean the same or the opposite?' });
+    }
+  };
 
   return (
     <div>
-      <p className="small-label">{prompt}</p>
-      <div style={{ display: 'grid', gap: 10, marginTop: 10 }}>
-        {items.map((it) => {
-          const val = picked[it.id];
-          const ok = val === it.answer;
-          return (
-            <div
-              key={it.id}
-              style={{
-                background: '#fff',
-                border: '1.5px solid #e2e8f0',
-                borderRadius: 12,
-                padding: '10px 12px',
-              }}
-            >
-              <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 8 }}>{it.stem}</div>
-              <div className="lab-pill-row" style={{ marginTop: 0 }}>
-                {it.options.map((opt) => {
-                  const active = val === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      className={`word-tile ${active ? (ok ? 'is-placed' : '') : ''}`}
-                      style={
-                        active && !ok
-                          ? { borderColor: '#d97706', background: '#fffbeb', color: '#b45309' }
-                          : active && ok
-                            ? { borderColor: '#059669', background: '#ecfdf5', color: '#047857' }
-                            : undefined
-                      }
-                      onClick={() => setPicked((p) => ({ ...p, [it.id]: opt }))}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-              {val && !ok ? (
-                <div className="small-label" style={{ color: '#b45309', marginTop: 6 }}>
-                  ↻ Try another option — {it.hint}
-                </div>
-              ) : null}
-              {ok ? (
-                <div className="small-label" style={{ color: '#047857', marginTop: 6 }}>
-                  ✓ {it.okNote}
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
-      {allDone ? <div className="exam-callout is-correct" style={{ marginTop: 12 }}>✓ {successMsg}</div> : null}
+      <p className="small-label">Sort each word card into the right magnet bucket ({Math.min(idx, cards.length)}/{cards.length}):</p>
+      {!done ? (
+        <div style={{ textAlign: 'center', margin: '12px 0' }}>
+          <div className="anim-card is-amber anim-pop" style={{ display: 'inline-block', fontSize: 18 }}>
+            🏷️ {cur.word}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
+            <button type="button" className="btn btn-primary" onClick={() => sortTo('same')}>
+              = SAME (Synonym)
+            </button>
+            <button type="button" className="btn btn-teal" onClick={() => sortTo('opp')}>
+              ↔ OPPOSITE (Antonym)
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>
+          🎉 All 4 cards sorted! You know Synonyms (=) and Antonyms (↔)!
+        </div>
+      )}
+      {msg && !done ? <div className={`exam-callout ${msg.ok ? 'is-correct' : 'is-retry'}`} style={{ marginTop: 8 }}>{msg.text}</div> : null}
     </div>
   );
 }
 
-/* 1. V-01 Synonym & Antonym Seesaw Block Sorter */
-function SynonymAntonymLab() {
-  return (
-    <PillChoiceLab
-      prompt="Sort and match the Primary 3 synonym or antonym block for each word:"
-      items={[
-        { id: 'sa1', stem: 'SYNONYM (= same) for "cautious":', options: ['careful', 'reckless', 'clumsy'], answer: 'careful', hint: 'Synonym means same meaning.', okNote: 'cautious = careful!' },
-        { id: 'sa2', stem: 'ANTONYM (↔ opposite) for "generous":', options: ['selfish', 'kind', 'polite'], answer: 'selfish', hint: 'Opposite of willing to share.', okNote: 'generous ↔ selfish!' },
-        { id: 'sa3', stem: 'SYNONYM (= same) for "magnificent":', options: ['splendid', 'ordinary', 'tiny'], answer: 'splendid', hint: 'Both mean grand and wonderful.', okNote: 'magnificent = splendid!' },
-      ]}
-      successMsg="Awesome! You balanced every synonym and antonym block!"
-    />
-  );
-}
-
-/* 2. V-02 Homophones & Confused Words */
+/* 2. V-02 Tap-to-Fill Story Slots (Homophones) */
 function HomophonePickLab() {
+  const [slot1, setSlot1] = useState(null);
+  const [slot2, setSlot2] = useState(null);
+  const [activeSlot, setActiveSlot] = useState(1);
+  const bank = ['see', 'sea', 'hear', 'here'];
+
+  const pickWord = (w) => {
+    playSound('tap', true);
+    if (activeSlot === 1) {
+      setSlot1(w);
+      setActiveSlot(2);
+    } else {
+      setSlot2(w);
+    }
+  };
+
+  const bothFilled = slot1 && slot2;
+  const isPerfect = slot1 === 'see' && slot2 === 'sea';
+
   return (
-    <PillChoiceLab
-      prompt="Tap the right sound-alike word block to complete each sentence:"
-      items={[
-        { id: 'hm1', stem: '1. We bought envelopes and pens at the ___ shop.', options: ['stationery', 'stationary'], answer: 'stationery', hint: '"e" for envelopes!', okNote: 'stationery = paper & pens!' },
-        { id: 'hm2', stem: '2. They hung ___ raincoats neatly over ___.', options: ['their / there', "they're / their", 'there / their'], answer: 'their / there', hint: 'Belonging = their; place = there.', okNote: 'their (belongs to them) / there (place)!' },
-        { id: 'hm3', stem: '3. Tell me ___ we are having a picnic today.', options: ['whether', 'weather'], answer: 'whether', hint: 'Choosing between yes or no.', okNote: 'whether = choice!' },
-      ]}
-      successMsg="Spot on! Sound-alike words cannot trick you!"
-    />
+    <div>
+      <p className="small-label">Tap a blank slot in the story, then tap the matching sound-alike word:</p>
+      <div className="tile-drop-line" style={{ marginTop: 10, fontSize: 17, fontWeight: 800, justifyContent: 'center' }}>
+        <span>“I can</span>
+        <button type="button" className={`word-tile ${activeSlot === 1 ? 'is-placed' : ''}`} onClick={() => setActiveSlot(1)}>
+          {slot1 || '___ (1)'}
+        </button>
+        <span>a sailboat on the blue</span>
+        <button type="button" className={`word-tile ${activeSlot === 2 ? 'is-placed' : ''}`} onClick={() => setActiveSlot(2)}>
+          {slot2 || '___ (2)'}
+        </button>
+        <span>!”</span>
+      </div>
+      <div className="tile-bank" style={{ marginTop: 10, justifyContent: 'center' }}>
+        {bank.map((w) => (
+          <button key={w} type="button" className="word-tile" onClick={() => pickWord(w)}>
+            {w}
+          </button>
+        ))}
+      </div>
+      {bothFilled ? (
+        isPerfect ? (
+          <div className="exam-callout is-correct" style={{ marginTop: 10 }}>✓ Perfect! You SEE with eyes, and boats sail on the SEA!</div>
+        ) : (
+          <div className="exam-callout is-retry" style={{ marginTop: 10 }}>↻ Check again! Slot 1 = eyes (see), Slot 2 = ocean (sea).</div>
+        )
+      ) : null}
+    </div>
   );
 }
 
-/* 3. V-03 Interactive Compound Word Block Snapper */
+/* 3. V-03 Compound Word Block Snapper */
 function CompoundBuilderLab() {
   const leftBlocks = ['sun', 'rain', 'note', 'butter'];
   const rightBlocks = ['fly', 'book', 'flower', 'coat'];
@@ -116,12 +126,14 @@ function CompoundBuilderLab() {
     const key = `${l}+${r}`;
     if (validMap[key]) {
       const word = validMap[key];
+      playSound('correct', true);
       if (!solved.includes(word)) setSolved((p) => [...p, word]);
       setFeedback({ ok: true, msg: `✓ Snapped! ${l} + ${r} = ${word}` });
       setSelLeft(null);
       setSelRight(null);
     } else {
-      setFeedback({ ok: false, msg: `↻ "${l}${r}" is not a target compound word — try another pair!` });
+      playSound('retry', true);
+      setFeedback({ ok: false, msg: `↻ "${l}${r}" doesn't snap — try another pair!` });
       setSelLeft(null);
       setSelRight(null);
     }
@@ -129,10 +141,10 @@ function CompoundBuilderLab() {
 
   return (
     <div>
-      <p className="small-label">Block Game: Tap one Left Block and one Right Block to snap 4 compound words!</p>
+      <p className="small-label">Block Snapper: Tap 1 Left Block + 1 Right Block to build 4 compound words ({solved.length}/4):</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 10 }}>
-        <div style={{ background: '#fff', border: '1.5px solid #ddd6fe', borderRadius: 12, padding: 10 }}>
-          <div className="small-label" style={{ color: '#6d28d9', marginBottom: 6 }}>1. Left Blocks</div>
+        <div style={{ background: '#fff', border: '1.5px solid #bae6fd', borderRadius: 12, padding: 10 }}>
+          <div className="small-label" style={{ color: '#0369a1', marginBottom: 6 }}>1. Left Blocks</div>
           <div className="tile-bank" style={{ marginTop: 0 }}>
             {leftBlocks.map((w) => (
               <button
@@ -140,6 +152,7 @@ function CompoundBuilderLab() {
                 type="button"
                 className={`word-tile ${selLeft === w ? 'is-placed' : ''}`}
                 onClick={() => {
+                  playSound('tap', true);
                   setSelLeft(w);
                   setFeedback(null);
                   if (selRight) trySnap(w, selRight);
@@ -159,6 +172,7 @@ function CompoundBuilderLab() {
                 type="button"
                 className={`word-tile ${selRight === w ? 'is-placed' : ''}`}
                 onClick={() => {
+                  playSound('tap', true);
                   setSelRight(w);
                   setFeedback(null);
                   if (selLeft) trySnap(selLeft, w);
@@ -170,7 +184,6 @@ function CompoundBuilderLab() {
           </div>
         </div>
       </div>
-
       {solved.length > 0 ? (
         <div className="tile-drop-line" style={{ marginTop: 10 }}>
           {solved.map((w) => (
@@ -180,129 +193,283 @@ function CompoundBuilderLab() {
           ))}
         </div>
       ) : null}
+      {feedback ? <div className={`exam-callout ${feedback.ok ? 'is-correct' : 'is-retry'}`} style={{ marginTop: 10 }}>{feedback.msg}</div> : null}
+    </div>
+  );
+}
 
-      {feedback ? (
-        <div className={`exam-callout ${feedback.ok ? 'is-correct' : 'is-retry'}`} style={{ marginTop: 10 }}>
-          {feedback.msg}
+/* 4. V-04 Word Train Builder (Prefixes & Suffixes) */
+function AffixMakerLab() {
+  const targets = [
+    { clue: 'Make a word meaning "NOT possible"', root: 'possible', part: 'im-', pos: 'front', result: 'impossible' },
+    { clue: 'Make a word meaning "spell WRONGLY"', root: 'spell', part: 'mis-', pos: 'front', result: 'misspell' },
+    { clue: 'Make a word meaning "WITHOUT fear"', root: 'fear', part: '-less', pos: 'back', result: 'fearless' },
+  ];
+  const parts = ['im-', 'mis-', '-less', '-ful'];
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const cur = targets[idx];
+  const ok = picked === cur.part;
+
+  return (
+    <div>
+      <p className="small-label">Word Train ({idx + 1}/{targets.length}): {cur.clue}</p>
+      <div className="tile-drop-line" style={{ marginTop: 10, justifyContent: 'center', fontSize: 18 }}>
+        {cur.pos === 'front' ? <span className="anim-card is-rose">{picked || '___'}</span> : null}
+        <span className="anim-card is-blue">{cur.root}</span>
+        {cur.pos === 'back' ? <span className="anim-card is-amber">{picked || '___'}</span> : null}
+      </div>
+      <div className="tile-bank" style={{ marginTop: 10, justifyContent: 'center' }}>
+        {parts.map((p) => (
+          <button
+            key={p}
+            type="button"
+            className={`word-tile ${picked === p ? 'is-placed' : ''}`}
+            onClick={() => {
+              setPicked(p);
+              playSound(p === cur.part ? 'correct' : 'retry', true);
+            }}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+      {picked ? (
+        ok ? (
+          <div className="exam-callout is-correct" style={{ marginTop: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <span>✓ Train built: <strong>{cur.result}</strong>!</span>
+            {idx < targets.length - 1 ? (
+              <button type="button" className="btn btn-teal btn-sm" onClick={() => { setIdx(idx + 1); setPicked(null); }}>
+                Next Train →
+              </button>
+            ) : null}
+          </div>
+        ) : (
+          <div className="exam-callout is-retry" style={{ marginTop: 10 }}>↻ Not that carriage — try another prefix or suffix!</div>
+        )
+      ) : null}
+    </div>
+  );
+}
+
+/* 5. V-05 Root Word Scissors (Peel off prefix & suffix) */
+function RootTreeLab() {
+  const [cutPre, setCutPre] = useState(false);
+  const [cutSuf, setCutSuf] = useState(false);
+  const done = cutPre && cutSuf;
+
+  return (
+    <div>
+      <p className="small-label">✂️ Tap the prefix and suffix to snip them off and reveal the ROOT WORD:</p>
+      <div className="tile-drop-line" style={{ marginTop: 10, justifyContent: 'center', gap: 8 }}>
+        <button
+          type="button"
+          className={`word-tile ${cutPre ? 'is-used' : ''}`}
+          onClick={() => { playSound('tap', true); setCutPre(true); }}
+        >
+          {cutPre ? '✂️ un-' : 'un- (snip!)'}
+        </button>
+        <span className="anim-card is-green" style={{ fontSize: 20 }}>happy</span>
+        <button
+          type="button"
+          className={`word-tile ${cutSuf ? 'is-used' : ''}`}
+          onClick={() => { playSound('tap', true); setCutSuf(true); }}
+        >
+          {cutSuf ? '✂️ -ness' : '-ness (snip!)'}
+        </button>
+      </div>
+      {done ? (
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>
+          ✓ Snipped! The base root word inside “unhappiness” is <strong>happy</strong>!
         </div>
       ) : null}
     </div>
   );
 }
 
-/* 4. V-04 Prefix + Root Block Machine */
-function AffixMakerLab() {
-  return (
-    <PillChoiceLab
-      prompt="Pick the right prefix or suffix block to build each Primary 3 word:"
-      items={[
-        { id: 'af1', stem: 'Not possible → ___possible', options: ['im-', 'un-', 'dis-'], answer: 'im-', hint: 'Words starting with "p" often take im-.', okNote: 'impossible = not possible!' },
-        { id: 'af2', stem: 'Spell wrongly → ___spell', options: ['mis-', 're-', 'im-'], answer: 'mis-', hint: 'Which prefix means "wrongly"?', okNote: 'misspell = spell wrongly!' },
-        { id: 'af3', stem: 'Without fear → fear___', options: ['-less', '-ful', '-ly'], answer: '-less', hint: 'Which suffix means "without"?', okNote: 'fearless = without fear!' },
-      ]}
-      successMsg="Well done! You mastered Primary 3 prefixes and suffixes."
-    />
-  );
-}
-
-/* 5. V-05 Word Families & Root Words */
-function RootTreeLab() {
-  return (
-    <PillChoiceLab
-      prompt="Find the root word or pick the right word-family member:"
-      items={[
-        { id: 'rt1', stem: 'Root word of "unhappily":', options: ['happy', 'unhappy', 'happily'], answer: 'happy', hint: 'Peel off "un-" and "-ly".', okNote: 'happy is the base root word!' },
-        { id: 'rt2', stem: 'The ___ baked warm bread. (root: bake)', options: ['baker', 'baking', 'baked'], answer: 'baker', hint: 'We need the person who bakes.', okNote: 'baker = person who bakes!' },
-        { id: 'rt3', stem: 'Thank you for your ___. (root: kind)', options: ['kindness', 'kindly', 'unkind'], answer: 'kindness', hint: 'We need the naming word (noun).', okNote: 'kindness!' },
-      ]}
-      successMsg="Brilliant! Every word family grows from one clear root."
-    />
-  );
-}
-
-/* 6. V-06 Contractions & Expanded Forms */
+/* 6. V-06 Pop-the-Letter Contraction Machine */
 function ContractionFlipLab() {
-  const pairs = [
-    { id: 'c1', full: 'do not', short: "don't" },
-    { id: 'c2', full: 'will not', short: "won't" },
-    { id: 'c3', full: 'they are', short: "they're" },
-    { id: 'c4', full: 'it is', short: "it's" },
+  const items = [
+    { id: 'c1', left: 'do + n', pop: 'o', right: 't', result: "don't" },
+    { id: 'c2', left: 'I + ', pop: 'a', right: 'm', result: "I'm" },
+    { id: 'c3', left: 'is + n', pop: 'o', right: 't', result: "isn't" },
   ];
-  const [flipped, setFlipped] = useState([]);
-  const flip = (id) => setFlipped((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const [popped, setPopped] = useState([]);
+
+  const popIt = (id) => {
+    playSound('correct', true);
+    setPopped((p) => (p.includes(id) ? p : [...p, id]));
+  };
 
   return (
     <div>
-      <p className="small-label">Tap each card to flip between the expanded form and its contraction:</p>
+      <p className="small-label">💥 Tap the red letter in each word pair to pop it out and drop the apostrophe (’):</p>
       <div className="lab-pill-row" style={{ marginTop: 10 }}>
-        {pairs.map((p) => {
-          const isShort = flipped.includes(p.id);
+        {items.map((it) => {
+          const done = popped.includes(it.id);
           return (
             <button
-              key={p.id}
+              key={it.id}
               type="button"
-              className={`word-tile ${isShort ? 'is-placed' : ''}`}
-              onClick={() => flip(p.id)}
+              className="word-tile"
+              style={done ? { borderColor: '#059669', background: '#ecfdf5', color: '#047857' } : undefined}
+              onClick={() => popIt(it.id)}
             >
-              {isShort ? `${p.full} → ${p.short}` : p.full}
+              {done ? `✓ ${it.result}` : (
+                <span>
+                  {it.left}<span style={{ color: '#e11d48', textDecoration: 'underline' }}>{it.pop}</span>{it.right}
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-      {flipped.length === pairs.length ? (
-        <div className="exam-callout is-correct" style={{ marginTop: 12 }}>
-          ✓ Notice how the apostrophe (’) sits right where the missing letters were!
+      {popped.length === items.length ? (
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>
+          🎉 All 3 popped! The apostrophe (’) replaces the popped-out letter!
         </div>
       ) : null}
     </div>
   );
 }
 
-/* 7. V-07 Contextual Vocabulary */
+/* 7. V-07 Tap-the-Clue Sentence Detective */
 function ContextDetectiveLab() {
+  const words = ['The', 'glass', 'vase', 'is', 'fragile,', 'so', 'hold', 'it', 'gently.'];
+  const clues = new Set(['hold', 'it', 'gently.']);
+  const [picked, setPicked] = useState([]);
+
+  const tapWord = (w) => {
+    if (clues.has(w)) {
+      playSound('correct', true);
+      setPicked((p) => (p.includes(w) ? p : [...p, w]));
+    } else {
+      playSound('retry', true);
+    }
+  };
+
+  const foundAll = picked.length === clues.size;
+
   return (
-    <PillChoiceLab
-      prompt="Use the sentence clues to unlock each meaning:"
-      items={[
-        { id: 'cx1', stem: '"The glass vase is fragile, so hold it gently." "Fragile" means:', options: ['easily broken', 'very loud', 'soft and furry'], answer: 'easily broken', hint: 'Why must you hold glass gently?', okNote: 'fragile = easily broken!' },
-        { id: 'cx2', stem: '"Unlike his timid sister, Leo is bold." "Timid" means:', options: ['shy', 'brave', 'tall'], answer: 'shy', hint: '"Unlike" gives the opposite of bold.', okNote: 'timid = shy!' },
-      ]}
-      successMsg="Great detective work! Context clues always point to the answer."
-    />
+    <div>
+      <p className="small-label">🔍 Tap the 3 clue words in the sentence that tell you what “fragile” means:</p>
+      <div className="tile-drop-line" style={{ marginTop: 10, justifyContent: 'center' }}>
+        {words.map((w, i) => {
+          const isClue = picked.includes(w);
+          return (
+            <button
+              key={`${w}-${i}`}
+              type="button"
+              className={`word-tile ${isClue ? 'is-placed' : ''}`}
+              style={isClue ? { background: '#fef08a', borderColor: '#eab308', color: '#854d0e' } : undefined}
+              onClick={() => tapWord(w)}
+            >
+              {w}
+            </button>
+          );
+        })}
+      </div>
+      {foundAll ? (
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>
+          ✓ Clue found: “hold it gently” → <strong>fragile</strong> means easily broken!
+        </div>
+      ) : null}
+    </div>
   );
 }
 
-/* 8. V-08 Emotions, Actions & Personalities */
+/* 8. V-08 Emoji-to-Word Character Matcher */
 function EmotionMatcherLab() {
+  const pairs = [
+    { id: 'e1', emoji: '🤩', word: 'thrilled (super excited)' },
+    { id: 'e2', emoji: '🤫', word: 'tiptoed (walked quietly)' },
+    { id: 'e3', emoji: '🤝', word: 'generous (likes to share)' },
+  ];
+  const [sel, setSel] = useState(null);
+  const [matched, setMatched] = useState([]);
+
+  const matchRight = (id) => {
+    if (!sel) return;
+    if (sel === id) {
+      playSound('correct', true);
+      setMatched((p) => [...p, id]);
+      setSel(null);
+    } else {
+      playSound('retry', true);
+      setSel(null);
+    }
+  };
+
   return (
-    <PillChoiceLab
-      prompt="Pick the most exact word for each feeling, action or trait:"
-      items={[
-        { id: 'em1', stem: 'Walked very quietly past the baby:', options: ['tiptoed', 'stomped', 'dashed'], answer: 'tiptoed', hint: 'Quiet steps on your toes.', okNote: 'tiptoed!' },
-        { id: 'em2', stem: 'Always shares snacks with friends:', options: ['generous', 'grumpy', 'careless'], answer: 'generous', hint: 'Happy to share.', okNote: 'generous!' },
-        { id: 'em3', stem: 'Felt happy after a worry was over:', options: ['relieved', 'furious', 'anxious'], answer: 'relieved', hint: 'No longer worried.', okNote: 'relieved!' },
-      ]}
-      successMsg="Wonderful! Exact words bring characters to life."
-    />
+    <div>
+      <p className="small-label">Tap an Emoji, then tap its matching Word ({matched.length}/3):</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 10, marginTop: 10 }}>
+        <div style={{ display: 'grid', gap: 8 }}>
+          {pairs.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              disabled={matched.includes(p.id)}
+              className={`word-tile ${sel === p.id ? 'is-placed' : ''}`}
+              style={{ fontSize: 22 }}
+              onClick={() => { playSound('tap', true); setSel(p.id); }}
+            >
+              {matched.includes(p.id) ? '✓' : p.emoji}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gap: 8 }}>
+          {[pairs[1], pairs[2], pairs[0]].map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              disabled={matched.includes(p.id)}
+              className="word-tile"
+              style={matched.includes(p.id) ? { borderColor: '#059669', background: '#ecfdf5', color: '#047857' } : undefined}
+              onClick={() => matchRight(p.id)}
+            >
+              {p.word}
+            </button>
+          ))}
+        </div>
+      </div>
+      {matched.length === 3 ? <div className="exam-callout is-correct" style={{ marginTop: 10 }}>🎉 Awesome! All 3 matched!</div> : null}
+    </div>
   );
 }
 
-/* 9. V-09 Descriptive Words & Expressions */
+/* 9. V-09 Boring-to-Vivid Story Upgrader */
 function VividUpgradeLab() {
+  const [up1, setUp1] = useState(false);
+  const [up2, setUp2] = useState(false);
+  const [up3, setUp3] = useState(false);
+
   return (
-    <PillChoiceLab
-      prompt="Upgrade plain words with vivid sense details and similes:"
-      items={[
-        { id: 'vv1', stem: 'Upgrade "nice" flowers (smell):', options: ['fragrant blossoms', 'loud blossoms', 'hard blossoms'], answer: 'fragrant blossoms', hint: 'Pick a smell word.', okNote: 'fragrant blossoms!' },
-        { id: 'vv2', stem: 'As light as a ___:', options: ['feather', 'boulder', 'hammer'], answer: 'feather', hint: 'Pick something easy to lift.', okNote: 'as light as a feather!' },
-        { id: 'vv3', stem: 'Sound of dry leaves under shoes:', options: ['crunching', 'sweet', 'sparkling'], answer: 'crunching', hint: 'Pick a sound word.', okNote: 'crunching!' },
-      ]}
-      successMsg="Your writing sounds vivid and colourful!"
-    />
+    <div>
+      <p className="small-label">✨ Tap each plain dashed word to transform it into a vivid five-sense word!</p>
+      <div className="tile-drop-line" style={{ marginTop: 10, fontSize: 16.5, fontWeight: 700, justifyContent: 'center' }}>
+        <span>“In the</span>
+        <button type="button" className={`word-tile ${up1 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', true); setUp1(true); }}>
+          {up1 ? '✨ sunlit, fragrant' : 'nice'}
+        </button>
+        <span>garden,</span>
+        <button type="button" className={`word-tile ${up2 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', true); setUp2(true); }}>
+          {up2 ? '✨ chirping' : 'loud'}
+        </button>
+        <span>birds sang over</span>
+        <button type="button" className={`word-tile ${up3 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', true); setUp3(true); }}>
+          {up3 ? '✨ juicy red' : 'good'}
+        </button>
+        <span>berries.”</span>
+      </div>
+      {up1 && up2 && up3 ? (
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>🎉 Your story just came alive with five-sense words!</div>
+      ) : null}
+    </div>
   );
 }
 
-/* 10. V-10 Letter-Tile Spelling Puzzle + Fixer */
+/* 10. V-10 Letter-Tile Spelling Puzzle */
 function SpellingFixLab() {
   const letters = ['S', 'E', 'P', 'A', 'R', 'A', 'T', 'E'];
   const scrambled = ['P', 'A', 'S', 'E', 'T', 'E', 'R', 'A'];
@@ -310,29 +477,26 @@ function SpellingFixLab() {
   const [puzzleStatus, setPuzzleStatus] = useState(null);
 
   const toggleLetter = (i) => {
+    playSound('tap', true);
     setPuzzleStatus(null);
     setPicked((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));
   };
 
   const checkWord = () => {
     const built = picked.map((i) => scrambled[i]).join('');
-    setPuzzleStatus(built === letters.join('') ? 'ok' : 'retry');
+    const ok = built === letters.join('');
+    playSound(ok ? 'celebrate' : 'retry', true);
+    setPuzzleStatus(ok ? 'ok' : 'retry');
   };
 
   return (
     <div>
-      <p className="small-label">Word Puzzle: Tap the letter tiles in order to spell the tricky word meaning "keep apart" (Hint: there is "a rat" inside!):</p>
+      <p className="small-label">🐀 Word Puzzle: Tap the tiles in order to spell “keep apart” (remember A RAT inside!):</p>
       <div className="tile-bank" style={{ marginTop: 8 }}>
         {scrambled.map((ch, i) => {
           const used = picked.includes(i);
           return (
-            <button
-              key={`${ch}-${i}`}
-              type="button"
-              className={`word-tile ${used ? 'is-used' : ''}`}
-              disabled={used}
-              onClick={() => toggleLetter(i)}
-            >
+            <button key={`${ch}-${i}`} type="button" className={`word-tile ${used ? 'is-used' : ''}`} disabled={used} onClick={() => toggleLetter(i)}>
               {ch}
             </button>
           );
@@ -340,7 +504,7 @@ function SpellingFixLab() {
       </div>
       <div className="tile-drop-line" style={{ marginTop: 8 }}>
         {picked.length === 0 ? (
-          <span className="small-label">Tap letter tiles above to spell the 8-letter word…</span>
+          <span className="small-label">Tap letter tiles above…</span>
         ) : (
           picked.map((idx) => (
             <button key={`sp-${idx}`} type="button" className="word-tile is-placed" onClick={() => toggleLetter(idx)}>
@@ -354,7 +518,7 @@ function SpellingFixLab() {
           Check Spelling
         </button>
         <button type="button" className="btn btn-outline btn-sm" onClick={() => { setPicked([]); setPuzzleStatus(null); }}>
-          Clear Tiles
+          Clear
         </button>
       </div>
       {puzzleStatus === 'ok' ? <div className="exam-callout is-correct" style={{ marginTop: 10 }}>✓ Perfect! S-E-P-A-R-A-T-E (sep-A-RAT-e)!</div> : null}
@@ -363,37 +527,106 @@ function SpellingFixLab() {
   );
 }
 
-/* 11. V-11 Idioms & Simple Expressions */
+/* 11. V-11 Idiom Pair Snapper */
 function IdiomMeaningLab() {
+  const pairs = [
+    { id: 'i1', idiom: '🍰 a piece of cake', meaning: 'super easy' },
+    { id: 'i2', idiom: '👂 all ears', meaning: 'listening closely' },
+    { id: 'i3', idiom: '🤒 under the weather', meaning: 'feeling slightly sick' },
+  ];
+  const [sel, setSel] = useState(null);
+  const [matched, setMatched] = useState([]);
+
+  const snap = (id) => {
+    if (!sel) return;
+    if (sel === id) {
+      playSound('correct', true);
+      setMatched((p) => [...p, id]);
+      setSel(null);
+    } else {
+      playSound('retry', true);
+      setSel(null);
+    }
+  };
+
   return (
-    <PillChoiceLab
-      prompt="Match each idiom to its real meaning:"
-      items={[
-        { id: 'id1', stem: '"a piece of cake"', options: ['very easy', 'very hungry', 'very messy'], answer: 'very easy', hint: 'Think of an easy quiz.', okNote: 'very easy!' },
-        { id: 'id2', stem: '"hit the nail on the head"', options: ['be exactly right', 'hurt your thumb', 'build a shelf'], answer: 'be exactly right', hint: 'Spot-on answer!', okNote: 'be exactly right!' },
-        { id: 'id3', stem: '"under the weather"', options: ['feeling slightly sick', 'carrying an umbrella', 'watching rain'], answer: 'feeling slightly sick', hint: 'Not feeling 100% well.', okNote: 'feeling slightly sick!' },
-      ]}
-      successMsg="Super! You decoded every idiom."
-    />
+    <div>
+      <p className="small-label">Tap an Idiom, then snap it to its real meaning ({matched.length}/3):</p>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 10 }}>
+        <div style={{ display: 'grid', gap: 8 }}>
+          {pairs.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              disabled={matched.includes(p.id)}
+              className={`word-tile ${sel === p.id ? 'is-placed' : ''}`}
+              onClick={() => { playSound('tap', true); setSel(p.id); }}
+            >
+              {matched.includes(p.id) ? `✓ ${p.idiom}` : p.idiom}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gap: 8 }}>
+          {[pairs[2], pairs[0], pairs[1]].map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              disabled={matched.includes(p.id)}
+              className="word-tile"
+              style={matched.includes(p.id) ? { borderColor: '#059669', background: '#ecfdf5', color: '#047857' } : undefined}
+              onClick={() => snap(p.id)}
+            >
+              {p.meaning}
+            </button>
+          ))}
+        </div>
+      </div>
+      {matched.length === 3 ? <div className="exam-callout is-correct" style={{ marginTop: 10 }}>🎉 Super! You decoded every idiom!</div> : null}
+    </div>
   );
 }
 
-/* 12. V-12 Vocabulary for Everyday Situations (with Scene Image Item Selection!) */
+/* 12. V-12 Town Place Sorter */
 function SituationWordsLab() {
+  const items = [
+    { word: 'receipt', place: 'market' },
+    { word: 'borrow', place: 'library' },
+    { word: 'thermometer', place: 'clinic' },
+  ];
+  const [idx, setIdx] = useState(0);
+  const [msg, setMsg] = useState(null);
+  const cur = items[idx];
+
+  const drop = (place) => {
+    if (!cur) return;
+    if (cur.place === place) {
+      playSound('correct', true);
+      setMsg({ ok: true, text: `✓ "${cur.word}" belongs at the ${place}!` });
+      setIdx((i) => i + 1);
+    } else {
+      playSound('retry', true);
+      setMsg({ ok: false, text: `↻ Think: where do you use "${cur.word}"?` });
+    }
+  };
+
   return (
     <div>
-      <div style={{ marginBottom: 12 }}>
-        <SceneImage src="./assets/market-scene.jpg" alt="Busy market scene for selecting everyday vocabulary" />
-      </div>
-      <PillChoiceLab
-        prompt="Look at the market scene and pick the right everyday word for each situation:"
-        items={[
-          { id: 'st1', stem: 'After paying at the counter, the cashier hands you a ___:', options: ['receipt', 'thermometer', 'shelf'], answer: 'receipt', hint: 'Paper slip showing what you paid.', okNote: 'receipt!' },
-          { id: 'st2', stem: 'At the library, you ___ a storybook to read at home:', options: ['borrow', 'lend', 'sell'], answer: 'borrow', hint: 'Take it and return it later.', okNote: 'borrow!' },
-          { id: 'st3', stem: 'Customers wait in a neat ___ before paying:', options: ['queue', 'menu', 'drawer'], answer: 'queue', hint: 'A line of people waiting.', okNote: 'queue!' },
-        ]}
-        successMsg="Great! You selected every everyday word accurately."
-      />
+      <p className="small-label">Send each everyday word to the right town place ({Math.min(idx, 3)}/3):</p>
+      {cur ? (
+        <div style={{ textAlign: 'center', marginTop: 10 }}>
+          <div className="anim-card is-blue anim-pop" style={{ display: 'inline-block', fontSize: 18 }}>
+            📦 {cur.word}
+          </div>
+          <div className="lab-pill-row" style={{ justifyContent: 'center', marginTop: 12 }}>
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => drop('library')}>📚 Library</button>
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => drop('market')}>🛒 Market</button>
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => drop('clinic')}>🩺 Clinic</button>
+          </div>
+        </div>
+      ) : (
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>🎉 Every everyday word delivered to the right place!</div>
+      )}
+      {msg && cur ? <div className={`exam-callout ${msg.ok ? 'is-correct' : 'is-retry'}`} style={{ marginTop: 8 }}>{msg.text}</div> : null}
     </div>
   );
 }
