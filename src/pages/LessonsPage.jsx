@@ -33,6 +33,7 @@ function buildLessonPages() {
 }
 
 export function LessonsPage({
+  hero = 'leo',
   soundEnabled,
   selectedLessonIdx,
   onSelectLessonIdx,
@@ -107,25 +108,25 @@ export function LessonsPage({
   // === 12 LESSONS CARD GRID VIEW ===
   if (!lesson) {
     return (
-      <section aria-label="Word Treasure Island Map">
+      <section aria-label="Word Town Map">
         <div className="page-toolbar">
           <div className="page-title-row">
-            <h1>🏝️ Word Treasure Map</h1>
-            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Islands Cleared</span>
+            <h1>🗺️ Word Town Map</h1>
+            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Quests Cleared</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button type="button" className="btn btn-outline btn-sm" onClick={onOpenPractice}>
               <Icon name="compass" size={16} />
-              <span>🎯 Practice</span>
+              <span>🎯 Training</span>
             </button>
             <button type="button" className="btn btn-outline btn-sm" onClick={onOpenChallenge}>
               <Icon name="spark" size={16} />
-              <span>🎮 Word Games</span>
+              <span>🎮 Arcade</span>
             </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
               <Icon name="check" size={16} />
-              <span>🏆 Treasure Quiz</span>
+              <span>🏆 Boss Quiz</span>
             </button>
           </div>
         </div>
@@ -180,7 +181,7 @@ export function LessonsPage({
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                         <span style={{ fontSize: 11.5, fontWeight: 900, textTransform: 'uppercase', color: done ? '#059669' : theme.accent }}>
-                          {isCurrent ? '🦉 Pip is here · ' : ''}Island {l.number}
+                          {isCurrent ? `${hero === 'mei' ? '👧 Mei' : '🧒 Leo'} is here · ` : ''}Quest {l.number}
                         </span>
                         <span style={{ fontSize: 12, fontWeight: 900, color: done ? '#059669' : '#64748b' }}>
                           {done ? '⭐ Cleared' : `🎯 ${solvedInWorld}/${totalInWorld}`}
@@ -381,7 +382,7 @@ export function LessonsPage({
         <div style={{ marginTop: 6 }}>
           <h1 className="screen-title" style={{ marginBottom: 4 }}>{lesson.title}</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: 15, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
-          <AnimeStoryStage lesson={lesson} soundEnabled={soundEnabled} onSkipToPlay={() => setLessonPage(1)} />
+          <AnimeStoryStage lesson={lesson} hero={hero} soundEnabled={soundEnabled} onSkipToPlay={() => setLessonPage(1)} />
         </div>
       ) : null}
 

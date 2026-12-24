@@ -27,6 +27,7 @@ export default function App() {
   const initialHash = useMemo(() => stageFromHash(), []);
 
   const [stage, setStage] = useState(initialHash || 'welcome');
+  const [hero, setHero] = useState(initial.hero || 'leo');
   const [maxStageIndex, setMaxStageIndex] = useState(initial.maxStageIndex || 0);
   const [soundEnabled, setSoundEnabled] = useState(initial.soundEnabled);
   const [completedLessons, setCompletedLessons] = useState(initial.completedLessons);
@@ -52,6 +53,7 @@ export default function App() {
     }
     saveProgress({
       stage,
+      hero,
       maxStageIndex,
       completedLessons,
       solvedPracticeIds,
@@ -60,7 +62,7 @@ export default function App() {
       writingDraft,
       writingChecklist,
     });
-  }, [stage, maxStageIndex, completedLessons, solvedPracticeIds, bestScore, soundEnabled, writingDraft, writingChecklist]);
+  }, [stage, hero, maxStageIndex, completedLessons, solvedPracticeIds, bestScore, soundEnabled, writingDraft, writingChecklist]);
 
   useEffect(() => () => stopNarration(), [stage]);
 
@@ -139,6 +141,7 @@ export default function App() {
     <div className="app-shell">
       <Header
         stage={stage}
+        hero={hero}
         xp={xp}
         soundEnabled={soundEnabled}
         onToggleSound={toggleSound}
@@ -150,6 +153,8 @@ export default function App() {
       <main className="stage-main">
         {stage === 'welcome' ? (
           <WelcomePage
+            hero={hero}
+            onSelectHero={setHero}
             soundEnabled={soundEnabled}
             hasSavedProgress={completedLessons.length > 0 || solvedPracticeIds.length > 0}
             onStart={() => go('lessons')}
@@ -159,6 +164,7 @@ export default function App() {
 
         {stage === 'lessons' ? (
           <LessonsPage
+            hero={hero}
             soundEnabled={soundEnabled}
             selectedLessonIdx={selectedLessonIdx}
             onSelectLessonIdx={setSelectedLessonIdx}

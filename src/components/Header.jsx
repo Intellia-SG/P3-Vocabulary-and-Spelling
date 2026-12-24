@@ -1,40 +1,46 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icons';
+import { AnimeActor } from './AnimeActors';
 import { stopNarration, subscribeAudioState } from '../utils/sound';
 
-export function Header({ stage, xp = 0, soundEnabled, onToggleSound, onHome, onGo }) {
+export function Header({ stage, hero = 'leo', xp = 0, soundEnabled, onToggleSound, onHome, onGo }) {
   const [audio, setAudio] = useState({ playing: false, url: null });
   useEffect(() => subscribeAudioState(setAudio), []);
 
+  const heroName = hero === 'mei' ? 'Mei' : 'Leo';
+  const level = xp >= 300 ? 'Lv. 3 Word Hero' : xp >= 100 ? 'Lv. 2 Word Scout' : 'Lv. 1 Rookie';
+
   return (
-    <header className="theater-header">
-      <div className="theater-header-inner">
-        <button type="button" className="theater-brand" onClick={onHome} aria-label="Return to Home">
-          <span className="theater-brand-icon" aria-hidden="true">🦉</span>
+    <header className="pov-hud">
+      <div className="pov-hud-inner">
+        <button type="button" className="pov-player-card" onClick={onHome} aria-label="Return to Hero Gate">
+          <span className="pov-player-avatar" aria-hidden="true">
+            <AnimeActor character={hero} mood="normal" size={34} />
+          </span>
           <span>
-            <strong className="theater-brand-title">Word Theater</strong>
-            <span className="theater-brand-sub">Primary 3 · Vocabulary</span>
+            <strong className="pov-player-name">{heroName} · Word Town</strong>
+            <span className="pov-player-level">{level}</span>
           </span>
         </button>
 
-        <nav className="theater-nav" aria-label="Main navigation">
-          <button type="button" className={`theater-nav-btn ${stage === 'lessons' ? 'is-active' : ''}`} onClick={() => onGo('lessons')}>
-            🗺️ <span className="hide-xs">Chapters</span>
+        <nav className="pov-hud-nav" aria-label="Game Navigation">
+          <button type="button" className={`pov-hud-btn ${stage === 'lessons' ? 'is-active' : ''}`} onClick={() => onGo('lessons')}>
+            🗺️ <span className="hide-xs">Town Map</span>
           </button>
-          <button type="button" className={`theater-nav-btn ${stage === 'practice' ? 'is-active' : ''}`} onClick={() => onGo('practice')}>
-            🎯 <span className="hide-xs">Practice</span>
+          <button type="button" className={`pov-hud-btn ${stage === 'practice' ? 'is-active' : ''}`} onClick={() => onGo('practice')}>
+            🎯 <span className="hide-xs">Training</span>
           </button>
-          <button type="button" className={`theater-nav-btn ${stage === 'challenge' ? 'is-active' : ''}`} onClick={() => onGo('challenge')}>
-            🎮 <span className="hide-xs">Games</span>
+          <button type="button" className={`pov-hud-btn ${stage === 'challenge' ? 'is-active' : ''}`} onClick={() => onGo('challenge')}>
+            🎮 <span className="hide-xs">Arcade</span>
           </button>
-          <button type="button" className={`theater-nav-btn ${stage === 'quiz' || stage === 'results' ? 'is-active' : ''}`} onClick={() => onGo('quiz')}>
-            🏆 <span className="hide-xs">Quiz</span>
+          <button type="button" className={`pov-hud-btn ${stage === 'quiz' || stage === 'results' ? 'is-active' : ''}`} onClick={() => onGo('quiz')}>
+            🏆 <span className="hide-xs">Boss Quiz</span>
           </button>
 
-          <span className="theater-stars-pill" title="Stars earned">⭐ {xp}</span>
+          <span className="pov-stars-badge" title="Stars earned">⭐ {xp}</span>
 
           {audio.playing ? (
-            <button type="button" className="theater-nav-btn is-stop" onClick={() => stopNarration()}>
+            <button type="button" className="pov-hud-btn is-stop" onClick={() => stopNarration()}>
               <Icon name="stop" size={14} />
               <span className="hide-xs">Stop</span>
             </button>
@@ -42,7 +48,7 @@ export function Header({ stage, xp = 0, soundEnabled, onToggleSound, onHome, onG
 
           <button
             type="button"
-            className={`theater-nav-btn ${soundEnabled ? 'is-sound-on' : ''}`}
+            className={`pov-hud-btn ${soundEnabled ? 'is-active' : ''}`}
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
           >

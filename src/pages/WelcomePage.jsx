@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { MODULE_META } from '../data/moduleMeta';
-import { PipOwl } from '../components/PipOwl';
+import { AnimeActor } from '../components/AnimeActors';
 import { AudioButton } from '../components/AudioButton';
-import { playAudioById, stopNarration } from '../utils/sound';
+import { playAudioById, playSound, stopNarration } from '../utils/sound';
 
-export function WelcomePage({ soundEnabled, hasSavedProgress, onStart, onReset }) {
+export function WelcomePage({ hero = 'leo', onSelectHero, soundEnabled, hasSavedProgress, onStart, onReset }) {
   useEffect(() => {
     if (soundEnabled) {
       playAudioById('welcome-pip', MODULE_META.tagline, true);
@@ -12,41 +12,82 @@ export function WelcomePage({ soundEnabled, hasSavedProgress, onStart, onReset }
     return () => stopNarration();
   }, [soundEnabled]);
 
-  return (
-    <section className="island-welcome" aria-label="Word Island Welcome">
-      <div className="island-hero-banner">
-        <div className="island-cloud is-1" aria-hidden="true">☁️</div>
-        <div className="island-cloud is-2" aria-hidden="true">☁️</div>
+  const pickHero = (h) => {
+    playSound('tap', soundEnabled);
+    onSelectHero?.(h);
+  };
 
-        <div className="island-hero-content">
-          <div className="theater-owl-hero" style={{ background: '#ffffff', borderColor: '#38bdf8' }}>
-            <PipOwl size={84} />
+  return (
+    <section className="island-welcome" aria-label="Enter Word Town">
+      <div className="pov-world-bg">
+        <div className="pov-bg-layer" style={{ backgroundImage: "url('./assets/hero-writing.jpg')" }} />
+        <div className="pov-bg-scrim" />
+        <span className="pov-sparkle s1" aria-hidden="true" />
+        <span className="pov-sparkle s2" aria-hidden="true" />
+        <span className="pov-sparkle s3" aria-hidden="true" />
+        <span className="pov-sparkle s4" aria-hidden="true" />
+
+        <div className="pov-foreground" style={{ textAlign: 'center', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+            <span className="pov-npc-tag">🎮 Primary 3 · First-Person Word Adventure</span>
+            <h1 style={{ margin: 0, fontSize: 'clamp(28px, 5vw, 42px)', color: '#ffffff', textShadow: '0 4px 16px rgba(15,23,42,0.6)' }}>
+              Step Into Word Town!
+            </h1>
+            <p style={{ margin: 0, maxWidth: 520, color: '#e0f2fe', fontSize: 16, fontWeight: 700, textShadow: '0 2px 8px rgba(15,23,42,0.6)' }}>
+              Pick your hero, walk through 12 living anime places, talk to Pip, and master P3 Vocabulary &amp; Spelling!
+            </p>
           </div>
-          <span className="island-badge">🏝️ Primary 3 · Word Treasure Hunt</span>
-          <h1 className="island-hero-title">Welcome to Word Island!</h1>
-          <p className="island-hero-sub">
-            Hop across 12 sunny islands with Pip the Owl, watch word cartoons, and unlock the Treasure Quiz!
-          </p>
+
+          <div>
+            <div style={{ color: '#fde047', fontWeight: 900, fontSize: 13, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
+              1. Choose Who You Play As:
+            </div>
+            <div className="pov-hero-select-grid">
+              <button type="button" className={`pov-hero-card ${hero === 'leo' ? 'is-picked' : ''}`} onClick={() => pickHero('leo')}>
+                <AnimeActor character="leo" mood={hero === 'leo' ? 'excited' : 'normal'} size={62} />
+                <div>
+                  <strong style={{ display: 'block', fontSize: 17 }}>Leo</strong>
+                  <span style={{ fontSize: 12.5, color: '#475569', fontWeight: 700 }}>Curious Word Detective</span>
+                </div>
+              </button>
+
+              <button type="button" className={`pov-hero-card ${hero === 'mei' ? 'is-picked' : ''}`} onClick={() => pickHero('mei')}>
+                <AnimeActor character="mei" mood={hero === 'mei' ? 'excited' : 'normal'} size={62} />
+                <div>
+                  <strong style={{ display: 'block', fontSize: 17 }}>Mei</strong>
+                  <span style={{ fontSize: 12.5, color: '#475569', fontWeight: 700 }}>Clever Story Explorer</span>
+                </div>
+              </button>
+            </div>
+          </div>
 
           <div className="theater-cta-row">
             <button type="button" className="theater-big-btn is-primary" onClick={onStart}>
-              🗺️ {hasSavedProgress ? 'Continue Island Map' : 'Open Treasure Map'} →
+              ▶ {hasSavedProgress ? `Continue as ${hero === 'mei' ? 'Mei' : 'Leo'}` : `Enter Town as ${hero === 'mei' ? 'Mei' : 'Leo'}`} →
             </button>
             <button type="button" className="theater-big-btn is-ghost" onClick={onReset}>
-              ↻ Reset Map
+              ↻ Reset Save
             </button>
           </div>
-        </div>
 
-        <div className="theater-subtitle-bar" style={{ marginTop: 20 }}>
-          <p>“{MODULE_META.tagline}”</p>
-          <AudioButton
-            audioId="welcome-pip"
-            text={MODULE_META.tagline}
-            soundEnabled={soundEnabled}
-            label="Listen to Pip"
-            stopLabel="Stop Pip"
-          />
+          <div className="pov-dialogue-panel" style={{ textAlign: 'left' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <AnimeActor character="pip" mood="idea" size={48} />
+                <div>
+                  <div className="anime-speaker-tag">🦉 Pip the Owl greets you!</div>
+                  <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#0f172a' }}>“{MODULE_META.tagline}”</p>
+                </div>
+              </div>
+              <AudioButton
+                audioId="welcome-pip"
+                text={MODULE_META.tagline}
+                soundEnabled={soundEnabled}
+                label="Listen to Pip"
+                stopLabel="Stop Pip"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

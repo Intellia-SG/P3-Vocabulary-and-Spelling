@@ -2,6 +2,7 @@ const STORAGE_KEY = 'intellia-vocab-spelling-12-v1';
 
 const DEFAULT_PROGRESS = {
   stage: 'welcome',
+  hero: 'leo',
   maxStageIndex: 0,
   completedLessons: [],
   solvedPracticeIds: [],
@@ -24,6 +25,7 @@ export function loadProgress() {
       solvedPracticeIds: Array.isArray(parsed.solvedPracticeIds) ? parsed.solvedPracticeIds : [],
       writingChecklist: Array.isArray(parsed.writingChecklist) ? parsed.writingChecklist : [],
       writingDraft: typeof parsed.writingDraft === 'string' ? parsed.writingDraft : '',
+      hero: parsed.hero === 'mei' ? 'mei' : 'leo',
     };
   } catch {
     return { ...DEFAULT_PROGRESS };
