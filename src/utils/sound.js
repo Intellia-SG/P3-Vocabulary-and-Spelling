@@ -11,7 +11,7 @@ import { audioMap } from './audioMap';
 let audioCtx = null;
 let currentAudio = null;
 let playbackToken = 0;
-let state = { playing: false, loading: false, url: null };
+let state = { playing: false, loading: false, url: null, reason: null };
 const listeners = new Set();
 
 function emit(next) {
@@ -57,7 +57,7 @@ export function stopNarration() {
   }
 
   if (state.playing || state.loading || state.url) {
-    emit({ playing: false, loading: false, url: null });
+    emit({ playing: false, loading: false, url: null, reason: 'stopped' });
   }
 }
 
@@ -79,7 +79,7 @@ function fallbackSpeechSynthesis(text, token, tag) {
     emit({ playing: true, loading: false, url: tag });
     utter.onend = () => {
       if (token !== playbackToken) return;
-      emit({ playing: false, loading: false, url: null });
+      emit({ playing: false, loading: false, url: null, reason: 'ended' });
     };
     utter.onerror = () => {
       if (token !== playbackToken) return;
@@ -133,7 +133,7 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
   audio.onended = () => {
     if (token !== playbackToken) return;
     currentAudio = null;
-    emit({ playing: false, loading: false, url: null });
+    emit({ playing: false, loading: false, url: null, reason: 'ended' });
   };
   audio.onerror = failToFallback;
 

@@ -29,12 +29,12 @@ export function WelcomePage({ hero = 'leo', onSelectHero, soundEnabled, hasSaved
 
         <div className="pov-foreground" style={{ textAlign: 'center', justifyContent: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-            <span className="pov-npc-tag">🎮 Primary 3 · First-Person Word Adventure</span>
+            <span className="pov-npc-tag">📺 Primary 3 · Interactive Cartoon Show</span>
             <h1 style={{ margin: 0, fontSize: 'clamp(28px, 5vw, 42px)', color: '#ffffff', textShadow: '0 4px 16px rgba(15,23,42,0.6)' }}>
-              Step Into Word Town!
+              Pip’s Word Cartoon Show!
             </h1>
             <p style={{ margin: 0, maxWidth: 520, color: '#e0f2fe', fontSize: 16, fontWeight: 700, textShadow: '0 2px 8px rgba(15,23,42,0.6)' }}>
-              Pick your hero, walk through 12 living anime places, talk to Pip, and master P3 Vocabulary &amp; Spelling!
+              Pick your cartoon character, watch 12 auto-playing animated stories, and solve fun mid-show pop-up games!
             </p>
           </div>
 
@@ -63,7 +63,7 @@ export function WelcomePage({ hero = 'leo', onSelectHero, soundEnabled, hasSaved
 
           <div className="theater-cta-row">
             <button type="button" className="theater-big-btn is-primary" onClick={onStart}>
-              ▶ {hasSavedProgress ? `Continue as ${hero === 'mei' ? 'Mei' : 'Leo'}` : `Enter Town as ${hero === 'mei' ? 'Mei' : 'Leo'}`} →
+              ▶ {hasSavedProgress ? `Continue Watching (${hero === 'mei' ? 'Mei' : 'Leo'})` : `Watch Episodes as ${hero === 'mei' ? 'Mei' : 'Leo'}`} →
             </button>
             <button type="button" className="theater-big-btn is-ghost" onClick={onReset}>
               ↻ Reset Save

@@ -5,7 +5,7 @@ import { PRACTICE_WORLDS } from '../data/practiceData';
 import { VocabLab } from '../labs/VocabLabs';
 import { SubtopicVisual } from '../components/SubtopicVisuals';
 import { SceneImage } from '../components/SceneImage';
-import { AnimeStoryStage } from '../components/AnimeStoryStage';
+import { CartoonPlayer } from '../components/CartoonPlayer';
 import { FeedbackPanel } from '../components/FeedbackPanel';
 import { MasteryBadge } from '../components/MasteryBadge';
 import { AudioButton } from '../components/AudioButton';
@@ -108,11 +108,11 @@ export function LessonsPage({
   // === 12 LESSONS CARD GRID VIEW ===
   if (!lesson) {
     return (
-      <section aria-label="Word Town Map">
+      <section aria-label="Pip's Cartoon Episodes">
         <div className="page-toolbar">
           <div className="page-title-row">
-            <h1>🗺️ Word Town Map</h1>
-            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Quests Cleared</span>
+            <h1>📺 Pip’s Word Show</h1>
+            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Episodes Watched</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -181,7 +181,7 @@ export function LessonsPage({
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                         <span style={{ fontSize: 11.5, fontWeight: 900, textTransform: 'uppercase', color: done ? '#059669' : theme.accent }}>
-                          {isCurrent ? `${hero === 'mei' ? '👧 Mei' : '🧒 Leo'} is here · ` : ''}Quest {l.number}
+                          {isCurrent ? `${hero === 'mei' ? '👧 Mei' : '🧒 Leo'} · Next Ep. ` : ''}Ep. {l.number}
                         </span>
                         <span style={{ fontSize: 12, fontWeight: 900, color: done ? '#059669' : '#64748b' }}>
                           {done ? '⭐ Cleared' : `🎯 ${solvedInWorld}/${totalInWorld}`}
@@ -330,19 +330,27 @@ export function LessonsPage({
     </div>
   );
 
-  return (
-    <section className="theater-screen" aria-label={`Chapter ${lesson.number}: ${lesson.title}`}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => onSelectLessonIdx(null)}>
-          <Icon name="back" size={16} />
-          <span>All Chapters</span>
-        </button>
+  if (currentView === 'story-picture') {
+    return (
+      <section aria-label={`Episode ${lesson.number}: ${lesson.title}`}>
+        <CartoonPlayer
+          lesson={lesson}
+          hero={hero}
+          soundEnabled={soundEnabled}
+          onFinishWatch={() => setLessonPage(2)}
+          onBackToEpisodes={() => onSelectLessonIdx(null)}
+        />
+      </section>
+    );
+  }
 
-        <div className="theater-dots" aria-label={`Scene ${lessonPage + 1} of ${totalPages}`}>
-          {pageFlow.map((_, i) => (
-            <span key={i} className={`theater-dot ${lessonPage === i ? 'is-active' : lessonPage > i ? 'is-done' : ''}`} />
-          ))}
-        </div>
+  return (
+    <section className="theater-screen" aria-label={`Episode ${lesson.number}: ${lesson.title}`}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => setLessonPage(0)}>
+          <Icon name="back" size={16} />
+          <span>Back to Cartoon</span>
+        </button>
 
         <AudioButton
           audioId={pageAudio.id}
@@ -353,38 +361,7 @@ export function LessonsPage({
         />
       </div>
 
-      <span className="eyebrow is-purple">{CHAPTER_EMOJIS[lesson.id] || '✨'} Chapter {lesson.number} · {lesson.title}</span>
-
-      <div className="kid-step-bar" role="tablist" aria-label="Chapter Steps">
-        {[
-          { idx: 0, label: '1. 🎬 Watch' },
-          { idx: 1, label: '2. 🧩 Play' },
-          { idx: 2, label: '3. ⭐ Stars' },
-        ].map((step) => (
-          <button
-            key={step.idx}
-            type="button"
-            role="tab"
-            aria-selected={lessonPage === step.idx}
-            className={`kid-step-tab ${lessonPage === step.idx ? 'is-active' : lessonPage > step.idx ? 'is-done' : ''}`}
-            onClick={() => {
-              stopNarration();
-              playSound('tap', soundEnabled);
-              setLessonPage(step.idx);
-            }}
-          >
-            {step.label}
-          </button>
-        ))}
-      </div>
-
-      {currentView === 'story-picture' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 4 }}>{lesson.title}</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: 15, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
-          <AnimeStoryStage lesson={lesson} hero={hero} soundEnabled={soundEnabled} onSkipToPlay={() => setLessonPage(1)} />
-        </div>
-      ) : null}
+      <span className="eyebrow is-purple">{CHAPTER_EMOJIS[lesson.id] || '✨'} Episode {lesson.number} · Star Quiz</span>
 
       {currentView === 'play-try' ? (
         <div style={{ marginTop: 6 }}>
