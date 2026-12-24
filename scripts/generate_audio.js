@@ -102,6 +102,20 @@ function collectPhrases() {
   add(WRITING_PERFORMANCE_TASK.prompt, 'statement');
   add(WRITING_PERFORMANCE_TASK.modelAnswer, 'statement');
 
+  // Append per-beat anime episode lines & Hero Power-Up audio at the END to preserve cached indices
+  for (const lesson of LESSONS) {
+    if (!lesson.story) continue;
+    add(lesson.story.lines[0], 'statement');
+    add(lesson.story.lines[1], 'statement');
+    add(lesson.story.lines[2], 'celebration');
+    if (lesson.story.powerPrompt) {
+      add(`${lesson.story.lines[1]} ${lesson.story.powerPrompt}`, 'question');
+    }
+    if (lesson.story.powerWin) {
+      add(lesson.story.powerWin, 'celebration');
+    }
+  }
+
   return list;
 }
 

@@ -5,7 +5,7 @@ import { PRACTICE_WORLDS } from '../data/practiceData';
 import { VocabLab } from '../labs/VocabLabs';
 import { SubtopicVisual } from '../components/SubtopicVisuals';
 import { SceneImage } from '../components/SceneImage';
-import { AnimatedTopicStage } from '../components/AnimatedTopicStage';
+import { AnimeStoryStage } from '../components/AnimeStoryStage';
 import { FeedbackPanel } from '../components/FeedbackPanel';
 import { MasteryBadge } from '../components/MasteryBadge';
 import { AudioButton } from '../components/AudioButton';
@@ -97,12 +97,12 @@ export function LessonsPage({
     setShowCompleteModal(false);
   }, [selectedLessonIdx]);
 
-  // Auto-play the current lesson page's own narration when sound is enabled by default
+  // Auto-play page narration (Step 1 is narrated per-beat inside AnimeStoryStage)
   useEffect(() => {
-    if (!lesson || !pageAudio || !soundEnabled || showCompleteModal) return undefined;
+    if (!lesson || !pageAudio || !soundEnabled || showCompleteModal || currentView === 'story-picture') return undefined;
     playAudioById(pageAudio.id, pageAudio.text, true);
     return () => stopNarration();
-  }, [lesson?.id, pageAudio?.id, soundEnabled, showCompleteModal]);
+  }, [lesson?.id, pageAudio?.id, currentView, soundEnabled, showCompleteModal]);
 
   // === 12 LESSONS CARD GRID VIEW ===
   if (!lesson) {
@@ -381,31 +381,7 @@ export function LessonsPage({
         <div style={{ marginTop: 6 }}>
           <h1 className="screen-title" style={{ marginBottom: 4 }}>{lesson.title}</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: 15, fontWeight: 700, marginBottom: 14 }}>{lesson.subtitle}</p>
-          {lesson.story ? (
-            <div className="story-dialogue-box" style={{ padding: '12px 14px', marginBottom: 14 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div className="story-avatar" aria-hidden="true">🦉</div>
-                  <div>
-                    <div className="story-speaker">Pip’s Story · {lesson.story.title}</div>
-                    <p className="story-line-text" style={{ fontSize: 14.5 }}>{lesson.story.lines[0]}</p>
-                  </div>
-                </div>
-                <AudioButton
-                  audioId={`lesson-${lesson.id}-story`}
-                  text={lesson.story.lines.join(' ')}
-                  soundEnabled={soundEnabled}
-                  compact
-                  label="Listen to Story"
-                />
-              </div>
-            </div>
-          ) : null}
-          <AnimatedTopicStage topicId={lesson.id} soundEnabled={soundEnabled} />
-          <div className="kid-card-band" style={{ background: 'var(--purple-soft)', borderColor: 'var(--purple-border)', marginTop: 14 }}>
-            <div className="small-label" style={{ color: 'var(--purple-primary)' }}>✨ Magic Rule</div>
-            <p style={{ margin: '4px 0 0', fontWeight: 700, fontSize: 15.5, color: 'var(--text)' }}>{lesson.definition}</p>
-          </div>
+          <AnimeStoryStage lesson={lesson} soundEnabled={soundEnabled} onSkipToPlay={() => setLessonPage(1)} />
         </div>
       ) : null}
 

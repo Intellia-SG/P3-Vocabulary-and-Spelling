@@ -3175,3 +3175,197 @@ body {
   background: #d1fae5;
   border-color: #6ee7b7;
 }
+
+/* === Chibi Anime Story Theater & Lip-Sync Animations === */
+.anime-stage-screen {
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #7dd3fc;
+  border-bottom: 6px solid #0284c7;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 14px 34px rgba(2, 132, 199, 0.14);
+}
+
+.anime-stage-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.anime-ep-badge {
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.anime-stage-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(6px);
+  border: 2px solid #bae6fd;
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.anime-actor-wrap {
+  position: relative;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+@keyframes actorTalkBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.03); }
+}
+
+.anime-actor-wrap.is-speaking {
+  animation: actorTalkBounce 0.45s ease-in-out infinite;
+}
+
+@keyframes animeTalk {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.25); }
+}
+.anime-talk-mouth {
+  transform-origin: center;
+  animation: animeTalk 0.24s ease-in-out infinite;
+}
+
+@keyframes animeBlink {
+  0%, 45%, 52%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+.anime-eyes-blink {
+  transform-origin: 60px 58px;
+  animation: animeBlink 3.6s ease-in-out infinite;
+}
+
+@keyframes wingFlapL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes wingFlapR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+.anime-wing-left { transform-origin: 28px 65px; animation: wingFlapL 0.35s ease-in-out infinite; }
+.anime-wing-right { transform-origin: 92px 65px; animation: wingFlapR 0.35s ease-in-out infinite; }
+
+.anime-manpu {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-size: 22px;
+  animation: floatA 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.anime-speech-bubble {
+  flex: 1;
+  min-width: 220px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 12px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.anime-speech-bubble.is-glowing {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28);
+}
+
+.anime-speaker-tag {
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #0284c7;
+  margin-bottom: 4px;
+}
+
+.anime-speech-text {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.anime-power-box {
+  margin-top: 14px;
+  background: #fffbeb;
+  border: 2px solid #fcd34d;
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.anime-power-title {
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+.anime-power-prompt {
+  margin: 4px 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.anime-power-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.anime-power-card {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2.5px solid #0284c7;
+  border-bottom: 5px solid #0369a1;
+  background: #ffffff;
+  color: #0369a1;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.anime-power-card:hover {
+  transform: translateY(-2px);
+}
+
+.anime-power-card.is-win {
+  background: #d1fae5;
+  border-color: #10b981;
+  border-bottom-color: #059669;
+  color: #047857;
+}
+
+.anime-power-card.is-oops {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  border-bottom-color: #d97706;
+  color: #b45309;
+}
+
+.anime-episode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
