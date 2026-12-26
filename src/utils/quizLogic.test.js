@@ -15,8 +15,8 @@ import { LESSONS } from '../data/lessonsData';
 import { CHALLENGE_ROUNDS } from '../data/challengeData';
 import { CORE_TOPICS } from '../data/moduleMeta';
 
-describe('Writing Explorer quizLogic', () => {
-  it('scores a perfect 12/12 exam across all 12 writing topics', () => {
+describe('Primary 3 Vocabulary & Spelling quizLogic', () => {
+  it('scores a perfect 12/12 exam across all 12 vocabulary and spelling topics', () => {
     const answers = {};
     ASSESSMENT_ITEMS.forEach((q) => {
       answers[q.id] = q.answer;

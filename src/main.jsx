@@ -1,10 +1,12 @@
-import '@fontsource/andika/400.css';
-import '@fontsource/andika/700.css';
-import '@fontsource/nunito/700.css';
-import '@fontsource/nunito/800.css';
+import '@fontsource/andika/latin-400.css';
+import '@fontsource/andika/latin-700.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-800.css';
 import './styles/tokens.css';
 import './styles/global.css';
 import './styles/exam.css';
+import './styles/design-system.css';
+import './styles/v01-pilot.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

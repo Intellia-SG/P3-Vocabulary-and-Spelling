@@ -1,0 +1,1838 @@
+{
+  "mode": "before",
+  "capturedAt": "2026-12-26T05:23:03.196Z",
+  "url": "http://127.0.0.1:62382/",
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "desktop": {
+    "viewport": "1440x900",
+    "screens": {
+      "01-welcome": {
+        "label": "1440-01-welcome",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 7,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Stop",
+            "w": 74,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Stop Pip",
+            "w": 104,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Pip’s Word Cartoon Show!",
+        "h1FontSize": "42px"
+      },
+      "02-lessons": {
+        "label": "1440-02-lessons",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 2048,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "🎯 Training",
+            "w": 124,
+            "h": 36
+          },
+          {
+            "text": "🎮 Arcade",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "🏆 Boss Quiz",
+            "w": 136,
+            "h": 36
+          },
+          {
+            "text": "🏝️ All 12 Islands",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "🔍 Word Meaning",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "🧱 Word Building",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "🎨 Word Choice",
+            "w": 131,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "📺 Pip’s Word Show",
+        "h1FontSize": "30px"
+      },
+      "03-cartoon-player": {
+        "label": "1440-03-cartoon-player",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "◀ Episodes",
+            "w": 93,
+            "h": 34
+          },
+          {
+            "text": "⭐ Quick Quiz →",
+            "w": 126,
+            "h": 34
+          },
+          {
+            "text": "▶ Play Opposite (↔)",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "1. Story",
+            "w": 64,
+            "h": 26
+          },
+          {
+            "text": "⚡ Checkpoint",
+            "w": 101,
+            "h": 26
+          },
+          {
+            "text": "3. Reveal",
+            "w": 71,
+            "h": 26
+          },
+          {
+            "text": "🎮 Game",
+            "w": 70,
+            "h": 26
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "04-mini-game": {
+        "label": "1440-04-mini-game",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "◀ Episodes",
+            "w": 93,
+            "h": 34
+          },
+          {
+            "text": "⭐ Quick Quiz →",
+            "w": 126,
+            "h": 34
+          },
+          {
+            "text": "⭐ Take 2-Question Star Quiz →",
+            "w": 233,
+            "h": 36
+          },
+          {
+            "text": "1. Story",
+            "w": 64,
+            "h": 26
+          },
+          {
+            "text": "⚡ Checkpoint",
+            "w": 101,
+            "h": 26
+          },
+          {
+            "text": "3. Reveal",
+            "w": 71,
+            "h": 26
+          },
+          {
+            "text": "🎮 Game",
+            "w": 70,
+            "h": 26
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "05-practice-list": {
+        "label": "1440-05-practice-list",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1144,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Tile Challenge",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "Start Exam",
+            "w": 122,
+            "h": 36
+          },
+          {
+            "text": "Synonyms & Antonyms",
+            "w": 187,
+            "h": 23
+          },
+          {
+            "text": "Listen to Set 1: Synonyms & Anto",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          },
+          {
+            "text": "Homophones & Confused Words",
+            "w": 263,
+            "h": 23
+          },
+          {
+            "text": "Listen to Set 2: Homophones & Co",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Practise",
+        "h1FontSize": "30px"
+      },
+      "05b-practice-question": {
+        "label": "1440-05b-practice-question",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Stop",
+            "w": 74,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "All Sets",
+            "w": 101,
+            "h": 36
+          },
+          {
+            "text": "Set Intro",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Stop",
+            "w": 79,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          },
+          {
+            "text": "Previous",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Next Question",
+            "w": 142,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": true,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "06-challenge": {
+        "label": "1440-06-challenge",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Stop",
+            "w": 74,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "🧩 Sentence Builder",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "🔤 Spelling Scramble",
+            "w": 166,
+            "h": 36
+          },
+          {
+            "text": "⚡ Match Pairs",
+            "w": 123,
+            "h": 36
+          },
+          {
+            "text": "Stop",
+            "w": 79,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          },
+          {
+            "text": "Clear Tiles",
+            "w": 118,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Word Arcade Challenge",
+        "h1FontSize": "30px"
+      },
+      "07-assessment-start": {
+        "label": "1440-07-assessment-start",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 5,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "AEIS Vocabulary & Spelling Exam",
+        "h1FontSize": "24px"
+      },
+      "07b-assessment-active": {
+        "label": "1440-07b-assessment-active",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1578,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Listen",
+            "w": 88,
+            "h": 36
+          },
+          {
+            "text": "⚐ Mark for Review",
+            "w": 144,
+            "h": 36
+          },
+          {
+            "text": "Previous",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Next Question",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "Listen to task prompt audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "+ sunlight",
+            "w": 90,
+            "h": 29
+          },
+          {
+            "text": "+ fragrant",
+            "w": 91,
+            "h": 29
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "AEIS Vocabulary & Spelling Exam",
+        "h1FontSize": "24px"
+      },
+      "08-results": {
+        "label": "1440-08-results",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 3081,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Review Lessons",
+            "w": 151,
+            "h": 36
+          },
+          {
+            "text": "Retake Exam",
+            "w": 133,
+            "h": 36
+          },
+          {
+            "text": "Claim Badge",
+            "w": 132,
+            "h": 36
+          },
+          {
+            "text": "All (12)",
+            "w": 75,
+            "h": 36
+          },
+          {
+            "text": "Mistakes (12)",
+            "w": 113,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Results",
+        "h1FontSize": "32px"
+      },
+      "09-certificate": {
+        "label": "1440-09-certificate",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 982,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 6,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️\nTown Map",
+            "w": 113,
+            "h": 37
+          },
+          {
+            "text": "🎯\nTraining",
+            "w": 103,
+            "h": 37
+          },
+          {
+            "text": "🎮\nArcade",
+            "w": 94,
+            "h": 37
+          },
+          {
+            "text": "🏆\nBoss Quiz",
+            "w": 110,
+            "h": 37
+          },
+          {
+            "text": "Stop",
+            "w": 74,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 65,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Vocabulary Explorer Complete!",
+        "h1FontSize": "32px"
+      }
+    },
+    "checks": {
+      "skippedToPageText": "Quick Check & Summary | Previous Page 3 of 3 Complete Lesson",
+      "ctrlAHijacked": true,
+      "examPersistedAfterRefresh": false,
+      "printHeaderDisplay": "block"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedReqs": [
+      "http://127.0.0.1:62382/assets/audio/audio_hello_explorer_i_am_pip_the_owl_join_me_to_maste_0.mp3 (net::ERR_ABORTED)"
+    ]
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "screens": {
+      "01-welcome": {
+        "label": "390-01-welcome",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 973,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 7,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "",
+            "w": 26,
+            "h": 30
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Stop Pip",
+            "w": 104,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 91,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Pip’s Word Cartoon Show!",
+        "h1FontSize": "28px"
+      },
+      "02-lessons": {
+        "label": "390-02-lessons",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2479,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "🎯 Training",
+            "w": 124,
+            "h": 36
+          },
+          {
+            "text": "🎮 Arcade",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "🏆 Boss Quiz",
+            "w": 136,
+            "h": 36
+          },
+          {
+            "text": "🏝️ All 12 Islands",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "🔍 Word Meaning",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "🧱 Word Building",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "🎨 Word Choice",
+            "w": 131,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "📺 Pip’s Word Show",
+        "h1FontSize": "22px"
+      },
+      "03-cartoon-player": {
+        "label": "390-03-cartoon-player",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 994,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "◀ Episodes",
+            "w": 93,
+            "h": 34
+          },
+          {
+            "text": "⭐ Quick Quiz →",
+            "w": 126,
+            "h": 34
+          },
+          {
+            "text": "▶ Play Opposite (↔)",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "1. Story",
+            "w": 64,
+            "h": 26
+          },
+          {
+            "text": "⚡ Checkpoint",
+            "w": 101,
+            "h": 26
+          },
+          {
+            "text": "3. Reveal",
+            "w": 71,
+            "h": 26
+          },
+          {
+            "text": "🎮 Game",
+            "w": 70,
+            "h": 26
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "04-mini-game": {
+        "label": "390-04-mini-game",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 844,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "◀ Episodes",
+            "w": 93,
+            "h": 34
+          },
+          {
+            "text": "⭐ Quick Quiz →",
+            "w": 126,
+            "h": 34
+          },
+          {
+            "text": "⭐ Take 2-Question Star Quiz →",
+            "w": 233,
+            "h": 36
+          },
+          {
+            "text": "1. Story",
+            "w": 64,
+            "h": 26
+          },
+          {
+            "text": "⚡ Checkpoint",
+            "w": 101,
+            "h": 26
+          },
+          {
+            "text": "3. Reveal",
+            "w": 71,
+            "h": 26
+          },
+          {
+            "text": "🎮 Game",
+            "w": 70,
+            "h": 26
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "05-practice-list": {
+        "label": "390-05-practice-list",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2329,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Tile Challenge",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "Start Exam",
+            "w": 122,
+            "h": 36
+          },
+          {
+            "text": "Synonyms & Antonyms",
+            "w": 170,
+            "h": 21
+          },
+          {
+            "text": "Listen to Set 1: Synonyms & Anto",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          },
+          {
+            "text": "Homophones & Confused Words",
+            "w": 240,
+            "h": 21
+          },
+          {
+            "text": "Listen to Set 2: Homophones & Co",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Practise",
+        "h1FontSize": "22px"
+      },
+      "05b-practice-question": {
+        "label": "390-05b-practice-question",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 1075,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "",
+            "w": 26,
+            "h": 30
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "All Sets",
+            "w": 101,
+            "h": 36
+          },
+          {
+            "text": "Set Intro",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Stop",
+            "w": 79,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          },
+          {
+            "text": "1",
+            "w": 62,
+            "h": 38
+          },
+          {
+            "text": "2",
+            "w": 62,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": true,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 91,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "06-challenge": {
+        "label": "390-06-challenge",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 844,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 11,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "",
+            "w": 26,
+            "h": 30
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "🧩 Sentence Builder",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "🔤 Spelling Scramble",
+            "w": 166,
+            "h": 36
+          },
+          {
+            "text": "⚡ Match Pairs",
+            "w": 123,
+            "h": 36
+          },
+          {
+            "text": "Stop",
+            "w": 79,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 91,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Word Arcade Challenge",
+        "h1FontSize": "22px"
+      },
+      "07-assessment-start": {
+        "label": "390-07-assessment-start",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 844,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 5,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "AEIS Vocabulary & Spelling Exam",
+        "h1FontSize": "24px"
+      },
+      "07b-assessment-active": {
+        "label": "390-07b-assessment-active",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2590,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Listen",
+            "w": 88,
+            "h": 36
+          },
+          {
+            "text": "⚐ Mark for Review",
+            "w": 144,
+            "h": 36
+          },
+          {
+            "text": "1",
+            "w": 62,
+            "h": 38
+          },
+          {
+            "text": "2",
+            "w": 62,
+            "h": 38
+          },
+          {
+            "text": "3",
+            "w": 62,
+            "h": 38
+          },
+          {
+            "text": "4",
+            "w": 62,
+            "h": 38
+          },
+          {
+            "text": "5",
+            "w": 62,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "AEIS Vocabulary & Spelling Exam",
+        "h1FontSize": "24px"
+      },
+      "08-results": {
+        "label": "390-08-results",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 4323,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Review Lessons",
+            "w": 151,
+            "h": 36
+          },
+          {
+            "text": "Retake Exam",
+            "w": 133,
+            "h": 36
+          },
+          {
+            "text": "Claim Badge",
+            "w": 132,
+            "h": 36
+          },
+          {
+            "text": "All (12)",
+            "w": 75,
+            "h": 36
+          },
+          {
+            "text": "Mistakes (12)",
+            "w": 113,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 76,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Results",
+        "h1FontSize": "22px"
+      },
+      "09-certificate": {
+        "label": "390-09-certificate",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 1372,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Turn sound off",
+          "text": "",
+          "hasSvg": false,
+          "width": 26,
+          "height": 16
+        },
+        "smallTargetsCount": 7,
+        "smallTargetsSample": [
+          {
+            "text": "🗺️",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎯",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🎮",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "🏆",
+            "w": 44,
+            "h": 37
+          },
+          {
+            "text": "",
+            "w": 26,
+            "h": 30
+          },
+          {
+            "text": "Turn sound off",
+            "w": 26,
+            "h": 16
+          },
+          {
+            "text": "Stop Audio",
+            "w": 121,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "linear-gradient(90deg, rgb(15, 23, 42), rgb(30, 41, 59))",
+        "headerHeight": 91,
+        "headerDisplay": "block",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Vocabulary Explorer Complete!",
+        "h1FontSize": "22px"
+      }
+    },
+    "checks": {
+      "skippedToPageText": "Quick Check & Summary | Previous Page 3 of 3 Complete Lesson",
+      "ctrlAHijacked": true,
+      "examPersistedAfterRefresh": false,
+      "printHeaderDisplay": "block"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedReqs": []
+  }
+}

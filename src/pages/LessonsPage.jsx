@@ -1,529 +1,196 @@
-import { useEffect, useMemo, useState } from 'react';
-import { LESSONS } from '../data/lessonsData';
-import { CARD_THEMES, CORE_TOPICS } from '../data/moduleMeta';
+import { useState } from 'react';
+import { ALL_LESSONS, evaluateLessonPerformance, evaluateLessonRetention } from '../data/curriculumLessons';
+import { CORE_TOPICS } from '../data/moduleMeta';
 import { PRACTICE_WORLDS } from '../data/practiceData';
-import { VocabLab } from '../labs/VocabLabs';
-import { SubtopicVisual } from '../components/SubtopicVisuals';
-import { SceneImage } from '../components/SceneImage';
-import { CartoonPlayer } from '../components/CartoonPlayer';
-import { FeedbackPanel } from '../components/FeedbackPanel';
-import { MasteryBadge } from '../components/MasteryBadge';
-import { AudioButton } from '../components/AudioButton';
+import { SixPhaseLesson } from '../components/lesson/SixPhaseLesson';
+import { Badge } from '../components/ui/Badge';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import { ProgressBar } from '../components/ui/ProgressBar';
 import { Icon } from '../components/Icons';
-import { checkAnswer, shuffleArray } from '../utils/quizLogic';
-import { playAudioById, playSound, stopNarration } from '../utils/sound';
+import { playSound, stopNarration } from '../utils/sound';
 
-const CHAPTER_EMOJIS = {
-  'synonyms-antonyms': '⚖️',
-  'homophones-confused': '🔊',
-  'compound-words': '🧲',
-  'prefixes-suffixes': '🚂',
-  'word-families-roots': '🌳',
-  'contractions-expanded': '⚡',
-  'contextual-vocabulary': '🔍',
-  'emotions-actions-personalities': '🎭',
-  'descriptive-words-expressions': '🎨',
-  'commonly-misspelled': '🐀',
-  'idioms-expressions': '🍰',
-  'everyday-vocabulary': '🚌',
-};
-
-function buildLessonPages() {
-  return ['story-picture', 'play-try', 'check-summary'];
-}
+const PHASE_FILTERS = [
+  { id: 'ALL', label: 'All 12 Lessons' },
+  { id: 'Word Meaning', label: 'Word Meaning' },
+  { id: 'Word Building', label: 'Word Building' },
+  { id: 'Word Choice', label: 'Word Choice' },
+  { id: 'Spelling & Usage', label: 'Spelling & Usage' },
+];
 
 export function LessonsPage({
   hero = 'leo',
   soundEnabled,
   selectedLessonIdx,
   onSelectLessonIdx,
-  completedLessons,
-  solvedPracticeIds,
+  completedLessons = [],
+  solvedPracticeIds = [],
+  lessonStates = {},
+  onSaveLessonState,
   onLessonComplete,
   onOpenPractice,
+  onOpenRevision,
   onOpenChallenge,
   onOpenQuiz,
+  onRecordMistake,
+  wordBookBookmarks = [],
+  onToggleBookmark,
 }) {
-  const [lessonPage, setLessonPage] = useState(0);
   const [phaseFilter, setPhaseFilter] = useState('ALL');
-  const [checkPicks, setCheckPicks] = useState({});
-  const [checkHints, setCheckHints] = useState({});
-  const [showCompleteModal, setShowCompleteModal] = useState(false);
+  const lesson = selectedLessonIdx !== null ? ALL_LESSONS[selectedLessonIdx] : null;
 
-  const lesson = selectedLessonIdx !== null ? LESSONS[selectedLessonIdx] : null;
-  const pageFlow = useMemo(() => buildLessonPages(lesson), [lesson?.id]);
-  const totalPages = pageFlow.length;
-  const currentView = pageFlow[lessonPage] || pageFlow[0];
-
-  const shuffledChecks = useMemo(() => {
-    if (!lesson) return {};
-    const m = {};
-    for (const q of lesson.quickChecks) {
-      m[q.id] = shuffleArray(q.options);
-    }
-    return m;
-  }, [lesson?.id]);
-
-  const sec1 = lesson ? lesson.sections[0] : null;
-  const sec2 = lesson ? lesson.sections[1] : null;
-
-  const pageAudio = useMemo(() => {
-    if (!lesson) return null;
-    if (currentView === 'play-try' && sec1) {
-      return {
-        id: `lesson-${lesson.id}-sec1`,
-        text: `${sec1.title}. ${sec1.points.map((pt) => `${pt.name}. ${pt.desc}`).join(' ')}`,
-        label: 'Listen to Rules',
-      };
-    }
-    if (currentView === 'check-summary') {
-      return {
-        id: `lesson-${lesson.id}-summary`,
-        text: lesson.summary.join(' '),
-        label: 'Listen to Summary',
-      };
-    }
-    return {
-      id: `lesson-${lesson.id}-narration`,
-      text: `${lesson.title}. ${lesson.intro} ${lesson.definition}`,
-      label: 'Listen to Lesson',
-    };
-  }, [lesson, currentView, sec1]);
-
-  useEffect(() => {
-    stopNarration();
-    setLessonPage(0);
-    setCheckPicks({});
-    setCheckHints({});
-    setShowCompleteModal(false);
-  }, [selectedLessonIdx]);
-
-  // Auto-play page narration (Step 1 is narrated per-beat inside AnimeStoryStage)
-  useEffect(() => {
-    if (!lesson || !pageAudio || !soundEnabled || showCompleteModal || currentView === 'story-picture') return undefined;
-    playAudioById(pageAudio.id, pageAudio.text, true);
-    return () => stopNarration();
-  }, [lesson?.id, pageAudio?.id, currentView, soundEnabled, showCompleteModal]);
-
-  // === 12 LESSONS CARD GRID VIEW ===
   if (!lesson) {
-    return (
-      <section aria-label="Pip's Cartoon Episodes">
-        <div className="page-toolbar">
-          <div className="page-title-row">
-            <h1>📺 Pip’s Word Show</h1>
-            <span className="count-pill">{completedLessons.length} / {LESSONS.length} Episodes Watched</span>
-          </div>
+    const visibleTopics = CORE_TOPICS.filter((t) => phaseFilter === 'ALL' || t.phase === phaseFilter);
+    const firstUndoneIdx = CORE_TOPICS.findIndex((t) => !completedLessons.includes(t.id));
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button type="button" className="btn btn-outline btn-sm" onClick={onOpenPractice}>
+    return (
+      <section className="ds-lessons-hub" aria-label="All 12 Primary 3 Lessons">
+        <div className="ds-page-header">
+          <div>
+            <Badge tone="brand">Structured 6-Phase Curriculum</Badge>
+            <h1 className="ds-page-title" style={{ marginTop: 8 }}>Primary 3 Vocabulary &amp; Spelling Lessons</h1>
+            <p className="ds-page-subtitle">
+              Each lesson teaches through Discover, Understand, Learn Together, Play &amp; Practise, Remember, and Show What You Know.
+            </p>
+          </div>
+          <div className="ds-banner-actions">
+            <Button variant="outline" size="sm" onClick={onOpenRevision}>
+              <Icon name="bookmark" size={16} />
+              <span>Word Book &amp; Review</span>
+            </Button>
+            <Button variant="outline" size="sm" onClick={onOpenPractice}>
               <Icon name="compass" size={16} />
-              <span>🎯 Training</span>
-            </button>
-            <button type="button" className="btn btn-outline btn-sm" onClick={onOpenChallenge}>
-              <Icon name="spark" size={16} />
-              <span>🎮 Arcade</span>
-            </button>
-            <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
-              <Icon name="check" size={16} />
-              <span>🏆 Boss Quiz</span>
-            </button>
+              <span>Practice Sets</span>
+            </Button>
+            <Button variant="primary" size="sm" onClick={onOpenQuiz}>
+              <Icon name="check-circle" size={16} />
+              <span>Assessment</span>
+            </Button>
           </div>
         </div>
 
-        <div className="lab-pill-row" style={{ marginBottom: 16 }}>
-          {[
-            { id: 'ALL', label: '🏝️ All 12 Islands' },
-            { id: 'Word Meaning', label: '🔍 Word Meaning' },
-            { id: 'Word Building', label: '🧱 Word Building' },
-            { id: 'Word Choice', label: '🎨 Word Choice' },
-            { id: 'Spelling & Usage', label: '🛠️ Spelling & Usage' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`btn btn-sm ${phaseFilter === tab.id ? 'btn-primary' : 'btn-outline'}`}
-              onClick={() => {
-                playSound('tap', soundEnabled);
-                setPhaseFilter(tab.id);
-              }}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="island-map-canvas">
-          <div className="island-path-list">
-            {LESSONS.map((l, idx) => {
-              const topicMeta = CORE_TOPICS[idx];
-              if (phaseFilter !== 'ALL' && topicMeta?.phase !== phaseFilter) return null;
-              const theme = CARD_THEMES[idx % CARD_THEMES.length];
-              const world = PRACTICE_WORLDS.find((w) => w.topicId === l.id);
-              const solvedInWorld = world ? world.questions.filter((q) => solvedPracticeIds.includes(q.id)).length : 0;
-              const totalInWorld = world ? world.questions.length : 5;
-              const done = completedLessons.includes(l.id);
-              const firstUndoneIdx = LESSONS.findIndex((x) => !completedLessons.includes(x.id));
-              const isCurrent = idx === (firstUndoneIdx === -1 ? 0 : firstUndoneIdx);
-              const emoji = CHAPTER_EMOJIS[l.id] || '✨';
-              const alignClass = idx % 3 === 1 ? 'is-right' : idx % 3 === 2 ? 'is-center' : '';
-
-              return (
-                <div key={l.id} className={`island-row ${alignClass}`}>
-                  <button
-                    type="button"
-                    className={`island-node ${done ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}`}
-                    style={{ '--card-accent': theme.accent }}
-                    onClick={() => onSelectLessonIdx(idx)}
-                    aria-label={`Open Island ${l.number}: ${l.title}`}
-                  >
-                    <div className="island-emblem" aria-hidden="true">{emoji}</div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                        <span style={{ fontSize: 11.5, fontWeight: 900, textTransform: 'uppercase', color: done ? '#059669' : theme.accent }}>
-                          {isCurrent ? `${hero === 'mei' ? '👧 Mei' : '🧒 Leo'} · Next Ep. ` : ''}Ep. {l.number}
-                        </span>
-                        <span style={{ fontSize: 12, fontWeight: 900, color: done ? '#059669' : '#64748b' }}>
-                          {done ? '⭐ Cleared' : `🎯 ${solvedInWorld}/${totalInWorld}`}
-                        </span>
-                      </div>
-                      <strong style={{ display: 'block', fontSize: 16.5, color: '#0f172a', marginTop: 2 }}>{l.title}</strong>
-                      <span style={{ display: 'block', fontSize: 13, color: '#64748b', fontWeight: 700, marginTop: 2 }}>{l.subtitle}</span>
-                    </div>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  const nextLesson = selectedLessonIdx < LESSONS.length - 1 ? LESSONS[selectedLessonIdx + 1] : null;
-
-  const handleCheckPick = (q, opt) => {
-    stopNarration();
-    const ok = checkAnswer(q, opt);
-    setCheckPicks((prev) => ({ ...prev, [q.id]: { opt, ok } }));
-    playSound(ok ? 'correct' : 'retry', soundEnabled);
-    if (ok) {
-      playAudioById(`${q.id}-e`, q.explanation, soundEnabled);
-    } else {
-      playAudioById('feedback-try-again', 'Check the hint and try another answer.', soundEnabled);
-    }
-  };
-
-  const handleFinishLessonClick = () => {
-    stopNarration();
-    onLessonComplete(lesson.id);
-    playSound('celebrate', soundEnabled);
-    playAudioById('section-completed', 'Congratulations! You completed this lesson.', soundEnabled);
-    setShowCompleteModal(true);
-  };
-
-  const goPage = (p) => {
-    stopNarration();
-    setLessonPage(p);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const renderIntroHero = () => (
-    <div className="lesson-hero-row">
-      <div className="lesson-hero-media">
-        <InteractiveScene topicId={lesson.id} src={lesson.image} alt={`${lesson.title} interactive scene`} soundEnabled={soundEnabled} />
-      </div>
-      <div>
-        <p style={{ fontSize: 16, margin: '0 0 10px', color: 'var(--text-body)' }}>{lesson.intro}</p>
-        <div className="loop-step is-rule" style={{ margin: 0, padding: '12px 15px' }}>
-          <div className="loop-header" style={{ marginBottom: 4 }}>
-            <span className="step-chip"><Icon name="book" size={14} /> Short Definition</span>
-          </div>
-          <p style={{ fontSize: 16.5, fontWeight: 800, color: 'var(--text)', margin: 0 }}>{lesson.definition}</p>
-        </div>
-        <div className="lesson-goals-card">
-          <span className="step-chip"><Icon name="check" size={14} /> What You Will Learn</span>
-          <ul className="lesson-goals-list">
-            {lesson.objectives.map((obj) => (
-              <li key={obj}>{obj}</li>
+        <Card padding="sm" className="ds-filter-bar">
+          <div className="ds-filter-pills" role="tablist" aria-label="Filter lessons by strand">
+            {PHASE_FILTERS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={phaseFilter === tab.id}
+                className={`ds-btn ds-btn-sm ${phaseFilter === tab.id ? 'ds-btn-primary' : 'ds-btn-outline'}`}
+                onClick={() => {
+                  playSound('tap', soundEnabled);
+                  setPhaseFilter(tab.id);
+                }}
+              >
+                {tab.label}
+              </button>
             ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
-
-  const renderSection = (sec, compact = false, showHeading = true, sectionKey = 'sec1') => {
-    if (!sec) return null;
-    const secText = `${sec.title}. ${sec.points.map((pt) => `${pt.name}. ${pt.desc}`).join(' ')}`;
-    return (
-      <div style={{ marginTop: compact ? 8 : 0 }}>
-        {showHeading ? (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
-            <h2 className="section-heading" style={{ fontSize: compact ? 19 : 21, margin: 0 }}>
-              {sec.code} · {sec.title}
-            </h2>
-            <AudioButton
-              audioId={`lesson-${lesson.id}-${sectionKey}`}
-              text={secText}
-              soundEnabled={soundEnabled}
-              compact
-              label={`Listen to ${sec.title}`}
-            />
           </div>
-        ) : null}
-        <div className="visual-lesson-box" style={{ padding: compact ? 14 : 18, marginBottom: 12 }}>
-          <SubtopicVisual id={sec.visualId} />
-        </div>
-        <div className="mobile-swipe-hint" aria-hidden="true">← Swipe diagram to view all →</div>
-        <div className="subtopics-stack" style={{ marginBottom: 12 }}>
-          {sec.points.map((pt) => (
-            <div key={pt.name} className="subtopic-card" style={{ padding: compact ? '10px 12px' : '12px 14px' }}>
-              <span className="subtopic-code">✓</span>
-              <div>
-                <div className="subtopic-title">{pt.name}</div>
-                <p className="subtopic-rule" style={{ margin: 0 }}>{pt.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  };
+          <span className="ds-muted-meta">{completedLessons.length} / {CORE_TOPICS.length} completed</span>
+        </Card>
 
-  const renderMistakes = (showLabel = true) => (
-    <div className="lesson-compact-mistakes">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        {showLabel ? <span className="small-label">Common Mistakes to Avoid</span> : <span className="small-label">Avoid vs Better</span>}
-        <AudioButton
-          audioId={`lesson-${lesson.id}-mistakes`}
-          text={lesson.mistakes.map((m) => `Avoid: ${m.wrong} Better: ${m.right} Why: ${m.why}`).join(' ')}
-          soundEnabled={soundEnabled}
-          compact
-          label="Listen to common mistakes"
-        />
-      </div>
-      {lesson.mistakes.map((m, idx) => (
-        <div key={idx} className="loop-step" style={{ margin: 0, padding: '12px 14px', background: '#faf9fd' }}>
-          <div className="wr-grid" style={{ marginBottom: 6 }}>
-            <div className="wr-card is-wrong" style={{ padding: '10px 12px' }}>
-              <div className="wr-label">✗ Avoid</div>
-              <div className="wr-text" style={{ fontSize: 16 }}>{m.wrong}</div>
-            </div>
-            <div className="wr-card is-right" style={{ padding: '10px 12px' }}>
-              <div className="wr-label">✓ Better</div>
-              <div className="wr-text" style={{ fontSize: 16 }}>{m.right}</div>
-            </div>
-          </div>
-          <p style={{ margin: 0, fontSize: 14, color: 'var(--text-muted)', fontWeight: 700 }}>Why: {m.why}</p>
+        <div className="ds-lessons-grid">
+          {visibleTopics.map((topicMeta) => {
+            const idx = topicMeta.num - 1;
+            const fullLesson = ALL_LESSONS[idx];
+            const saved = lessonStates[topicMeta.id] || null;
+            const done = completedLessons.includes(topicMeta.id);
+            const isNext = idx === (firstUndoneIdx === -1 ? 0 : firstUndoneIdx);
+            const world = PRACTICE_WORLDS.find((w) => w.topicId === topicMeta.id);
+            const worldSolved = world ? world.questions.filter((q) => solvedPracticeIds.includes(q.id)).length : 0;
+            const worldTotal = world ? world.questions.length : 5;
+
+            const savedPhaseIdx = typeof saved?.phaseIdx === 'number' ? saved.phaseIdx : 0;
+            const inProgress = !done && (savedPhaseIdx > 0 || saved?.checkpointPick || Object.keys(saved?.assessAnswers || {}).length > 0);
+            const retention = evaluateLessonRetention(saved?.completedAt, saved?.retainedAt);
+
+            let checkScore = null;
+            if (saved?.assessSubmitted && fullLesson?.assess) {
+              checkScore = fullLesson.assess.filter((q) => {
+                const raw = saved.assessAnswers?.[q.id];
+                if (q.inputType === 'text') {
+                  return (q.acceptedAnswers || []).some(
+                    (a) => String(a).toLowerCase() === String(raw || '').trim().replace(/[\u2018\u2019]/g, "'").toLowerCase()
+                  );
+                }
+                return raw === q.answer;
+              }).length;
+            }
+            const perf = checkScore !== null ? evaluateLessonPerformance(checkScore, fullLesson.assess.length, 0) : null;
+
+            return (
+              <Card key={topicMeta.id} padding="md" className={`ds-lesson-card ${done ? 'is-done' : ''} ${isNext ? 'is-current' : ''}`}>
+                <div className="ds-lesson-media">
+                  <img src={topicMeta.image} alt={`${topicMeta.title} illustration`} />
+                  <span className="ds-lesson-code-tag">{topicMeta.code}</span>
+                </div>
+
+                <div className="ds-lesson-body">
+                  <div className="ds-card-eyebrow-row">
+                    <Badge tone={done ? 'success' : inProgress || isNext ? 'accent' : 'neutral'}>
+                      {done ? 'Completed' : inProgress ? `Phase ${savedPhaseIdx + 1}/6` : isNext ? 'Recommended Next' : topicMeta.phase}
+                    </Badge>
+                    <span className="ds-muted-meta">{fullLesson.estimatedTime.split(' (')[0]}</span>
+                  </div>
+
+                  <h2 className="ds-card-title">{topicMeta.title}</h2>
+                  <p className="ds-card-desc">{topicMeta.summary}</p>
+
+                  <div className="ds-lesson-meta-rows">
+                    <ProgressBar
+                      value={done ? 6 : Math.max(inProgress ? savedPhaseIdx + 1 : 0, 0)}
+                      max={6}
+                      label={done ? '6 / 6 phases complete' : inProgress ? `Resume at Phase ${savedPhaseIdx + 1} (${fullLesson.phases[savedPhaseIdx]?.label})` : 'Not started yet'}
+                      tone={done ? 'success' : 'brand'}
+                      size="sm"
+                    />
+                    <div className="ds-lesson-chips">
+                      <span className="ds-mini-stat">Practice {worldSolved}/{worldTotal}</span>
+                      {perf ? <span className="ds-mini-stat">Check {checkScore}/6 · {perf.band}</span> : null}
+                      {done ? <span className="ds-mini-stat">{retention.status}</span> : null}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="ds-card-footer">
+                  <Button
+                    variant={done ? 'outline' : 'primary'}
+                    size="sm"
+                    onClick={() => {
+                      stopNarration();
+                      playSound('tap', soundEnabled);
+                      onSelectLessonIdx(idx);
+                    }}
+                  >
+                    <span>{done ? 'Revisit Lesson' : inProgress ? 'Resume Lesson' : 'Start Lesson'}</span>
+                    <Icon name="arrow-right" size={15} />
+                  </Button>
+                </div>
+              </Card>
+            );
+          })}
         </div>
-      ))}
-    </div>
-  );
-
-  const renderLab = (title = 'Try It · Interactive Mini-Lab') => (
-    <div className="loop-step is-lab" style={{ marginTop: 12 }}>
-      <div className="loop-header" style={{ marginBottom: 8 }}>
-        <span className="step-chip"><Icon name="spark" size={14} /> {title}</span>
-      </div>
-      <VocabLab type={lesson.labType} />
-    </div>
-  );
-
-  if (currentView === 'story-picture') {
-    return (
-      <section aria-label={`Episode ${lesson.number}: ${lesson.title}`}>
-        <CartoonPlayer
-          lesson={lesson}
-          hero={hero}
-          soundEnabled={soundEnabled}
-          onFinishWatch={() => setLessonPage(2)}
-          onBackToEpisodes={() => onSelectLessonIdx(null)}
-        />
       </section>
     );
   }
 
   return (
-    <section className="theater-screen" aria-label={`Episode ${lesson.number}: ${lesson.title}`}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => setLessonPage(0)}>
-          <Icon name="back" size={16} />
-          <span>Back to Cartoon</span>
-        </button>
-
-        <AudioButton
-          audioId={pageAudio.id}
-          text={pageAudio.text}
-          soundEnabled={soundEnabled}
-          label={pageAudio.label}
-          stopLabel="Stop Audio"
-        />
-      </div>
-
-      <span className="eyebrow is-purple">{CHAPTER_EMOJIS[lesson.id] || '✨'} Episode {lesson.number} · Star Quiz</span>
-
-      {currentView === 'play-try' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 10 }}>🧩 Play &amp; Try · {lesson.title}</h1>
-          {renderLab('Try It · Interactive Game')}
-          <div style={{ marginTop: 16 }}>
-            {renderSection(sec1, true, true, 'sec1')}
-          </div>
-        </div>
-      ) : null}
-
-      {currentView === 'check-summary' ? (
-        <div style={{ marginTop: 6 }}>
-          <h1 className="screen-title" style={{ marginBottom: 12 }}>Quick Check & Summary</h1>
-
-          {lesson.quickChecks.map((q, qIdx) => {
-            const pick = checkPicks[q.id];
-            const opts = shuffledChecks[q.id] || q.options;
-            const hintOpen = Boolean(checkHints[q.id]);
-            return (
-              <div key={q.id} className="loop-step is-trap">
-                <div className="loop-header">
-                  <span className="step-chip"><Icon name="check" size={14} /> Check {qIdx + 1} of {lesson.quickChecks.length}</span>
-                  <AudioButton audioId={`${q.id}-q`} text={q.question} soundEnabled={soundEnabled} compact label="Read question" />
-                </div>
-                <p style={{ fontWeight: 700, fontSize: 17.5, marginBottom: 10 }}>{q.question}</p>
-                <div className="options-grid cols-3">
-                  {opts.map((opt) => {
-                    const isThis = pick?.opt === opt;
-                    const cls = isThis ? (pick.ok ? 'is-correct' : 'is-retry') : '';
-                    return (
-                      <button key={opt} type="button" className={`option-btn ${cls}`} onClick={() => handleCheckPick(q, opt)}>
-                        {isThis ? <Icon name={pick.ok ? 'check' : 'retry'} size={16} /> : null}
-                        <span>{opt}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-                  {!pick?.ok ? (
-                    <div>
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm"
-                        onClick={() => {
-                          const nextOpen = !hintOpen;
-                          setCheckHints((prev) => ({ ...prev, [q.id]: nextOpen }));
-                          if (nextOpen) playAudioById(`${q.id}-h`, q.hint, soundEnabled);
-                          else stopNarration();
-                        }}
-                      >
-                        <Icon name="hint" size={15} />
-                        <span>{hintOpen ? 'Hide Hint' : 'Show Hint'}</span>
-                      </button>
-                    </div>
-                  ) : null}
-                  {hintOpen && !pick?.ok ? (
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                      <div style={{ flex: 1 }}><FeedbackPanel state="hint" title="Hint" message={q.hint} /></div>
-                      <AudioButton audioId={`${q.id}-h`} text={q.hint} soundEnabled={soundEnabled} compact label="Listen to hint" />
-                    </div>
-                  ) : null}
-                  {pick ? (
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                      <div style={{ flex: 1 }}>
-                        <FeedbackPanel
-                          state={pick.ok ? 'correct' : 'retry'}
-                          title={pick.ok ? 'Well done!' : 'Try again'}
-                          message={pick.ok ? q.explanation : 'Look at the hint and choose another answer.'}
-                        />
-                      </div>
-                      {pick.ok ? <AudioButton audioId={`${q.id}-e`} text={q.explanation} soundEnabled={soundEnabled} compact label="Listen to explanation" /> : null}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
-
-          <div className="loop-step is-rule">
-            <div className="loop-header">
-              <span className="step-chip"><Icon name="spark" size={14} /> Lesson Summary</span>
-              <AudioButton audioId={`lesson-${lesson.id}-summary`} text={lesson.summary.join(' ')} soundEnabled={soundEnabled} compact label="Listen to summary" />
-            </div>
-            <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 6, fontWeight: 700 }}>
-              {lesson.summary.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      ) : null}
-
-      <div className="lesson-pager">
-        <button type="button" className="btn btn-outline" disabled={lessonPage === 0} onClick={() => goPage(lessonPage - 1)}>
-          <Icon name="back" size={16} />
-          <span>Previous</span>
-        </button>
-
-        <span className="small-label">Page {lessonPage + 1} of {totalPages}</span>
-
-        {lessonPage < totalPages - 1 ? (
-          <button type="button" className="btn btn-primary" onClick={() => goPage(lessonPage + 1)}>
-            <span>Next</span>
-            <Icon name="next" size={16} />
-          </button>
-        ) : (
-          <button type="button" className="btn btn-secondary" onClick={handleFinishLessonClick}>
-            <Icon name="check" size={16} />
-            <span>{nextLesson ? 'Complete Lesson' : 'Finish All Lessons'}</span>
-          </button>
-        )}
-      </div>
-
-      {showCompleteModal ? (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lesson-done-title">
-          <div className="modal-card" style={{ textAlign: 'center', maxWidth: 460 }}>
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
-              <MasteryBadge size={92} />
-            </div>
-            <span className="eyebrow is-purple" style={{ marginBottom: 8 }}>{lesson.code} Complete</span>
-            <h2 id="lesson-done-title" style={{ fontSize: 25, fontWeight: 800, marginBottom: 8 }}>
-              Congratulations!
-            </h2>
-            <p style={{ color: 'var(--text-body)', fontSize: 16, marginBottom: 10 }}>
-              You completed <strong>Lesson {lesson.number}: {lesson.title}</strong>!
-            </p>
-            <p style={{ color: 'var(--text-muted)', fontSize: 15, marginBottom: 20 }}>
-              {nextLesson
-                ? `Ready for Chapter ${nextLesson.number}: ${nextLesson.title}?`
-                : 'You finished all 12 chapters! Ready for Practice?'}
-            </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => {
-                  setShowCompleteModal(false);
-                  onSelectLessonIdx(null);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              >
-                All Chapters
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setShowCompleteModal(false);
-                  setLessonPage(0);
-                  if (nextLesson) onSelectLessonIdx(selectedLessonIdx + 1);
-                  else onOpenPractice();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              >
-                <span>{nextLesson ? `Start Chapter ${nextLesson.number} →` : 'Go to Practice →'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
-    </section>
+    <SixPhaseLesson
+      lesson={lesson}
+      hero={hero}
+      soundEnabled={soundEnabled}
+      savedState={lessonStates[lesson.id] || null}
+      onSaveState={(nextState) => onSaveLessonState?.(lesson.id, nextState)}
+      onBackToLessons={() => onSelectLessonIdx(null)}
+      onLessonComplete={onLessonComplete}
+      hasNextLesson={selectedLessonIdx < ALL_LESSONS.length - 1}
+      onNextLesson={() => onSelectLessonIdx(selectedLessonIdx + 1)}
+      onOpenPractice={onOpenPractice}
+      onOpenRevision={onOpenRevision}
+      onRecordMistake={onRecordMistake}
+      wordBookBookmarks={wordBookBookmarks}
+      onToggleBookmark={onToggleBookmark}
+    />
   );
 }

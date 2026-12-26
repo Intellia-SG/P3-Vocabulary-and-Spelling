@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { playSound } from '../utils/sound';
 
 /* 1. V-01 Word Magnet Sorter (Same vs Opposite) */
-function SynonymAntonymLab() {
+function SynonymAntonymLab({ soundEnabled = true }) {
   const cards = [
     { id: 'c1', word: 'glad (for happy)', bucket: 'same' },
     { id: 'c2', word: 'tiny (for giant)', bucket: 'opp' },
@@ -17,11 +17,11 @@ function SynonymAntonymLab() {
   const sortTo = (bucket) => {
     if (!cur) return;
     if (cur.bucket === bucket) {
-      playSound(idx === cards.length - 1 ? 'celebrate' : 'correct', true);
+      playSound(idx === cards.length - 1 ? 'celebrate' : 'correct', soundEnabled);
       setMsg({ ok: true, text: `✓ Nice! "${cur.word}" goes in ${bucket === 'same' ? 'SAME (=)' : 'OPPOSITE (↔)'}!` });
       setIdx((i) => i + 1);
     } else {
-      playSound('retry', true);
+      playSound('retry', soundEnabled);
       setMsg({ ok: false, text: '↻ Oops! Think: do those two words mean the same or the opposite?' });
     }
   };
@@ -38,7 +38,7 @@ function SynonymAntonymLab() {
             <button type="button" className="btn btn-primary" onClick={() => sortTo('same')}>
               = SAME (Synonym)
             </button>
-            <button type="button" className="btn btn-teal" onClick={() => sortTo('opp')}>
+            <button type="button" className="btn btn-secondary" onClick={() => sortTo('opp')}>
               ↔ OPPOSITE (Antonym)
             </button>
           </div>
@@ -54,14 +54,14 @@ function SynonymAntonymLab() {
 }
 
 /* 2. V-02 Tap-to-Fill Story Slots (Homophones) */
-function HomophonePickLab() {
+function HomophonePickLab({ soundEnabled = true }) {
   const [slot1, setSlot1] = useState(null);
   const [slot2, setSlot2] = useState(null);
   const [activeSlot, setActiveSlot] = useState(1);
   const bank = ['see', 'sea', 'hear', 'here'];
 
   const pickWord = (w) => {
-    playSound('tap', true);
+    playSound('tap', soundEnabled);
     if (activeSlot === 1) {
       setSlot1(w);
       setActiveSlot(2);
@@ -106,7 +106,7 @@ function HomophonePickLab() {
 }
 
 /* 3. V-03 Compound Word Block Snapper */
-function CompoundBuilderLab() {
+function CompoundBuilderLab({ soundEnabled = true }) {
   const leftBlocks = ['sun', 'rain', 'note', 'butter'];
   const rightBlocks = ['fly', 'book', 'flower', 'coat'];
   const validMap = {
@@ -126,13 +126,13 @@ function CompoundBuilderLab() {
     const key = `${l}+${r}`;
     if (validMap[key]) {
       const word = validMap[key];
-      playSound('correct', true);
+      playSound('correct', soundEnabled);
       if (!solved.includes(word)) setSolved((p) => [...p, word]);
       setFeedback({ ok: true, msg: `✓ Snapped! ${l} + ${r} = ${word}` });
       setSelLeft(null);
       setSelRight(null);
     } else {
-      playSound('retry', true);
+      playSound('retry', soundEnabled);
       setFeedback({ ok: false, msg: `↻ "${l}${r}" doesn't snap — try another pair!` });
       setSelLeft(null);
       setSelRight(null);
@@ -152,7 +152,7 @@ function CompoundBuilderLab() {
                 type="button"
                 className={`word-tile ${selLeft === w ? 'is-placed' : ''}`}
                 onClick={() => {
-                  playSound('tap', true);
+                  playSound('tap', soundEnabled);
                   setSelLeft(w);
                   setFeedback(null);
                   if (selRight) trySnap(w, selRight);
@@ -172,7 +172,7 @@ function CompoundBuilderLab() {
                 type="button"
                 className={`word-tile ${selRight === w ? 'is-placed' : ''}`}
                 onClick={() => {
-                  playSound('tap', true);
+                  playSound('tap', soundEnabled);
                   setSelRight(w);
                   setFeedback(null);
                   if (selLeft) trySnap(selLeft, w);
@@ -199,7 +199,7 @@ function CompoundBuilderLab() {
 }
 
 /* 4. V-04 Word Train Builder (Prefixes & Suffixes) */
-function AffixMakerLab() {
+function AffixMakerLab({ soundEnabled = true }) {
   const targets = [
     { clue: 'Make a word meaning "NOT possible"', root: 'possible', part: 'im-', pos: 'front', result: 'impossible' },
     { clue: 'Make a word meaning "spell WRONGLY"', root: 'spell', part: 'mis-', pos: 'front', result: 'misspell' },
@@ -227,7 +227,7 @@ function AffixMakerLab() {
             className={`word-tile ${picked === p ? 'is-placed' : ''}`}
             onClick={() => {
               setPicked(p);
-              playSound(p === cur.part ? 'correct' : 'retry', true);
+              playSound(p === cur.part ? 'correct' : 'retry', soundEnabled);
             }}
           >
             {p}
@@ -239,7 +239,7 @@ function AffixMakerLab() {
           <div className="exam-callout is-correct" style={{ marginTop: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <span>✓ Train built: <strong>{cur.result}</strong>!</span>
             {idx < targets.length - 1 ? (
-              <button type="button" className="btn btn-teal btn-sm" onClick={() => { setIdx(idx + 1); setPicked(null); }}>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setIdx(idx + 1); setPicked(null); }}>
                 Next Train →
               </button>
             ) : null}
@@ -253,7 +253,7 @@ function AffixMakerLab() {
 }
 
 /* 5. V-05 Root Word Scissors (Peel off prefix & suffix) */
-function RootTreeLab() {
+function RootTreeLab({ soundEnabled = true }) {
   const [cutPre, setCutPre] = useState(false);
   const [cutSuf, setCutSuf] = useState(false);
   const done = cutPre && cutSuf;
@@ -265,7 +265,7 @@ function RootTreeLab() {
         <button
           type="button"
           className={`word-tile ${cutPre ? 'is-used' : ''}`}
-          onClick={() => { playSound('tap', true); setCutPre(true); }}
+          onClick={() => { playSound('tap', soundEnabled); setCutPre(true); }}
         >
           {cutPre ? '✂️ un-' : 'un- (snip!)'}
         </button>
@@ -273,7 +273,7 @@ function RootTreeLab() {
         <button
           type="button"
           className={`word-tile ${cutSuf ? 'is-used' : ''}`}
-          onClick={() => { playSound('tap', true); setCutSuf(true); }}
+          onClick={() => { playSound('tap', soundEnabled); setCutSuf(true); }}
         >
           {cutSuf ? '✂️ -ness' : '-ness (snip!)'}
         </button>
@@ -288,7 +288,7 @@ function RootTreeLab() {
 }
 
 /* 6. V-06 Pop-the-Letter Contraction Machine */
-function ContractionFlipLab() {
+function ContractionFlipLab({ soundEnabled = true }) {
   const items = [
     { id: 'c1', left: 'do + n', pop: 'o', right: 't', result: "don't" },
     { id: 'c2', left: 'I + ', pop: 'a', right: 'm', result: "I'm" },
@@ -297,7 +297,7 @@ function ContractionFlipLab() {
   const [popped, setPopped] = useState([]);
 
   const popIt = (id) => {
-    playSound('correct', true);
+    playSound('correct', soundEnabled);
     setPopped((p) => (p.includes(id) ? p : [...p, id]));
   };
 
@@ -334,17 +334,20 @@ function ContractionFlipLab() {
 }
 
 /* 7. V-07 Tap-the-Clue Sentence Detective */
-function ContextDetectiveLab() {
+function ContextDetectiveLab({ soundEnabled = true }) {
   const words = ['The', 'glass', 'vase', 'is', 'fragile,', 'so', 'hold', 'it', 'gently.'];
   const clues = new Set(['hold', 'it', 'gently.']);
   const [picked, setPicked] = useState([]);
+  const [hintMsg, setHintMsg] = useState(null);
 
   const tapWord = (w) => {
     if (clues.has(w)) {
-      playSound('correct', true);
+      playSound('correct', soundEnabled);
       setPicked((p) => (p.includes(w) ? p : [...p, w]));
+      setHintMsg(null);
     } else {
-      playSound('retry', true);
+      playSound('retry', soundEnabled);
+      setHintMsg(`"${w}" is not a clue for "fragile". Look for words showing how to handle the vase.`);
     }
   };
 
@@ -369,8 +372,9 @@ function ContextDetectiveLab() {
           );
         })}
       </div>
+      {hintMsg && !foundAll ? <div className="exam-callout is-retry" style={{ marginTop: 10 }} aria-live="polite">{hintMsg}</div> : null}
       {foundAll ? (
-        <div className="exam-callout is-correct" style={{ marginTop: 10 }}>
+        <div className="exam-callout is-correct" style={{ marginTop: 10 }} aria-live="polite">
           ✓ Clue found: “hold it gently” → <strong>fragile</strong> means easily broken!
         </div>
       ) : null}
@@ -379,7 +383,7 @@ function ContextDetectiveLab() {
 }
 
 /* 8. V-08 Emoji-to-Word Character Matcher */
-function EmotionMatcherLab() {
+function EmotionMatcherLab({ soundEnabled = true }) {
   const pairs = [
     { id: 'e1', emoji: '🤩', word: 'thrilled (super excited)' },
     { id: 'e2', emoji: '🤫', word: 'tiptoed (walked quietly)' },
@@ -387,16 +391,22 @@ function EmotionMatcherLab() {
   ];
   const [sel, setSel] = useState(null);
   const [matched, setMatched] = useState([]);
+  const [msg, setMsg] = useState(null);
 
   const matchRight = (id) => {
-    if (!sel) return;
+    if (!sel) {
+      setMsg('Tap an emoji on the left first, then tap its matching word.');
+      return;
+    }
     if (sel === id) {
-      playSound('correct', true);
+      playSound('correct', soundEnabled);
       setMatched((p) => [...p, id]);
       setSel(null);
+      setMsg(null);
     } else {
-      playSound('retry', true);
+      playSound('retry', soundEnabled);
       setSel(null);
+      setMsg('Not a match — check the expression and try again.');
     }
   };
 
@@ -412,7 +422,7 @@ function EmotionMatcherLab() {
               disabled={matched.includes(p.id)}
               className={`word-tile ${sel === p.id ? 'is-placed' : ''}`}
               style={{ fontSize: 22 }}
-              onClick={() => { playSound('tap', true); setSel(p.id); }}
+              onClick={() => { playSound('tap', soundEnabled); setSel(p.id); setMsg(null); }}
             >
               {matched.includes(p.id) ? '✓' : p.emoji}
             </button>
@@ -433,13 +443,14 @@ function EmotionMatcherLab() {
           ))}
         </div>
       </div>
-      {matched.length === 3 ? <div className="exam-callout is-correct" style={{ marginTop: 10 }}>🎉 Awesome! All 3 matched!</div> : null}
+      {msg && matched.length < 3 ? <div className="exam-callout is-retry" style={{ marginTop: 10 }} aria-live="polite">{msg}</div> : null}
+      {matched.length === 3 ? <div className="exam-callout is-correct" style={{ marginTop: 10 }} aria-live="polite">Awesome! All 3 matched!</div> : null}
     </div>
   );
 }
 
 /* 9. V-09 Boring-to-Vivid Story Upgrader */
-function VividUpgradeLab() {
+function VividUpgradeLab({ soundEnabled = true }) {
   const [up1, setUp1] = useState(false);
   const [up2, setUp2] = useState(false);
   const [up3, setUp3] = useState(false);
@@ -449,15 +460,15 @@ function VividUpgradeLab() {
       <p className="small-label">✨ Tap each plain dashed word to transform it into a vivid five-sense word!</p>
       <div className="tile-drop-line" style={{ marginTop: 10, fontSize: 16.5, fontWeight: 700, justifyContent: 'center' }}>
         <span>“In the</span>
-        <button type="button" className={`word-tile ${up1 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', true); setUp1(true); }}>
+        <button type="button" className={`word-tile ${up1 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', soundEnabled); setUp1(true); }}>
           {up1 ? '✨ sunlit, fragrant' : 'nice'}
         </button>
         <span>garden,</span>
-        <button type="button" className={`word-tile ${up2 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', true); setUp2(true); }}>
+        <button type="button" className={`word-tile ${up2 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', soundEnabled); setUp2(true); }}>
           {up2 ? '✨ chirping' : 'loud'}
         </button>
         <span>birds sang over</span>
-        <button type="button" className={`word-tile ${up3 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', true); setUp3(true); }}>
+        <button type="button" className={`word-tile ${up3 ? 'is-placed' : ''}`} onClick={() => { playSound('correct', soundEnabled); setUp3(true); }}>
           {up3 ? '✨ juicy red' : 'good'}
         </button>
         <span>berries.”</span>
@@ -470,14 +481,14 @@ function VividUpgradeLab() {
 }
 
 /* 10. V-10 Letter-Tile Spelling Puzzle */
-function SpellingFixLab() {
+function SpellingFixLab({ soundEnabled = true }) {
   const letters = ['S', 'E', 'P', 'A', 'R', 'A', 'T', 'E'];
   const scrambled = ['P', 'A', 'S', 'E', 'T', 'E', 'R', 'A'];
   const [picked, setPicked] = useState([]);
   const [puzzleStatus, setPuzzleStatus] = useState(null);
 
   const toggleLetter = (i) => {
-    playSound('tap', true);
+    playSound('tap', soundEnabled);
     setPuzzleStatus(null);
     setPicked((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));
   };
@@ -485,13 +496,13 @@ function SpellingFixLab() {
   const checkWord = () => {
     const built = picked.map((i) => scrambled[i]).join('');
     const ok = built === letters.join('');
-    playSound(ok ? 'celebrate' : 'retry', true);
+    playSound(ok ? 'celebrate' : 'retry', soundEnabled);
     setPuzzleStatus(ok ? 'ok' : 'retry');
   };
 
   return (
     <div>
-      <p className="small-label">🐀 Word Puzzle: Tap the tiles in order to spell “keep apart” (remember A RAT inside!):</p>
+      <p className="small-label">Word Puzzle: Tap the tiles in order to spell “keep apart” (remember “a rat” hides in the middle!):</p>
       <div className="tile-bank" style={{ marginTop: 8 }}>
         {scrambled.map((ch, i) => {
           const used = picked.includes(i);
@@ -521,14 +532,14 @@ function SpellingFixLab() {
           Clear
         </button>
       </div>
-      {puzzleStatus === 'ok' ? <div className="exam-callout is-correct" style={{ marginTop: 10 }}>✓ Perfect! S-E-P-A-R-A-T-E (sep-A-RAT-e)!</div> : null}
-      {puzzleStatus === 'retry' ? <div className="exam-callout is-retry" style={{ marginTop: 10 }}>↻ Not quite — remember: S-E-P-A-R-A-T-E!</div> : null}
+      {puzzleStatus === 'ok' ? <div className="exam-callout is-correct" style={{ marginTop: 10 }} aria-live="polite">✓ Perfect! S-E-P-A-R-A-T-E (sep-A-RAT-e)!</div> : null}
+      {puzzleStatus === 'retry' ? <div className="exam-callout is-retry" style={{ marginTop: 10 }} aria-live="polite">Not quite yet — hint: start with “sep-”, hide “a rat” in the middle, and end with “-e”.</div> : null}
     </div>
   );
 }
 
 /* 11. V-11 Idiom Pair Snapper */
-function IdiomMeaningLab() {
+function IdiomMeaningLab({ soundEnabled = true }) {
   const pairs = [
     { id: 'i1', idiom: '🍰 a piece of cake', meaning: 'super easy' },
     { id: 'i2', idiom: '👂 all ears', meaning: 'listening closely' },
@@ -536,16 +547,22 @@ function IdiomMeaningLab() {
   ];
   const [sel, setSel] = useState(null);
   const [matched, setMatched] = useState([]);
+  const [msg, setMsg] = useState(null);
 
   const snap = (id) => {
-    if (!sel) return;
+    if (!sel) {
+      setMsg('Tap an idiom on the left first, then tap its real meaning.');
+      return;
+    }
     if (sel === id) {
-      playSound('correct', true);
+      playSound('correct', soundEnabled);
       setMatched((p) => [...p, id]);
       setSel(null);
+      setMsg(null);
     } else {
-      playSound('retry', true);
+      playSound('retry', soundEnabled);
       setSel(null);
+      setMsg('Not a match — think about the hidden meaning of the phrase and try again.');
     }
   };
 
@@ -560,7 +577,7 @@ function IdiomMeaningLab() {
               type="button"
               disabled={matched.includes(p.id)}
               className={`word-tile ${sel === p.id ? 'is-placed' : ''}`}
-              onClick={() => { playSound('tap', true); setSel(p.id); }}
+              onClick={() => { playSound('tap', soundEnabled); setSel(p.id); setMsg(null); }}
             >
               {matched.includes(p.id) ? `✓ ${p.idiom}` : p.idiom}
             </button>
@@ -581,13 +598,14 @@ function IdiomMeaningLab() {
           ))}
         </div>
       </div>
-      {matched.length === 3 ? <div className="exam-callout is-correct" style={{ marginTop: 10 }}>🎉 Super! You decoded every idiom!</div> : null}
+      {msg && matched.length < 3 ? <div className="exam-callout is-retry" style={{ marginTop: 10 }} aria-live="polite">{msg}</div> : null}
+      {matched.length === 3 ? <div className="exam-callout is-correct" style={{ marginTop: 10 }} aria-live="polite">Super! You decoded every idiom!</div> : null}
     </div>
   );
 }
 
 /* 12. V-12 Town Place Sorter */
-function SituationWordsLab() {
+function SituationWordsLab({ soundEnabled = true }) {
   const items = [
     { word: 'receipt', place: 'market' },
     { word: 'borrow', place: 'library' },
@@ -600,11 +618,11 @@ function SituationWordsLab() {
   const drop = (place) => {
     if (!cur) return;
     if (cur.place === place) {
-      playSound('correct', true);
+      playSound('correct', soundEnabled);
       setMsg({ ok: true, text: `✓ "${cur.word}" belongs at the ${place}!` });
       setIdx((i) => i + 1);
     } else {
-      playSound('retry', true);
+      playSound('retry', soundEnabled);
       setMsg({ ok: false, text: `↻ Think: where do you use "${cur.word}"?` });
     }
   };
@@ -631,32 +649,32 @@ function SituationWordsLab() {
   );
 }
 
-export function VocabLab({ type }) {
+export function VocabLab({ type, soundEnabled = true }) {
   switch (type) {
     case 'synonym-antonym':
-      return <SynonymAntonymLab />;
+      return <SynonymAntonymLab soundEnabled={soundEnabled} />;
     case 'homophone-pick':
-      return <HomophonePickLab />;
+      return <HomophonePickLab soundEnabled={soundEnabled} />;
     case 'compound-builder':
-      return <CompoundBuilderLab />;
+      return <CompoundBuilderLab soundEnabled={soundEnabled} />;
     case 'affix-maker':
-      return <AffixMakerLab />;
+      return <AffixMakerLab soundEnabled={soundEnabled} />;
     case 'root-tree':
-      return <RootTreeLab />;
+      return <RootTreeLab soundEnabled={soundEnabled} />;
     case 'contraction-flip':
-      return <ContractionFlipLab />;
+      return <ContractionFlipLab soundEnabled={soundEnabled} />;
     case 'context-detective':
-      return <ContextDetectiveLab />;
+      return <ContextDetectiveLab soundEnabled={soundEnabled} />;
     case 'emotion-matcher':
-      return <EmotionMatcherLab />;
+      return <EmotionMatcherLab soundEnabled={soundEnabled} />;
     case 'vivid-upgrade':
-      return <VividUpgradeLab />;
+      return <VividUpgradeLab soundEnabled={soundEnabled} />;
     case 'spelling-fix':
-      return <SpellingFixLab />;
+      return <SpellingFixLab soundEnabled={soundEnabled} />;
     case 'idiom-meaning':
-      return <IdiomMeaningLab />;
+      return <IdiomMeaningLab soundEnabled={soundEnabled} />;
     case 'situation-words':
-      return <SituationWordsLab />;
+      return <SituationWordsLab soundEnabled={soundEnabled} />;
     default:
       return null;
   }

@@ -1,21 +1,18 @@
-export function ConfirmModal({ open, title, message, confirmLabel, onConfirm, onCancel }) {
-  if (!open) return null;
+import { Modal } from './ui/Modal';
+import { Button } from './ui/Button';
+
+export function ConfirmModal({ open, title, message, confirmLabel = 'Confirm', onConfirm, onCancel }) {
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-      <div className="modal-card">
-        <h2 id="confirm-title" className="section-heading">
-          {title}
-        </h2>
-        <p style={{ color: 'var(--color-text-muted)' }}>{message}</p>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 18 }}>
-          <button type="button" className="btn btn-outline" onClick={onCancel}>
-            Cancel
-          </button>
-          <button type="button" className="btn btn-primary" onClick={onConfirm}>
-            {confirmLabel}
-          </button>
-        </div>
+    <Modal open={open} titleId="confirm-title" title={title} onClose={onCancel} maxWidth={440}>
+      <p style={{ color: 'var(--color-muted)', margin: 0, lineHeight: 1.55 }}>{message}</p>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 22, flexWrap: 'wrap' }}>
+        <Button variant="outline" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button variant="danger" onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
       </div>
-    </div>
+    </Modal>
   );
 }

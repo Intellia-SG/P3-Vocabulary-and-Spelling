@@ -1,0 +1,78 @@
+{
+  "desktop": {
+    "viewport": "1440x900",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "checks": {
+      "wrongFeedbackHasTrapHint": true,
+      "spellHintShowsSyllables": true,
+      "resultsHasStrongToday": true,
+      "resultsHasLaterRetention": true,
+      "v02StillLegacy": true
+    },
+    "metrics": {
+      "01-discover": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "02-understand": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "03-learn": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "04-practise": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "05-remember": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "06-assess-results": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      }
+    }
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "checks": {
+      "wrongFeedbackHasTrapHint": true,
+      "spellHintShowsSyllables": true,
+      "resultsHasStrongToday": true,
+      "resultsHasLaterRetention": true,
+      "v02StillLegacy": true
+    },
+    "metrics": {
+      "01-discover": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "02-understand": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "03-learn": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "04-practise": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "05-remember": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      },
+      "06-assess-results": {
+        "overflowX": 0,
+        "brokenImgs": 0
+      }
+    }
+  }
+}

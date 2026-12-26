@@ -52,7 +52,7 @@ export function Header({ stage, hero = 'leo', xp = 0, soundEnabled, onToggleSoun
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
           >
-            <Icon name={soundEnabled ? 'soundOn' : 'soundOff'} size={16} />
+            <Icon name={soundEnabled ? 'sound-on' : 'sound-off'} size={16} />
           </button>
         </nav>
       </div>

@@ -11,8 +11,20 @@ import { audioMap } from './audioMap';
 let audioCtx = null;
 let currentAudio = null;
 let playbackToken = 0;
+let pendingUnlockCleanup = null;
 let state = { playing: false, loading: false, url: null, reason: null };
 const listeners = new Set();
+
+function clearPendingUnlock() {
+  if (pendingUnlockCleanup) {
+    try {
+      pendingUnlockCleanup();
+    } catch {
+      // ignore
+    }
+    pendingUnlockCleanup = null;
+  }
+}
 
 function emit(next) {
   state = next;
@@ -33,6 +45,7 @@ export function subscribeAudioState(fn) {
 
 export function stopNarration() {
   playbackToken += 1;
+  clearPendingUnlock();
 
   if (currentAudio) {
     try {
@@ -56,7 +69,7 @@ export function stopNarration() {
     // ignore
   }
 
-  if (state.playing || state.loading || state.url) {
+  if (state.playing || state.loading || state.url || state.reason === 'blocked') {
     emit({ playing: false, loading: false, url: null, reason: 'stopped' });
   }
 }
@@ -69,7 +82,7 @@ function fallbackSpeechSynthesis(text, token, tag) {
   try {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-GB';
-    utter.rate = 0.92;
+    utter.rate = 0.9;
     utter.pitch = 1.02;
 
     const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
@@ -117,19 +130,15 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
   audio.playbackRate = 0.88;
   audio.src = resolvedUrl;
   currentAudio = audio;
-  emit({ playing: false, loading: true, url: tag });
+  emit({ playing: false, loading: true, url: tag, reason: null });
 
   const failToFallback = () => {
     if (token !== playbackToken) return;
     currentAudio = null;
     if (fallbackText) fallbackSpeechSynthesis(fallbackText, token, tag);
-    else emit({ playing: false, loading: false, url: null });
+    else emit({ playing: false, loading: false, url: null, reason: 'error' });
   };
 
-  audio.oncanplaythrough = () => {
-    if (token !== playbackToken) return;
-    emit({ playing: true, loading: false, url: tag });
-  };
   audio.onended = () => {
     if (token !== playbackToken) return;
     currentAudio = null;
@@ -140,21 +149,25 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
   const p = audio.play();
   if (p && typeof p.then === 'function') {
     p.then(() => {
-      if (token === playbackToken) emit({ playing: true, loading: false, url: tag });
+      if (token === playbackToken) emit({ playing: true, loading: false, url: tag, reason: null });
     }).catch((err) => {
       if (token !== playbackToken) return;
-      // If the browser blocks autoplay before the first user gesture, stay cleanly idle
-      // rather than double-attempting with speechSynthesis.
+      // Browser blocked autoplay before user gesture: report 'blocked' cleanly
+      // and attach removable gesture listeners so the next interaction resumes cleanly.
       if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
         currentAudio = null;
-        emit({ playing: false, loading: false, url: null });
-        if (err.name === 'NotAllowedError' && typeof window !== 'undefined') {
+        const blocked = err.name === 'NotAllowedError';
+        emit({ playing: false, loading: false, url: null, reason: blocked ? 'blocked' : 'aborted' });
+        if (blocked && typeof window !== 'undefined') {
           const resumeOnce = () => {
-            window.removeEventListener('pointerdown', resumeOnce, true);
-            window.removeEventListener('keydown', resumeOnce, true);
+            clearPendingUnlock();
             if (token === playbackToken) {
               playAudioFile(resolvedUrl, fallbackText, true, tag);
             }
+          };
+          pendingUnlockCleanup = () => {
+            window.removeEventListener('pointerdown', resumeOnce, true);
+            window.removeEventListener('keydown', resumeOnce, true);
           };
           window.addEventListener('pointerdown', resumeOnce, { once: true, capture: true });
           window.addEventListener('keydown', resumeOnce, { once: true, capture: true });

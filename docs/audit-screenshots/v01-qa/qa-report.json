@@ -1,0 +1,116 @@
+{
+  "r1440": {
+    "viewport": "1440x900",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "tc": {
+      "TC01_discover": true,
+      "TC02_understandTables": true,
+      "TC02_metrics": {
+        "docOverflow": 0,
+        "wraps": [
+          {
+            "scrollW": 990,
+            "clientW": 990,
+            "overflow": 0
+          }
+        ],
+        "textTruncated": false
+      },
+      "TC03_learnTogether": true,
+      "TC04_gameAll6": true,
+      "TC05_indepAll6": true,
+      "TC06_midRefresh": true,
+      "TC07_remember": true,
+      "TC07_metrics": {
+        "docOverflow": 0,
+        "wraps": [
+          {
+            "scrollW": 990,
+            "clientW": 990,
+            "overflow": 0
+          }
+        ],
+        "textTruncated": false
+      },
+      "TC08_remediation": true,
+      "TC09_postRefreshRetentionLocked": true
+    }
+  },
+  "r390": {
+    "viewport": "390x844",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "tc": {
+      "TC01_discover": true,
+      "TC02_understandTables": true,
+      "TC02_metrics": {
+        "docOverflow": 0,
+        "wraps": [
+          {
+            "scrollW": 320,
+            "clientW": 320,
+            "overflow": 0
+          }
+        ],
+        "textTruncated": false
+      },
+      "TC03_learnTogether": true,
+      "TC04_gameAll6": true,
+      "TC05_indepAll6": true,
+      "TC06_midRefresh": true,
+      "TC07_remember": true,
+      "TC07_metrics": {
+        "docOverflow": 0,
+        "wraps": [
+          {
+            "scrollW": 320,
+            "clientW": 320,
+            "overflow": 0
+          }
+        ],
+        "textTruncated": false
+      },
+      "TC08_remediation": true,
+      "TC09_postRefreshRetentionLocked": true
+    }
+  },
+  "r320": {
+    "viewport": "320x640",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "tc": {
+      "TC01_discover": true,
+      "TC02_understandTables": true,
+      "TC02_metrics": {
+        "docOverflow": 0,
+        "wraps": [
+          {
+            "scrollW": 250,
+            "clientW": 250,
+            "overflow": 0
+          }
+        ],
+        "textTruncated": false
+      },
+      "TC03_learnTogether": true,
+      "TC04_gameAll6": true,
+      "TC05_indepAll6": true,
+      "TC06_midRefresh": true,
+      "TC07_remember": true,
+      "TC07_metrics": {
+        "docOverflow": 0,
+        "wraps": [
+          {
+            "scrollW": 250,
+            "clientW": 250,
+            "overflow": 0
+          }
+        ],
+        "textTruncated": false
+      },
+      "TC08_remediation": true,
+      "TC09_postRefreshRetentionLocked": true
+    }
+  }
+}

@@ -1,0 +1,1640 @@
+{
+  "mode": "after",
+  "capturedAt": "2026-12-26T05:34:25.079Z",
+  "url": "http://127.0.0.1:60126/",
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "desktop": {
+    "viewport": "1440x900",
+    "screens": {
+      "01-welcome": {
+        "label": "1440-01-welcome",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1091,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 1,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nPrimary 3 · AEIS Engl",
+            "w": 185,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Build vocabulary, improve spelling, and become more confident in English.",
+        "h1FontSize": "44px"
+      },
+      "02-dashboard": {
+        "label": "1440-02-dashboard",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1575,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 1,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Hello, Leo",
+        "h1FontSize": "32px"
+      },
+      "03-lessons": {
+        "label": "1440-03-lessons",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 2057,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 9,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "🎯 Training",
+            "w": 124,
+            "h": 36
+          },
+          {
+            "text": "🎮 Arcade",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "🏆 Boss Quiz",
+            "w": 136,
+            "h": 36
+          },
+          {
+            "text": "🏝️ All 12 Islands",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "🔍 Word Meaning",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "🧱 Word Building",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "🎨 Word Choice",
+            "w": 131,
+            "h": 36
+          },
+          {
+            "text": "🛠️ Spelling & Usage",
+            "w": 159,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "📺 Pip’s Word Show",
+        "h1FontSize": "30px"
+      },
+      "04-settings": {
+        "label": "1440-04-settings",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 2057,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 9,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "🎯 Training",
+            "w": 124,
+            "h": 36
+          },
+          {
+            "text": "🎮 Arcade",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "🏆 Boss Quiz",
+            "w": 136,
+            "h": 36
+          },
+          {
+            "text": "🏝️ All 12 Islands",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "🔍 Word Meaning",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "🧱 Word Building",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "🎨 Word Choice",
+            "w": 131,
+            "h": 36
+          },
+          {
+            "text": "🛠️ Spelling & Usage",
+            "w": 159,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "📺 Pip’s Word Show",
+        "h1FontSize": "30px"
+      },
+      "05-cartoon-player": {
+        "label": "1440-05-cartoon-player",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 9,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "◀ Episodes",
+            "w": 93,
+            "h": 34
+          },
+          {
+            "text": "Play & Try →",
+            "w": 102,
+            "h": 34
+          },
+          {
+            "text": "▶ Play Opposite (↔)",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "1. Story",
+            "w": 64,
+            "h": 26
+          },
+          {
+            "text": "2. Checkpoint",
+            "w": 96,
+            "h": 26
+          },
+          {
+            "text": "3. Reveal",
+            "w": 71,
+            "h": 26
+          },
+          {
+            "text": "4. Game",
+            "w": 65,
+            "h": 26
+          },
+          {
+            "text": "CC",
+            "w": 43,
+            "h": 34
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "06-lesson-play-try": {
+        "label": "1440-06-lesson-play-try",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1147,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 4,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "Back to Story",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "Stop Audio",
+            "w": 121,
+            "h": 36
+          },
+          {
+            "text": "Stop audio",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "🧩 Play & Try · Synonyms & Antonyms",
+        "h1FontSize": "32px"
+      },
+      "07-practice-list": {
+        "label": "1440-07-practice-list",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1175,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "Tile Challenge",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "Start Exam",
+            "w": 122,
+            "h": 36
+          },
+          {
+            "text": "Synonyms & Antonyms",
+            "w": 187,
+            "h": 23
+          },
+          {
+            "text": "Listen to Set 1: Synonyms & Anto",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          },
+          {
+            "text": "Homophones & Confused Words",
+            "w": 263,
+            "h": 23
+          },
+          {
+            "text": "Listen to Set 2: Homophones & Co",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          },
+          {
+            "text": "Compound Words",
+            "w": 145,
+            "h": 23
+          },
+          {
+            "text": "Listen to Set 3: Compound Words ",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Practise",
+        "h1FontSize": "30px"
+      },
+      "08-practice-q3": {
+        "label": "1440-08-practice-q3",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 7,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "All Sets",
+            "w": 101,
+            "h": 36
+          },
+          {
+            "text": "Set Intro",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Stop",
+            "w": 79,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          },
+          {
+            "text": "Previous",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Next Question",
+            "w": 142,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "09-challenge": {
+        "label": "1440-09-challenge",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 8,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "🧩 Sentence Builder",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "🔤 Spelling Scramble",
+            "w": 166,
+            "h": 36
+          },
+          {
+            "text": "⚡ Match Pairs",
+            "w": 123,
+            "h": 36
+          },
+          {
+            "text": "Listen",
+            "w": 88,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          },
+          {
+            "text": "Clear Tiles",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "Check Sentence",
+            "w": 151,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Word Arcade Challenge",
+        "h1FontSize": "30px"
+      },
+      "10-assessment-active": {
+        "label": "1440-10-assessment-active",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 1577,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "Listen",
+            "w": 88,
+            "h": 36
+          },
+          {
+            "text": "⚐ Mark for Review",
+            "w": 144,
+            "h": 36
+          },
+          {
+            "text": "Previous",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Next Question",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "Listen to task prompt audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "+ sunlight",
+            "w": 90,
+            "h": 29
+          },
+          {
+            "text": "+ fragrant",
+            "w": 91,
+            "h": 29
+          },
+          {
+            "text": "+ generous",
+            "w": 97,
+            "h": 29
+          },
+          {
+            "text": "+ basket",
+            "w": 81,
+            "h": 29
+          },
+          {
+            "text": "+ didn't",
+            "w": 75,
+            "h": 29
+          },
+          {
+            "text": "+ a piece of cake",
+            "w": 132,
+            "h": 29
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "AEIS Vocabulary & Spelling Exam",
+        "h1FontSize": "24px"
+      },
+      "11-results": {
+        "label": "1440-11-results",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 3115,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          },
+          {
+            "text": "Review Lessons",
+            "w": 151,
+            "h": 36
+          },
+          {
+            "text": "Retake Exam",
+            "w": 133,
+            "h": 36
+          },
+          {
+            "text": "Progress Summary",
+            "w": 172,
+            "h": 36
+          },
+          {
+            "text": "All (12)",
+            "w": 75,
+            "h": 36
+          },
+          {
+            "text": "Mistakes (12)",
+            "w": 113,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Results",
+        "h1FontSize": "32px"
+      },
+      "12-certificate": {
+        "label": "1440-12-certificate",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "Sound On",
+          "hasSvg": true,
+          "width": 121,
+          "height": 40
+        },
+        "smallTargetsCount": 1,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nP3 Vocabulary & Spell",
+            "w": 219,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 64,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "0 of 12 Lessons Completed",
+        "h1FontSize": "32px"
+      }
+    },
+    "checks": {
+      "hashBackWorks": true,
+      "cartoonNextLandsOn": "🧩 Play & Try · Synonyms & Antonyms | Previous Page 2 of 3 Next",
+      "ctrlAHijacked": false,
+      "examPersistedAfterRefresh": true,
+      "printHeaderDisplay": "none"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedReqs": [
+      "http://127.0.0.1:60126/assets/synonyms-scene.jpg (net::ERR_ABORTED)",
+      "http://127.0.0.1:60126/assets/andika-latin-400-normal-BTFTIZb-.woff2 (net::ERR_ABORTED)"
+    ]
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "screens": {
+      "01-welcome": {
+        "label": "390-01-welcome",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2198,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 47,
+          "height": 40
+        },
+        "smallTargetsCount": 1,
+        "smallTargetsSample": [
+          {
+            "text": "I\nIntellia\nPrimary 3 · AEIS Engl",
+            "w": 185,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Build vocabulary, improve spelling, and become more confident in English.",
+        "h1FontSize": "30px"
+      },
+      "02-dashboard": {
+        "label": "390-02-dashboard",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2517,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 1,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Hello, Leo",
+        "h1FontSize": "24px"
+      },
+      "03-lessons": {
+        "label": "390-03-lessons",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2530,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 9,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "🎯 Training",
+            "w": 124,
+            "h": 36
+          },
+          {
+            "text": "🎮 Arcade",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "🏆 Boss Quiz",
+            "w": 136,
+            "h": 36
+          },
+          {
+            "text": "🏝️ All 12 Islands",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "🔍 Word Meaning",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "🧱 Word Building",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "🎨 Word Choice",
+            "w": 131,
+            "h": 36
+          },
+          {
+            "text": "🛠️ Spelling & Usage",
+            "w": 159,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "📺 Pip’s Word Show",
+        "h1FontSize": "22px"
+      },
+      "04-settings": {
+        "label": "390-04-settings",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2530,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 9,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "🎯 Training",
+            "w": 124,
+            "h": 36
+          },
+          {
+            "text": "🎮 Arcade",
+            "w": 118,
+            "h": 36
+          },
+          {
+            "text": "🏆 Boss Quiz",
+            "w": 136,
+            "h": 36
+          },
+          {
+            "text": "🏝️ All 12 Islands",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "🔍 Word Meaning",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "🧱 Word Building",
+            "w": 142,
+            "h": 36
+          },
+          {
+            "text": "🎨 Word Choice",
+            "w": 131,
+            "h": 36
+          },
+          {
+            "text": "🛠️ Spelling & Usage",
+            "w": 159,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "📺 Pip’s Word Show",
+        "h1FontSize": "22px"
+      },
+      "05-cartoon-player": {
+        "label": "390-05-cartoon-player",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 990,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 9,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "◀ Episodes",
+            "w": 93,
+            "h": 34
+          },
+          {
+            "text": "Play & Try →",
+            "w": 102,
+            "h": 34
+          },
+          {
+            "text": "▶ Play Opposite (↔)",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "1. Story",
+            "w": 64,
+            "h": 26
+          },
+          {
+            "text": "2. Checkpoint",
+            "w": 96,
+            "h": 26
+          },
+          {
+            "text": "3. Reveal",
+            "w": 71,
+            "h": 26
+          },
+          {
+            "text": "4. Game",
+            "w": 65,
+            "h": 26
+          },
+          {
+            "text": "CC",
+            "w": 43,
+            "h": 34
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "06-lesson-play-try": {
+        "label": "390-06-lesson-play-try",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 1236,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 4,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Back to Story",
+            "w": 137,
+            "h": 36
+          },
+          {
+            "text": "Stop Audio",
+            "w": 121,
+            "h": 36
+          },
+          {
+            "text": "Stop audio",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "🧩 Play & Try · Synonyms & Antonyms",
+        "h1FontSize": "22px"
+      },
+      "07-practice-list": {
+        "label": "390-07-practice-list",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2405,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Tile Challenge",
+            "w": 143,
+            "h": 36
+          },
+          {
+            "text": "Start Exam",
+            "w": 122,
+            "h": 36
+          },
+          {
+            "text": "Synonyms & Antonyms",
+            "w": 170,
+            "h": 21
+          },
+          {
+            "text": "Listen to Set 1: Synonyms & Anto",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          },
+          {
+            "text": "Homophones & Confused Words",
+            "w": 240,
+            "h": 21
+          },
+          {
+            "text": "Listen to Set 2: Homophones & Co",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          },
+          {
+            "text": "Compound Words",
+            "w": 133,
+            "h": 21
+          },
+          {
+            "text": "Listen to Set 3: Compound Words ",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "0/5 →",
+            "w": 39,
+            "h": 27
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Practise",
+        "h1FontSize": "22px"
+      },
+      "08-practice-q3": {
+        "label": "390-08-practice-q3",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 1110,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 10,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "All Sets",
+            "w": 101,
+            "h": 36
+          },
+          {
+            "text": "Set Intro",
+            "w": 105,
+            "h": 36
+          },
+          {
+            "text": "Stop",
+            "w": 79,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          },
+          {
+            "text": "1",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "2",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "3",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "4",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "5",
+            "w": 61,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": null,
+        "h1FontSize": null
+      },
+      "09-challenge": {
+        "label": "390-09-challenge",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 861,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 6,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "🧩 Sentence Builder",
+            "w": 157,
+            "h": 36
+          },
+          {
+            "text": "🔤 Spelling Scramble",
+            "w": 166,
+            "h": 36
+          },
+          {
+            "text": "⚡ Match Pairs",
+            "w": 123,
+            "h": 36
+          },
+          {
+            "text": "Listen",
+            "w": 88,
+            "h": 36
+          },
+          {
+            "text": "Hint",
+            "w": 77,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Word Arcade Challenge",
+        "h1FontSize": "22px"
+      },
+      "10-assessment-active": {
+        "label": "390-10-assessment-active",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 2659,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Listen",
+            "w": 88,
+            "h": 36
+          },
+          {
+            "text": "⚐ Mark for Review",
+            "w": 144,
+            "h": 36
+          },
+          {
+            "text": "1",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "2",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "3",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "4",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "5",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "6",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "7",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "8",
+            "w": 61,
+            "h": 38
+          },
+          {
+            "text": "9",
+            "w": 61,
+            "h": 38
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "AEIS Vocabulary & Spelling Exam",
+        "h1FontSize": "24px"
+      },
+      "11-results": {
+        "label": "390-11-results",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 4419,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 12,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Review Lessons",
+            "w": 151,
+            "h": 36
+          },
+          {
+            "text": "Retake Exam",
+            "w": 133,
+            "h": 36
+          },
+          {
+            "text": "Progress Summary",
+            "w": 172,
+            "h": 36
+          },
+          {
+            "text": "All (12)",
+            "w": 75,
+            "h": 36
+          },
+          {
+            "text": "Mistakes (11)",
+            "w": 113,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "text": "Listen to explanation audio",
+            "w": 36,
+            "h": 36
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "Exam Results",
+        "h1FontSize": "22px"
+      },
+      "12-certificate": {
+        "label": "390-12-certificate",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 1227,
+        "overflowX": 0,
+        "brokenImgs": [],
+        "soundBtnInfo": {
+          "ariaLabel": "Mute sound",
+          "text": "",
+          "hasSvg": true,
+          "width": 40,
+          "height": 40
+        },
+        "smallTargetsCount": 1,
+        "smallTargetsSample": [
+          {
+            "text": "I",
+            "w": 34,
+            "h": 34
+          }
+        ],
+        "loadedFonts": [
+          "Andika 400",
+          "Andika 700",
+          "Nunito 700",
+          "Nunito 800"
+        ],
+        "hasTinyAsterisk": false,
+        "headerBg": "none",
+        "headerHeight": 58,
+        "headerDisplay": "flex",
+        "bodyFont": "Andika, system-ui, -apple-system, sans-serif",
+        "h1Text": "0 of 12 Lessons Completed",
+        "h1FontSize": "22px"
+      }
+    },
+    "checks": {
+      "hashBackWorks": true,
+      "cartoonNextLandsOn": "🧩 Play & Try · Synonyms & Antonyms | Previous Page 2 of 3 Next",
+      "ctrlAHijacked": false,
+      "examPersistedAfterRefresh": true,
+      "printHeaderDisplay": "none"
+    },
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedReqs": [
+      "http://127.0.0.1:60126/assets/synonyms-scene.jpg (net::ERR_ABORTED)",
+      "http://127.0.0.1:60126/assets/hero-writing.jpg (net::ERR_ABORTED)",
+      "http://127.0.0.1:60126/assets/andika-latin-400-normal-BTFTIZb-.woff2 (net::ERR_ABORTED)"
+    ]
+  }
+}

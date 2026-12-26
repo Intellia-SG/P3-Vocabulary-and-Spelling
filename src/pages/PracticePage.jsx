@@ -8,20 +8,42 @@ import { playAudioById, playSound, stopNarration } from '../utils/sound';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
+function renderUnderlineMarkup(text) {
+  if (!text.includes('*')) return text;
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
+      <u key={idx} style={{ textDecorationThickness: '2.5px', textUnderlineOffset: '3px', fontWeight: 800 }}>
+        {part.slice(1, -1)}
+      </u>
+    ) : (
+      part
+    )
+  );
+}
+
 function renderStemWithBlank(questionText, previewWord, status) {
-  if (!questionText.includes('___')) return questionText;
+  if (!questionText.includes('___')) return renderUnderlineMarkup(questionText);
   const parts = questionText.split('___');
   const cls = status === 'correct' ? 'exam-blank is-correct' : status === 'retry' ? 'exam-blank is-retry' : 'exam-blank';
   return (
     <>
-      {parts[0]}
+      {renderUnderlineMarkup(parts[0])}
       <span className={cls}>{previewWord || '_____'}</span>
-      {parts.slice(1).join('___')}
+      {renderUnderlineMarkup(parts.slice(1).join('___'))}
     </>
   );
 }
 
-export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved, onOpenChallenge, onOpenQuiz }) {
+export function PracticePage({
+  soundEnabled,
+  solvedPracticeIds = [],
+  practiceProgress = { firstAttemptCorrect: [], attemptedIds: [] },
+  onPracticeAttempt,
+  onOpenRevision,
+  onOpenChallenge,
+  onOpenQuiz,
+}) {
   const [activeWorldId, setActiveWorldId] = useState(null);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState(null);
@@ -46,7 +68,8 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
   useEffect(() => {
     if (!world || !item) return undefined;
     const onKey = (e) => {
-      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       const k = e.key.toLowerCase();
       if (['1', '2', '3'].includes(k) && options[Number(k) - 1]) {
         handlePick(options[Number(k) - 1]);
@@ -61,7 +84,7 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [world, item, options, questionIndex, soundEnabled]);
 
   const openWorld = (w) => {
     stopNarration();
@@ -78,14 +101,19 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
   const handlePick = (opt) => {
     stopNarration();
     setSelected(opt);
-    if (checkAnswer(item, opt)) {
+    const ok = checkAnswer(item, opt);
+    onPracticeAttempt?.(item, ok, opt);
+    if (ok) {
       playSound('correct', soundEnabled);
       setFeedback({ state: 'correct', title: 'Correct Answer', message: item.explanation });
-      onPracticeSolved(item.id);
       playAudioById(`${item.id}-e`, item.explanation, soundEnabled);
     } else {
       playSound('retry', soundEnabled);
-      setFeedback({ state: 'retry', title: 'Not Quite Right', message: 'Check the hint or try a different option.' });
+      setFeedback({
+        state: 'retry',
+        title: 'Not Quite Right',
+        message: `"${opt}" does not fit best here. Clue: ${item.hint}`,
+      });
       playAudioById('feedback-incorrect', 'Not quite right.', soundEnabled);
     }
   };
@@ -96,23 +124,30 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
     ).length;
     const totalItems = PRACTICE_WORLDS.reduce((sum, w) => sum + w.questions.length, 0);
     const totalPct = totalItems > 0 ? Math.round((solvedPracticeIds.length / totalItems) * 100) : 0;
+    const attemptedCount = practiceProgress.attemptedIds?.length || 0;
+    const firstTryPct =
+      attemptedCount > 0 ? Math.round(((practiceProgress.firstAttemptCorrect?.length || 0) / attemptedCount) * 100) : null;
 
     return (
-      <section aria-label="Exam Practise">
+      <section aria-label="Practice Sets">
         <div className="page-toolbar">
           <div className="page-title-row">
-            <h1>Exam Practise</h1>
+            <h1>Practice Sets</h1>
             <span className="count-pill">{solvedPracticeIds.length} / {totalItems} Solved</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <button type="button" className="btn btn-outline btn-sm" onClick={onOpenRevision}>
+              <Icon name="bookmark" size={16} />
+              <span>Word Book &amp; Review</span>
+            </button>
             <button type="button" className="btn btn-outline btn-sm" onClick={onOpenChallenge}>
               <Icon name="spark" size={16} />
-              <span>Tile Challenge</span>
+              <span>Word Games</span>
             </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
               <Icon name="check" size={16} />
-              <span>Start Exam</span>
+              <span>Assessment</span>
             </button>
           </div>
         </div>
@@ -131,8 +166,10 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
             <div className="summary-metric-label">Sets Completed</div>
           </div>
           <div className="summary-metric">
-            <div className="summary-metric-val">{totalPct}%</div>
-            <div className="summary-metric-label">Overall Mastery</div>
+            <div className="summary-metric-val">{firstTryPct !== null ? `${firstTryPct}%` : `${totalPct}%`}</div>
+            <div className="summary-metric-label">
+              {firstTryPct !== null ? 'First-Attempt Accuracy' : 'Practice Completion'}
+            </div>
           </div>
         </div>
 
@@ -203,6 +240,10 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
   }
 
   const worldSolved = world.questions.filter((q) => solvedPracticeIds.includes(q.id)).length;
+  const worldComplete = worldSolved === world.questions.length;
+  const worldFirstTryCount = world.questions.filter((q) =>
+    practiceProgress.firstAttemptCorrect?.includes(q.id)
+  ).length;
   const levelLabel = item.level === 'warm-up' ? 'Warm-up' : item.level === 'core' ? 'Core' : 'Challenge';
   const levelCls = item.level === 'tricky' ? 'is-amber' : item.level === 'core' ? '' : 'is-teal';
   const progressPct = Math.round(((questionIndex + 1) / world.questions.length) * 100);
@@ -308,6 +349,21 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
                 ) : null}
               </div>
             ) : null}
+
+            {worldComplete && questionIndex === world.questions.length - 1 ? (
+              <div className="exam-callout is-correct" style={{ marginTop: 14 }}>
+                <Icon name="check" size={20} />
+                <div style={{ flex: 1 }}>
+                  <div className="exam-callout-title">Set {world.number} Completed!</div>
+                  <div>
+                    All {world.questions.length} questions solved ({worldFirstTryCount}/{world.questions.length} accurate on your first try).
+                  </div>
+                </div>
+                <button type="button" className="btn btn-outline btn-sm" onClick={onOpenRevision}>
+                  Review Mistakes
+                </button>
+              </div>
+            ) : null}
           </div>
 
           <div className="exam-sheet-foot">
@@ -328,7 +384,7 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
               </button>
             ) : (
               <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
-                <span>Go to Exam</span>
+                <span>Go to Assessment</span>
                 <Icon name="next" size={16} />
               </button>
             )}
@@ -360,18 +416,19 @@ export function PracticePage({ soundEnabled, solvedPracticeIds, onPracticeSolved
           </div>
 
           <div className="palette-legend">
-            <div className="legend-item"><span className="legend-dot" style={{ background: '#5b21b6' }} /> Current</div>
+            <div className="legend-item"><span className="legend-dot" style={{ background: '#1d4ed8' }} /> Current</div>
             <div className="legend-item"><span className="legend-dot" style={{ background: '#15803d' }} /> Solved</div>
             <div className="legend-item"><span className="legend-dot" style={{ background: '#ffffff', border: '1.5px solid #cbd5e1' }} /> Remaining</div>
           </div>
 
           <div className="sidebar-stats">
             <div className="sidebar-stat-row"><span>Set Score</span><span>{worldSolved} / {world.questions.length}</span></div>
+            <div className="sidebar-stat-row"><span>First-Try Right</span><span>{worldFirstTryCount} / {world.questions.length}</span></div>
             <div className="sidebar-stat-row"><span>All Sets</span><span>{solvedPracticeIds.length} / {PRACTICE_WORLDS.reduce((s, w) => s + w.questions.length, 0)}</span></div>
           </div>
 
           <button type="button" className="btn btn-secondary" style={{ width: '100%' }} onClick={onOpenQuiz}>
-            <span>Take Exam</span>
+            <span>Take Assessment</span>
             <Icon name="next" size={16} />
           </button>
         </aside>
