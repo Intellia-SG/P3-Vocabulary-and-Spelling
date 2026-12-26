@@ -1,0 +1,120 @@
+# Lesson Content Specification — V-05: Word Families & Root Words
+
+**Product:** Intellia · Primary 3 Vocabulary & Spelling (Singapore)  
+**Target Learner:** Primary 3 students (ages 8–9)  
+**Recommended Duration:** **~27 minutes** *(Sitting A · Phases 1–3 ≈ 11 min · Sitting B · Phases 4–6 ≈ 16 min)*
+
+> **Curriculum Alignment Disclaimer:** Not yet verified against official MOE Primary 3 or AEIS specifications. Educator checkpoints are flagged in Section 4.
+
+---
+
+## 1. Word Bank Partitioning (Zero Assessment Leakage)
+- **Core Learning (Phases 1–2):** Root `play` (`plays, played, playing, player, playful`), Root `kind` (`kinder, kindly, kindness, unkind`), Root `help` (`helper, helpful`), Root `bake` (`baker, baking` — drop silent `e`), Root `swim` (`swimmer, swimming` — double consonant)
+- **Guided Examples (Phase 3):** `disagreeing → agree`, `happiness → happy` (`y → i`), `players / kindness` sentence role
+- **Play, Practice & Spelling (Phases 4–5):** `act` (`actor, action`), `sing` (`singer, singing`), `clean` (`cleaner, cleanly`), `paint` (`painter, painting`), `happy` (`happiness, happily`); **Typed Spelling:** `swimmer`, `happiness`, `baker`, `helpful`
+- **Fresh Assessment (Phase 6):** `unfairly → fair`, `artist` (`art`), `carelessness → care`, `darkness` (`dark`), `runners → run`, `teacher` (`teach`) *(0% overlap with Phases 1–5!)*
+
+---
+
+## 2. Six-Phase Child-Facing Content
+
+### Phase 1: Discover (3 min)
+**Learning Objectives**
+1. Peel off prefixes and suffixes to find the base **root word** inside longer words.
+2. Recognise words that grow from the same root family.
+3. Apply simple spelling rules (`y → i`, drop silent `e`, double short-vowel letter) when family words grow.
+
+**Story: *The Library Word Tree*** (`Pip` Guide · `Leo` Learner · `Mei` Modeler)
+- **Scene 1 — Mei (Modeler):** *"Look at this poster in the school library! Written on the tree trunk is the short word **kind**."*
+- **Scene 2 — Leo (Learner):** *"And growing on the branches are **kinder**, **kindly**, **kindness**, and **unkind**!"*
+- **Scene 3 — Pip (Guide):** *"That is a **word family**! Every branch shares the same base **root word** — just like one tree trunk holding all its branches."*
+- **Scene 4 — Leo (Learner):** *"So inside `unhappy` + `-ness` (`unhappiness`), is `unhappy` the root word?"*
+- **Scene 5 — Pip (Guide):** *"Almost! Remember Lesson 4? `un-` is a prefix too, so peel off **both** `un-` and `-ness` — the true base root word is **`happy`**! Try the checkpoint."*
+
+**Checkpoint (3 Options)**
+- *Prompt:* What is the true base **root word** inside **"unhelpful"**?
+- *Choices:* `help` ✓ · `unhelp` · `helpful`
+- *Feedback:* `help` ✓: *"Spot on! Remove both `un-` (front) and `-ful` (back) to reach `help`."* · `unhelp`: *"Look closer — `un-` is still attached to the front!"* · `helpful`: *"Look at the end — `-ful` is still attached!"*
+
+---
+
+### Phase 2: Understand (4 min)
+- **Root Word (`Tree Trunk`):** The simplest whole base word with **zero** prefixes or suffixes attached (*play*, *kind*, *bake*).
+- **Word Family (`Tree Branches`):** Words built from that shared root (`play → playing, playful, player`).
+
+#### Three Key Spelling Shifts When Roots Grow
+| Rule | Root Word | What Changes | New Word |
+| --- | --- | --- | --- |
+| **1. Drop silent `e` before `-er`/`-ing`** | `bake` | Drop final `e` + add `-er` | **`baker`** *(not `bakeer`!)* |
+| **2. Double last letter after short vowel** | `swim` | Double `m` + add `-er` | **`swimmer`** *(not `swimer`!)* |
+| **3. Swap `y` for `i` before `-ness`/`-ly`** | `happy` | Change `y` → `i` + `-ness` | **`happiness`** *(not `happyness`!)* |
+
+#### Choosing the Right Family Role
+- **Person (`-er / -or`):** *"My aunt is a **`baker`**."*
+- **Describing word (`-ful / -y`):** *"The puppy is **`playful`**."*
+- **Idea / Feeling noun (`-ness / -tion`):** *"Thank you for your **`kindness`**."*
+
+---
+
+### Phase 3: Learn Together (4 min)
+**3 Worked Examples**
+1. **Double-Peel Root Extraction:** Find root of `disagreeing`. Peel front `dis-` + back `-ing` → **`agree`**.
+2. **Word-Role Fit:** *"Thank you for your ___!"* (`kind`, `kindly`, `kindness`) → After *"your"*, we need a naming word (noun) → **`kindness`**.
+3. **Spelling Change Walkthrough:** Build noun from `happy + -ness`. Consonant `p` sits before `y` → swap `y` → `i` → **`happiness`**.
+
+**3 Guided Questions**
+1. **G1:** *"What is the root word of **replaying**?"* (`play` ✓ · `replay` · `playing`)
+2. **G2:** *"Mei's uncle is a fast ___ at the pool."* (`swimmer` ✓ · `swimer` · `swimming`)
+3. **G3:** *"Which word does **NOT** belong to the `help` word family?"* (`hello` ✓ · `helper` · `helpful`)
+
+---
+
+### Phase 4: Play and Practise (8 min — 12 Items)
+**Mini-Game: *Root Scissors & Branch Builder* (6 Items)**
+1. **Peel Root:** Cut prefixes/suffixes off `unkindness` → **`kind`**
+2. **Fit Family Member:** *"The young ___ played his violin on stage."* (`actor` ✓ · `acting` · `action` — wait: *"performed in the school play"* → **`actor`**; or use `sing`: *"The young ___ sang her favourite song on stage."* → **`singer`** ✓ · `singing` · `sung`)
+3. **Fit Family Member:** *"Please sweep the classroom ___ before going home."* (`cleanly` ✓ · `cleaner` · `cleaned` — adverb *how* to sweep!)
+4. **Spelling Shift:** Join `paint + -er` → **`painter`** ✓ (`paint` ends in consonant `nt`, so nothing drops/doubles!)
+5. **Fit Family Member:** *"The ___ mixed yellow and blue paint for the mural."* (`painter` ✓ · `painting` · `painted`)
+6. **Spelling Shift:** Join `happy + -ly` → **`happily`** ✓ (`happyly` · `hapily` — remembers `y → i` + single `p`? Wait: `happy` has `pp` → keeps `pp` + `i` + `ly` = **`happily`**!).
+
+**Independent Practice (6 Graduated Items — Mixed Formats)**
+1. **[Warm-up · MCQ]** What is the root word of **`acting`**? → **`act`** (`actor`, `action`, `ing`).
+2. **[Warm-up · Family Match]** Which word belongs to the **`clean`** family? → **`cleaner`** ✓ (`clear`, `clever`, `cloud`).
+3. **[Core · Spelling MCQ]** Pick the correctly spelled derived word for someone who swims: **`swimmer`** ✓ (`swimer`, `swimmerer`, `swimmor`).
+4. **[Core · Sentence Role Fit]** *"The pupils laughed ___ at the funny puppet show."* (`happily` ✓ · `happyly` · `happiness` · `happy`).
+5. **[Challenge · Double-Peel Root]** What is the root word of **`unkindly`**? → **`kind`** (`unkind`, `kindly`, `un`).
+6. **[Challenge · Short Typed Response]** *"Type the person word from the root `act`: 'The famous ___ starred in the play.'"* → **`actor`** *(note `-or`!).*
+
+---
+
+### Phase 5: Remember (4 min)
+- **Summary:** A root word is the bare trunk before prefixes/suffixes; family members fill different jobs (person, action, describing, noun); check the 3 spelling shifts (`drop e`, `double letter`, `y → i`).
+- **3 Common Mistakes:**
+  1. `"The root of unhappily is unhappy."` → **`happy`** (peel BOTH `un-` and `-ly`).
+  2. `"My cousin is a fast swimer."` → **`swimmer`** (double `m` after short vowel `i`).
+  3. `"She felt great happyness."` → **`happiness`** (`y` changes to `i`).
+- **Curated Word Bank (10 roots/members):** `play / playful`, `kind / kindness`, `help / helper`, `bake / baker`, `swim / swimmer`, `happy / happiness`, `act / actor`, `sing / singer`, `clean / cleanly`, `paint / painter`.
+- **Typed Spelling Recall (4 words):** `swimmer`, `happiness`, `baker`, `helpful`.
+- **3 Quick Flips (Pick the root word):** `playful` (`play`), `unkind` (`kind`), `replaying` (`play`).
+
+---
+
+### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items)
+1. **Q1 (Double-Peel Root · MCQ):** *"What is the base root word of **`unfairly`**?"* (`fair` ✓ · `unfair` · `fairly` · `un`)
+2. **Q2 (Person Role · MCQ):** *"The talented ___ drew sketches of tall shophouses."* (`artist` ✓ · `artful` · `art` · `artfully`)
+3. **Q3 (Double-Suffix Root · MCQ):** *"What is the base root word of **`carelessness`**?"* (`care` ✓ · `careless` · `careful` · `less`)
+4. **Q4 (Noun Family Role · MCQ):** *"When the electricity went out, the room was filled with **`___`**."* (`darkness` ✓ · `darkly` · `darken` · `darker`)
+5. **Q5 (Double-Consonant Root · MCQ):** *"All twelve **`runners`** lined up at the track." What is the root word of **runners**?* (`run` ✓ · `runner` · `running` · `runn`)
+6. **Q6 (Typed Person Noun):** *"Type the person word built from the root **`teach`**: 'Mrs Lim is our English ___.'"* → **`teacher`**.
+
+---
+
+## 3. Remediation & Retention
+- **Stops peeling at one affix (`unfair`/`careless`)** → route to Phase 2 Rule (*"Peel BOTH ends until zero add-ons remain"*).
+- **Double-consonant / `y → i` error** → show Phase 2 Spelling Shift Table + re-type target word.
+- **3-Part Progress:** Completion · Today's Performance · Later Retention (`Due in 2+ days`, locked same day).
+
+## 4. Educator Review Flags
+1. Confirm teaching `-or` (`actor`) alongside common `-er` (`baker`, `teacher`) aligns with P3 expectations.
+2. Verify all 3 orthographic shift rules (`drop e`, `double short-vowel consonant`, `y → i`) match your Primary 3 pacing.
