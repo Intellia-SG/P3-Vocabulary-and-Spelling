@@ -398,6 +398,7 @@ export default function App() {
             onSelectHero={setHero}
             soundEnabled={soundEnabled}
             hasSavedProgress={hasInitialProgress || completedLessons.length > 0 || solvedPracticeIds.length > 0 || bestScore !== null}
+            completedLessons={completedLessons}
             completedLessonsCount={completedLessons.length}
             onStart={() => go('dashboard')}
             onOpenDashboard={() => go('dashboard')}

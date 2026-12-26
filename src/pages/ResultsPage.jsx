@@ -83,14 +83,14 @@ export function ResultsPage({
         </div>
         <div style={{ flex: 1, minWidth: 220 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
-            <span style={{ fontFamily: 'Nunito, sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--text)' }}>
+            <span className="v2-score-title" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 26, color: '#fffdf7' }}>
               {percentage}% Score
             </span>
-            <span className="exam-tag" style={{ background: '#ffffff', color: bandColor, border: `1.5px solid ${bandColor}` }}>
+            <span className="exam-tag" style={{ background: '#fffdf7', color: bandColor, border: `2px solid ${bandColor}` }}>
               {gradeBand}
             </span>
           </div>
-          <p style={{ margin: 0, color: 'var(--text-body)', fontSize: 15.5 }}>
+          <p style={{ margin: 0, color: '#ede8ff', fontSize: 15.5 }}>
             {correct} correct · {wrong} to review · Bonus writing checklist: {writingChecklist.length}/{WRITING_PERFORMANCE_TASK.checklist.length} ticked.
           </p>
         </div>

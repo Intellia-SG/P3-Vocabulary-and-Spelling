@@ -110,15 +110,15 @@ export function QuizPage({
 
   if (!started) {
     return (
-      <section aria-label="Assessment Start">
-        <div className="page-toolbar" style={{ marginBottom: 14 }}>
-          <div className="page-title-row">
-            <h1 style={{ fontSize: 24 }}>AEIS Vocabulary &amp; Spelling Assessment</h1>
-            <span className="count-pill">{ASSESSMENT_ITEMS.length} Questions · {CORE_TOPICS.length} Lessons</span>
+      <section aria-label="Assessment Start" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div className="v2-page-hero is-violet">
+          <div style={{ flex: '1 1 360px' }}>
+            <span className="ds-badge">{ASSESSMENT_ITEMS.length} Questions · {CORE_TOPICS.length} Lessons</span>
+            <h1>AEIS Vocabulary &amp; Spelling Assessment</h1>
+            <p>Check your readiness across all 12 Primary 3 topics, flag tricky items, and finish with an untimed writing task.</p>
           </div>
-          <span className="exam-tag is-slate">
-            <Icon name="clock" size={14} />
-            <span>Ready</span>
+          <span className="ds-badge" style={{ fontSize: 14, padding: '8px 14px' }}>
+            Ready
           </span>
         </div>
 
@@ -140,8 +140,9 @@ export function QuizPage({
             Answer all 12 questions at your own pace, flag any items you want to double-check, and confirm before submitting. You can switch to the untimed Picture Writing Task anytime without the timer running.
           </p>
 
-          <button type="button" className="cta-purple" onClick={handleStart}>
-            <span>Start Assessment →</span>
+          <button type="button" className="v2-btn v2-btn-amber v2-btn-lg" onClick={handleStart}>
+            <span>Start Assessment</span>
+            <Icon name="arrow-right" size={19} />
           </button>
         </div>
       </section>

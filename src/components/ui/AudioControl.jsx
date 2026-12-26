@@ -10,6 +10,7 @@ export function AudioControl({
   stopLabel = 'Stop',
   variant = 'outline',
   size = 'sm',
+  v2 = false,
   className = '',
 }) {
   const [audio, setAudio] = useState({ playing: false, loading: false, url: null, reason: null });
@@ -23,17 +24,29 @@ export function AudioControl({
     else playAudioById(audioId, text, true);
   };
 
+  const btnClasses = v2
+    ? `v2-btn v2-btn-${isThis ? 'amber' : variant === 'outline' ? 'teal' : variant} v2-btn-${size} ${className}`.trim()
+    : `ds-btn ds-btn-${isThis ? 'accent' : variant} ds-btn-${size} ${className}`.trim();
+
   return (
     <button
       type="button"
-      className={`ds-btn ds-btn-${isThis ? 'accent' : variant} ds-btn-${size} ${className}`.trim()}
+      className={btnClasses}
       disabled={!soundEnabled}
       onClick={handleClick}
       aria-pressed={isThis}
       aria-label={soundEnabled ? (isThis ? `${stopLabel} narration` : `${label} narration`) : 'Sound is muted'}
       title={soundEnabled ? (isThis ? stopLabel : label) : 'Turn on sound in the top bar to listen'}
     >
-      <Icon name={isThis ? 'stop' : soundEnabled ? 'sound-on' : 'sound-off'} size={16} />
+      {v2 && isThis && audio.playing ? (
+        <span className="v2-eq" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      ) : (
+        <Icon name={isThis ? 'stop' : soundEnabled ? 'sound-on' : 'sound-off'} size={16} />
+      )}
       <span>{!soundEnabled ? 'Muted' : audio.loading && audio.url === audioId ? 'Loading…' : isThis ? stopLabel : label}</span>
     </button>
   );

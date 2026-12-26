@@ -393,13 +393,18 @@ export function ChallengePage({ soundEnabled, challengeProgress = {}, onChalleng
   }
 
   return (
-    <section aria-label="Word Games">
-      <div className="page-toolbar" style={{ marginBottom: 14 }}>
-        <div className="page-title-row">
-          <h1>Word Games</h1>
-          {mode === 'builder' ? <span className="count-pill">Round {roundIdx + 1} / {CHALLENGE_ROUNDS.length}</span> : null}
+    <section aria-label="Word Games" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div className="v2-page-hero is-coral">
+        <div style={{ flex: '1 1 360px' }}>
+          <span className="ds-badge">No Timer · Calm Practice</span>
+          <h1>Word Games Arcade</h1>
+          <p>Build sentences, unscramble tricky spellings, and snap vocabulary pairs together at your own relaxed pace.</p>
         </div>
-        <span className="exam-tag is-teal">No Timer · Calm Practice</span>
+        {mode === 'builder' ? (
+          <span className="ds-badge" style={{ fontSize: 14, padding: '8px 14px' }}>
+            Round {roundIdx + 1} / {CHALLENGE_ROUNDS.length}
+          </span>
+        ) : null}
       </div>
 
       <div className="lab-pill-row" style={{ marginBottom: 14 }}>

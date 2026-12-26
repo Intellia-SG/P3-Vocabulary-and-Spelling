@@ -12,6 +12,13 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { Icon } from '../components/Icons';
 import { playSound, speakText, stopNarration } from '../utils/sound';
 
+const STRAND_BY_CODE = {
+  'V-01': 'violet', 'V-02': 'violet',
+  'V-03': 'teal', 'V-04': 'teal', 'V-05': 'teal', 'V-06': 'teal',
+  'V-07': 'coral', 'V-08': 'coral', 'V-09': 'coral',
+  'V-10': 'amber', 'V-11': 'amber', 'V-12': 'amber',
+};
+
 function normalise(val) {
   return String(val || '')
     .replace(/[\u2018\u2019]/g, "'")
@@ -202,17 +209,17 @@ export function RevisionPage({
 
   return (
     <section className="ds-revision-hub" aria-label="Word Book, Mistake Review & Retention">
-      <div className="ds-page-header">
-        <div>
+      <div className="v2-page-hero is-violet">
+        <div style={{ flex: '1 1 360px' }}>
           <Badge tone="brand">Vocabulary Memory &amp; Revision</Badge>
-          <h1 className="ds-page-title" style={{ marginTop: 8 }}>My Word Book &amp; Smart Revision</h1>
+          <h1 className="ds-page-title">My Word Book &amp; Smart Revision</h1>
           <p className="ds-page-subtitle">
             Save words from all 12 lessons, fix past mistakes by rule, and complete scheduled later-day retention checks.
           </p>
         </div>
         <div className="ds-banner-actions">
-          <span className="ds-mini-stat">{wordBookBookmarks.length} Saved Words</span>
-          <span className="ds-mini-stat">{openMistakes.length} Open Mistakes</span>
+          <span className="ds-badge">{wordBookBookmarks.length} Saved Words</span>
+          <span className="ds-badge">{openMistakes.length} Open Mistakes</span>
         </div>
       </div>
 
@@ -325,7 +332,7 @@ export function RevisionPage({
                 );
 
                 return (
-                  <Card key={entry.id} padding="md" className="ds-wb-card">
+                  <Card key={entry.id} padding="md" className={`ds-wb-card is-strand-${STRAND_BY_CODE[entry.lessonCode] || 'violet'}`}>
                     <div className="ds-card-eyebrow-row">
                       <Badge tone="brand">{entry.lessonCode}</Badge>
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

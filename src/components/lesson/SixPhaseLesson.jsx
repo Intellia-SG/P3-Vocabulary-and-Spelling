@@ -6,7 +6,9 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
 import { Icon } from '../Icons';
-import { playSound, speakText, stopNarration } from '../../utils/sound';
+import { playSound, speakText, stopNarration, subscribeAudioState } from '../../utils/sound';
+
+const OPT_KEYS = ['A', 'B', 'C', 'D'];
 
 function normalise(val) {
   return String(val || '')
@@ -86,6 +88,26 @@ export function SixPhaseLesson({
   const [assessSubmitted, setAssessSubmitted] = useState(Boolean(savedState?.assessSubmitted));
   const [completedAt, setCompletedAt] = useState(savedState?.completedAt || null);
   const [retainedAt, setRetainedAt] = useState(savedState?.retainedAt || null);
+  const [audioState, setAudioState] = useState({ playing: false, loading: false, url: null, reason: null });
+
+  useEffect(() => subscribeAudioState(setAudioState), []);
+
+  const isClipActive = (tag) => audioState.url === tag && (audioState.playing || audioState.loading);
+  const renderAudioIcon = (tag, size = 14) =>
+    isClipActive(tag) && audioState.playing ? (
+      <span className="v2-eq" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+    ) : (
+      <Icon name={isClipActive(tag) ? 'stop' : 'sound-on'} size={size} />
+    );
+  const triggerClip = (text, tag) => {
+    if (!soundEnabled) return;
+    if (isClipActive(tag)) stopNarration();
+    else speakText(text, true, tag);
+  };
 
   // Reset local view state when lesson switches cleanly
   useEffect(() => {
@@ -372,11 +394,19 @@ export function SixPhaseLesson({
               </div>
               <div className="v01-dialogue-box">
                 <div className="v01-speaker-row">
-                  <AnimeActor
-                    character={curBeat.character === 'leo' ? hero : curBeat.character}
-                    mood={curBeat.mood}
-                    size={56}
-                  />
+                  {curBeat.character === 'pip' ? (
+                    <img
+                      src="./assets/v2/pip-v2.jpg"
+                      alt="Pip the Owl"
+                      className="v01-pip-story-img"
+                    />
+                  ) : (
+                    <AnimeActor
+                      character={curBeat.character === 'leo' ? hero : curBeat.character}
+                      mood={curBeat.mood}
+                      size={56}
+                    />
+                  )}
                   <div>
                     <strong>{curBeat.character === 'leo' ? (hero === 'mei' ? 'Mei' : 'Leo') : curBeat.speaker}</strong>
                     <span className="v01-role-pill">{curBeat.role}</span>
@@ -388,29 +418,53 @@ export function SixPhaseLesson({
                   </div>
                 </div>
                 <p className="v01-dialogue-line">“{curBeat.line}”</p>
+                <div className="v01-scene-dots" role="tablist" aria-label="Story scenes">
+                  {lesson.discover.beats.map((b, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === beatIdx}
+                      aria-label={`Scene ${i + 1}: ${b.speaker}`}
+                      className={`v01-scene-dot ${i === beatIdx ? 'is-active' : ''}`}
+                      onClick={() => {
+                        stopNarration();
+                        playSound('tap', soundEnabled);
+                        setBeatIdx(i);
+                      }}
+                    />
+                  ))}
+                </div>
                 <div className="v01-dialogue-controls">
                   <Button
                     variant="outline"
                     size="sm"
                     disabled={beatIdx === 0}
-                    onClick={() => setBeatIdx((b) => Math.max(0, b - 1))}
+                    onClick={() => {
+                      stopNarration();
+                      setBeatIdx((b) => Math.max(0, b - 1));
+                    }}
                   >
                     Previous
                   </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
+                  <button
+                    type="button"
+                    className={`v2-btn v2-btn-${isClipActive(`${lesson.code.toLowerCase()}-beat-${beatIdx}`) ? 'amber' : 'teal'} v2-btn-sm`}
                     disabled={!soundEnabled}
-                    onClick={() => speakText(curBeat.line, soundEnabled, `${lesson.code.toLowerCase()}-beat-${beatIdx}`)}
+                    onClick={() => triggerClip(curBeat.line, `${lesson.code.toLowerCase()}-beat-${beatIdx}`)}
+                    aria-pressed={isClipActive(`${lesson.code.toLowerCase()}-beat-${beatIdx}`)}
                   >
-                    <Icon name="sound-on" size={15} />
+                    {renderAudioIcon(`${lesson.code.toLowerCase()}-beat-${beatIdx}`, 15)}
                     <span>Read Aloud</span>
-                  </Button>
+                  </button>
                   <Button
                     variant="primary"
                     size="sm"
                     disabled={beatIdx >= lesson.discover.beats.length - 1}
-                    onClick={() => setBeatIdx((b) => Math.min(lesson.discover.beats.length - 1, b + 1))}
+                    onClick={() => {
+                      stopNarration();
+                      setBeatIdx((b) => Math.min(lesson.discover.beats.length - 1, b + 1));
+                    }}
                   >
                     Next Scene
                   </Button>
@@ -419,11 +473,11 @@ export function SixPhaseLesson({
             </div>
           </Card>
 
-          <Card padding="md">
+          <Card padding="md" className="v2-checkpoint-card">
             <Badge tone="brand">Concept Checkpoint</Badge>
             <h3 className="v01-h3" style={{ marginTop: 10 }}>{lesson.discover.checkpoint.prompt}</h3>
             <div className="v01-opt-row">
-              {lesson.discover.checkpoint.options.map((opt) => {
+              {lesson.discover.checkpoint.options.map((opt, optIdx) => {
                 const picked = checkpointPick === opt;
                 const ok = opt === lesson.discover.checkpoint.answer;
                 return (
@@ -452,7 +506,10 @@ export function SixPhaseLesson({
                       }
                     }}
                   >
-                    {picked ? (ok ? '✓ ' : '↻ ') : ''}{opt}
+                    <span className="v01-opt-key" aria-hidden="true">
+                      {picked ? (ok ? '✓' : '↻') : OPT_KEYS[optIdx] || optIdx + 1}
+                    </span>
+                    <span>{opt}</span>
                   </button>
                 );
               })}
@@ -675,12 +732,13 @@ export function SixPhaseLesson({
                       <span className="v01-kicker">Guided {idx + 1} · {q.skill}</span>
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                         <Button
-                          variant="outline"
+                          variant={isClipActive(`${lesson.code}-${q.id}`) ? 'accent' : 'outline'}
                           size="sm"
                           disabled={!soundEnabled}
-                          onClick={() => speakText(q.prompt, soundEnabled, `${lesson.code}-${q.id}`)}
+                          onClick={() => triggerClip(q.prompt, `${lesson.code}-${q.id}`)}
+                          aria-pressed={isClipActive(`${lesson.code}-${q.id}`)}
                         >
-                          <Icon name="sound-on" size={14} />
+                          {renderAudioIcon(`${lesson.code}-${q.id}`, 14)}
                           <span>Listen</span>
                         </Button>
                         <Button
@@ -696,7 +754,7 @@ export function SixPhaseLesson({
                     <p className="v01-q-prompt">{q.prompt}</p>
                     {showHint ? <div className="v01-hint-box">{q.hint}</div> : null}
                     <div className="v01-opt-row">
-                      {q.options.map((opt) => {
+                      {q.options.map((opt, optIdx) => {
                         const isThis = pick === opt;
                         return (
                           <button
@@ -725,7 +783,10 @@ export function SixPhaseLesson({
                               }
                             }}
                           >
-                            {isThis ? (opt === q.answer ? '✓ ' : '↻ ') : ''}{opt}
+                            <span className="v01-opt-key" aria-hidden="true">
+                              {isThis ? (opt === q.answer ? '✓' : '↻') : OPT_KEYS[optIdx] || optIdx + 1}
+                            </span>
+                            <span>{opt}</span>
                           </button>
                         );
                       })}
@@ -959,7 +1020,7 @@ export function SixPhaseLesson({
                   return (
                     <>
                       <div className="v01-opt-row">
-                        {curGame.options.map((opt) => {
+                        {curGame.options.map((opt, optIdx) => {
                           const picked = gamePick === opt;
                           const ok = opt === curGame.answer;
                           return (
@@ -974,7 +1035,10 @@ export function SixPhaseLesson({
                                 playSound(ok ? 'correct' : 'retry', soundEnabled);
                               }}
                             >
-                              {picked ? (ok ? '✓ ' : '↻ ') : ''}{opt}
+                              <span className="v01-opt-key" aria-hidden="true">
+                                {picked ? (ok ? '✓' : '↻') : OPT_KEYS[optIdx] || optIdx + 1}
+                              </span>
+                              <span>{opt}</span>
                             </button>
                           );
                         })}
@@ -997,8 +1061,13 @@ export function SixPhaseLesson({
                 })() : null}
               </div>
             ) : (
-              <div className="v01-feedback is-right v01-game-done">
-                <div>
+              <div className="v01-feedback is-right v01-game-done v2-spark-burst">
+                <span className="v2-confetti-dot d1" aria-hidden="true" />
+                <span className="v2-confetti-dot d2" aria-hidden="true" />
+                <span className="v2-confetti-dot d3" aria-hidden="true" />
+                <span className="v2-confetti-dot d4" aria-hidden="true" />
+                <span className="v2-confetti-dot d5" aria-hidden="true" />
+                <div style={{ position: 'relative', zIndex: 1 }}>
                   <strong>{lesson.practise.gameTitle} complete!</strong> First-try score: {gameScore} / {lesson.practise.gameItems.length}.
                 </div>
                 <Button variant="outline" size="sm" onClick={restartGame}>
@@ -1021,12 +1090,13 @@ export function SixPhaseLesson({
                       <div className="v01-q-head">
                         <span className="v01-kicker">{idx + 1}. {q.level} · {q.format}</span>
                         <Button
-                          variant="outline"
+                          variant={isClipActive(`${lesson.code}-${q.id}`) ? 'accent' : 'outline'}
                           size="sm"
                           disabled={!soundEnabled}
-                          onClick={() => speakText(q.prompt, soundEnabled, `${lesson.code}-${q.id}`)}
+                          onClick={() => triggerClip(q.prompt, `${lesson.code}-${q.id}`)}
+                          aria-pressed={isClipActive(`${lesson.code}-${q.id}`)}
                         >
-                          <Icon name="sound-on" size={14} />
+                          {renderAudioIcon(`${lesson.code}-${q.id}`, 14)}
                           <span>Listen</span>
                         </Button>
                       </div>
@@ -1090,18 +1160,19 @@ export function SixPhaseLesson({
                     <div className="v01-q-head">
                       <span className="v01-kicker">{idx + 1}. {q.level} · {q.format}</span>
                       <Button
-                        variant="outline"
+                        variant={isClipActive(`${lesson.code}-${q.id}`) ? 'accent' : 'outline'}
                         size="sm"
                         disabled={!soundEnabled}
-                        onClick={() => speakText(q.prompt, soundEnabled, `${lesson.code}-${q.id}`)}
+                        onClick={() => triggerClip(q.prompt, `${lesson.code}-${q.id}`)}
+                        aria-pressed={isClipActive(`${lesson.code}-${q.id}`)}
                       >
-                        <Icon name="sound-on" size={14} />
+                        {renderAudioIcon(`${lesson.code}-${q.id}`, 14)}
                         <span>Listen</span>
                       </Button>
                     </div>
                     <p className="v01-q-prompt">{renderFormattedPrompt(q.prompt)}</p>
                     <div className={`v01-opt-row ${colsClass}`}>
-                      {q.options.map((opt) => {
+                      {q.options.map((opt, optIdx) => {
                         const isThis = pick === opt;
                         return (
                           <button
@@ -1130,7 +1201,10 @@ export function SixPhaseLesson({
                               }
                             }}
                           >
-                            {isThis ? (opt === q.answer ? '✓ ' : '↻ ') : ''}{opt}
+                            <span className="v01-opt-key" aria-hidden="true">
+                              {isThis ? (opt === q.answer ? '✓' : '↻') : OPT_KEYS[optIdx] || optIdx + 1}
+                            </span>
+                            <span>{opt}</span>
                           </button>
                         );
                       })}
@@ -1151,7 +1225,7 @@ export function SixPhaseLesson({
       {/* ===== PHASE 5: REMEMBER ===== */}
       {phase.id === 'remember' ? (
         <div className="v01-phase-stack">
-          <Card padding="md">
+          <Card padding="md" className="v2-summary-pinboard">
             <Badge tone="brand">Quick Summary</Badge>
             <h2 className="v01-h2" style={{ marginTop: 8 }}>Key points to remember</h2>
             <ul className="v01-summary-list">
@@ -1192,12 +1266,13 @@ export function SixPhaseLesson({
                     <div className="v01-q-head">
                       <span className="v01-q-prompt" style={{ margin: 0 }}>{sp.sentence}</span>
                       <Button
-                        variant="outline"
+                        variant={isClipActive(`${lesson.code}-spell-${sp.id}`) ? 'accent' : 'outline'}
                         size="sm"
                         disabled={!soundEnabled}
-                        onClick={() => speakText(sp.word, soundEnabled, `${lesson.code}-spell-${sp.id}`)}
+                        onClick={() => triggerClip(sp.word, `${lesson.code}-spell-${sp.id}`)}
+                        aria-pressed={isClipActive(`${lesson.code}-spell-${sp.id}`)}
                       >
-                        <Icon name="sound-on" size={14} />
+                        {renderAudioIcon(`${lesson.code}-spell-${sp.id}`, 14)}
                         <span>Hear Word</span>
                       </Button>
                     </div>
@@ -1398,12 +1473,13 @@ export function SixPhaseLesson({
                         <span className="v01-kicker">Q{idx + 1} · {q.kind} · {q.format}</span>
                         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                           <Button
-                            variant="outline"
+                            variant={isClipActive(`${lesson.code}-${q.id}`) ? 'accent' : 'outline'}
                             size="sm"
                             disabled={!soundEnabled}
-                            onClick={() => speakText(q.prompt, soundEnabled, `${lesson.code}-${q.id}`)}
+                            onClick={() => triggerClip(q.prompt, `${lesson.code}-${q.id}`)}
+                            aria-pressed={isClipActive(`${lesson.code}-${q.id}`)}
                           >
-                            <Icon name="sound-on" size={14} />
+                            {renderAudioIcon(`${lesson.code}-${q.id}`, 14)}
                             <span>Listen</span>
                           </Button>
                           {assessSubmitted ? (
@@ -1430,7 +1506,7 @@ export function SixPhaseLesson({
                         />
                       ) : (
                         <div className={`v01-opt-row ${colsClass}`}>
-                          {q.options.map((opt) => {
+                          {q.options.map((opt, optIdx) => {
                             const picked = raw === opt;
                             const cls = assessSubmitted
                               ? opt === q.answer
@@ -1452,7 +1528,14 @@ export function SixPhaseLesson({
                                   setAssessAnswers((p) => ({ ...p, [q.id]: opt }));
                                 }}
                               >
-                                {opt}
+                                <span className="v01-opt-key" aria-hidden="true">
+                                  {assessSubmitted && opt === q.answer
+                                    ? '✓'
+                                    : assessSubmitted && picked && opt !== q.answer
+                                    ? '↻'
+                                    : OPT_KEYS[optIdx] || optIdx + 1}
+                                </span>
+                                <span>{opt}</span>
                               </button>
                             );
                           })}

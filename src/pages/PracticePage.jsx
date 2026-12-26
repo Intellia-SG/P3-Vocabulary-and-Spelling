@@ -129,23 +129,24 @@ export function PracticePage({
       attemptedCount > 0 ? Math.round(((practiceProgress.firstAttemptCorrect?.length || 0) / attemptedCount) * 100) : null;
 
     return (
-      <section aria-label="Practice Sets">
-        <div className="page-toolbar">
-          <div className="page-title-row">
+      <section aria-label="Practice Sets" style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+        <div className="v2-page-hero is-teal">
+          <div style={{ flex: '1 1 360px' }}>
+            <span className="ds-badge">12 Guided Question Sets · {solvedPracticeIds.length} / {totalItems} Solved</span>
             <h1>Practice Sets</h1>
-            <span className="count-pill">{solvedPracticeIds.length} / {totalItems} Solved</span>
+            <p>Reinforce every vocabulary and spelling skill with hints, ElevenLabs audio playback, and instant explanations.</p>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button type="button" className="btn btn-outline btn-sm" onClick={onOpenRevision}>
+            <button type="button" className="v2-btn v2-btn-glass v2-btn-sm" onClick={onOpenRevision}>
               <Icon name="bookmark" size={16} />
-              <span>Word Book &amp; Review</span>
+              <span>Word Book</span>
             </button>
-            <button type="button" className="btn btn-outline btn-sm" onClick={onOpenChallenge}>
+            <button type="button" className="v2-btn v2-btn-glass v2-btn-sm" onClick={onOpenChallenge}>
               <Icon name="spark" size={16} />
               <span>Word Games</span>
             </button>
-            <button type="button" className="btn btn-primary btn-sm" onClick={onOpenQuiz}>
+            <button type="button" className="v2-btn v2-btn-amber v2-btn-sm" onClick={onOpenQuiz}>
               <Icon name="check" size={16} />
               <span>Assessment</span>
             </button>

@@ -10,6 +10,13 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { Icon } from '../components/Icons';
 import { playSound, stopNarration } from '../utils/sound';
 
+const STRAND_TONES = {
+  'Word Meaning': 'violet',
+  'Word Building': 'teal',
+  'Word Choice': 'coral',
+  'Spelling & Usage': 'amber',
+};
+
 const PHASE_FILTERS = [
   { id: 'ALL', label: 'All 12 Lessons' },
   { id: 'Word Meaning', label: 'Word Meaning' },
@@ -45,27 +52,27 @@ export function LessonsPage({
 
     return (
       <section className="ds-lessons-hub" aria-label="All 12 Primary 3 Lessons">
-        <div className="ds-page-header">
-          <div>
+        <div className="v2-page-hero is-violet">
+          <div style={{ flex: '1 1 360px' }}>
             <Badge tone="brand">Structured 6-Phase Curriculum</Badge>
-            <h1 className="ds-page-title" style={{ marginTop: 8 }}>Primary 3 Vocabulary &amp; Spelling Lessons</h1>
+            <h1 className="ds-page-title">Primary 3 Vocabulary &amp; Spelling Lessons</h1>
             <p className="ds-page-subtitle">
               Each lesson teaches through Discover, Understand, Learn Together, Play &amp; Practise, Remember, and Show What You Know.
             </p>
           </div>
           <div className="ds-banner-actions">
-            <Button variant="outline" size="sm" onClick={onOpenRevision}>
+            <button type="button" className="v2-btn v2-btn-glass v2-btn-sm" onClick={onOpenRevision}>
               <Icon name="bookmark" size={16} />
-              <span>Word Book &amp; Review</span>
-            </Button>
-            <Button variant="outline" size="sm" onClick={onOpenPractice}>
+              <span>Word Book</span>
+            </button>
+            <button type="button" className="v2-btn v2-btn-glass v2-btn-sm" onClick={onOpenPractice}>
               <Icon name="compass" size={16} />
-              <span>Practice Sets</span>
-            </Button>
-            <Button variant="primary" size="sm" onClick={onOpenQuiz}>
+              <span>Practice</span>
+            </button>
+            <button type="button" className="v2-btn v2-btn-amber v2-btn-sm" onClick={onOpenQuiz}>
               <Icon name="check-circle" size={16} />
               <span>Assessment</span>
-            </Button>
+            </button>
           </div>
         </div>
 
@@ -120,7 +127,11 @@ export function LessonsPage({
             const perf = checkScore !== null ? evaluateLessonPerformance(checkScore, fullLesson.assess.length, 0) : null;
 
             return (
-              <Card key={topicMeta.id} padding="md" className={`ds-lesson-card ${done ? 'is-done' : ''} ${isNext ? 'is-current' : ''}`}>
+              <Card
+                key={topicMeta.id}
+                padding="md"
+                className={`ds-lesson-card is-strand-${STRAND_TONES[topicMeta.phase] || 'violet'} ${done ? 'is-done' : ''} ${isNext ? 'is-current' : ''}`}
+              >
                 <div className="ds-lesson-media">
                   <img src={topicMeta.image} alt={`${topicMeta.title} illustration`} />
                   <span className="ds-lesson-code-tag">{topicMeta.code}</span>

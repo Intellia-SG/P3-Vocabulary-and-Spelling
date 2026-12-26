@@ -32,7 +32,7 @@ export function FinishPage({
 
   return (
     <>
-      <section className="panel-card no-print" aria-label={isModuleComplete ? 'Completion certificate' : 'Progress summary'}>
+      <section className="panel-card v2-cert-card no-print" aria-label={isModuleComplete ? 'Completion certificate' : 'Progress summary'}>
         <div className="completion-wrap">
           <MasteryBadge size={136} label={isModuleComplete ? 'COMPLETE' : `${lessonsDone}/${totalLessons}`} />
           <span className={`eyebrow ${isModuleComplete ? 'is-teal' : 'is-blue'}`}>
@@ -98,7 +98,7 @@ export function FinishPage({
       {isModuleComplete ? (
         <div className="certificate-sheet" aria-hidden="true">
           <MasteryBadge size={118} label="COMPLETE" />
-          <h1 style={{ fontFamily: 'Nunito, sans-serif', color: '#24213d', fontSize: 32, marginTop: 12 }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', color: '#231b45', fontSize: 32, marginTop: 12 }}>
             Intellia Primary 3 Certificate
           </h1>
           <p style={{ fontSize: 18 }}>Awarded to</p>

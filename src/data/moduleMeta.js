@@ -21,22 +21,22 @@ export const STAGES = [
 ];
 
 export const CARD_THEMES = [
-  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4a38c4,#6d5ce7)' },
-  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#0f766e,#14b8a6)' },
-  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#b45309,#f59e0b)' },
-  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4338ca,#6d5ce7)' },
-  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#115e59,#14b8a6)' },
-  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#9a4a04,#f59e0b)' },
-  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4a38c4,#6d5ce7)' },
-  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#0f766e,#14b8a6)' },
-  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#b45309,#f59e0b)' },
-  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4338ca,#6d5ce7)' },
-  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#115e59,#14b8a6)' },
-  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#9a4a04,#f59e0b)' },
+  { accent: '#5d47d9', border: '#d2c5fc', bg: '#efeaff', badge: 'linear-gradient(155deg,#4431a8,#7562ec)' },
+  { accent: '#5d47d9', border: '#d2c5fc', bg: '#efeaff', badge: 'linear-gradient(155deg,#3e2ca8,#6d5ce7)' },
+  { accent: '#0d9488', border: '#9de8d9', bg: '#defaf2', badge: 'linear-gradient(155deg,#0b6e66,#14b8a6)' },
+  { accent: '#0d9488', border: '#9de8d9', bg: '#defaf2', badge: 'linear-gradient(155deg,#0d7a70,#1cc6b2)' },
+  { accent: '#0d9488', border: '#9de8d9', bg: '#defaf2', badge: 'linear-gradient(155deg,#0b6e66,#14b8a6)' },
+  { accent: '#0d9488', border: '#9de8d9', bg: '#defaf2', badge: 'linear-gradient(155deg,#0d7a70,#1cc6b2)' },
+  { accent: '#d94832', border: '#ffc5b5', bg: '#ffeae2', badge: 'linear-gradient(155deg,#b93824,#ff7a66)' },
+  { accent: '#d94832', border: '#ffc5b5', bg: '#ffeae2', badge: 'linear-gradient(155deg,#c2412c,#ee5d47)' },
+  { accent: '#d94832', border: '#ffc5b5', bg: '#ffeae2', badge: 'linear-gradient(155deg,#b93824,#ff7a66)' },
+  { accent: '#b45309', border: '#fcd897', bg: '#fff2d6', badge: 'linear-gradient(155deg,#92400e,#f59e0b)' },
+  { accent: '#b45309', border: '#fcd897', bg: '#fff2d6', badge: 'linear-gradient(155deg,#b45309,#ffb454)' },
+  { accent: '#b45309', border: '#fcd897', bg: '#fff2d6', badge: 'linear-gradient(155deg,#92400e,#f59e0b)' },
 ];
 
 export const CORE_TOPICS = [
-  { id: 'synonyms-antonyms', code: 'V-01', num: 1, phase: 'Word Meaning', title: 'Synonyms & Antonyms', summary: 'Find words with the same or opposite meaning.', skillPill: 'Same & Opposite', icon: 'link', image: './assets/synonyms-scene.jpg' },
+  { id: 'synonyms-antonyms', code: 'V-01', num: 1, phase: 'Word Meaning', title: 'Synonyms & Antonyms', summary: 'Find words with the same or opposite meaning.', skillPill: 'Same & Opposite', icon: 'link', image: './assets/v2/v01-bird-park-v2.jpg' },
   { id: 'homophones-confused', code: 'V-02', num: 2, phase: 'Word Meaning', title: 'Homophones & Confused Words', summary: 'Choose the right spelling for sound-alike words.', skillPill: 'Sound-Alikes', icon: 'scale', image: './assets/homophones-scene.jpg' },
   { id: 'compound-words', code: 'V-03', num: 3, phase: 'Word Building', title: 'Compound Words', summary: 'Join two small words to make one new word.', skillPill: 'Two-in-One', icon: 'bolt', image: './assets/picnic-scene.jpg' },
   { id: 'prefixes-suffixes', code: 'V-04', num: 4, phase: 'Word Building', title: 'Prefixes & Suffixes', summary: 'Add word beginnings and endings to change meaning.', skillPill: 'Word Parts', icon: 'tag', image: './assets/prefixes-scene.jpg' },

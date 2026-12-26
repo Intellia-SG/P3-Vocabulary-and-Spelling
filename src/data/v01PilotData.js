@@ -30,8 +30,8 @@ export const V01_PILOT = {
     whyItMatters:
       'Knowing synonyms and antonyms helps you understand new words when reading and makes your writing clearer and more interesting.',
     storyTitle: 'Morning at the Bird Park',
-    image: './assets/synonyms-scene.jpg',
-    imageAlt: 'Leo and Mei learning with Pip the Owl beside animal illustrations',
+    image: './assets/v2/v01-bird-park-v2.jpg',
+    imageAlt: 'Morning at the Bird Park pond with a large white pelican, a tiny duckling, a smiling student, and Pip the Owl',
     beats: [
       {
         speaker: 'Pip',
@@ -421,7 +421,7 @@ export const V01_PILOT = {
       { word: 'shut', meaning: 'not open', synonym: 'close', antonym: 'open', sentence: 'Please shut the gate gently.' },
       { word: 'brave', meaning: 'not afraid', synonym: 'bold', antonym: 'afraid', sentence: 'The puppy was brave in the dark room.' },
       { word: 'polite', meaning: 'having good manners', synonym: 'courteous', antonym: 'rude', sentence: 'She gave a polite answer.' },
-      { word: 'damp', meaning: 'slightly wet', synonym: 'slightly wet', antonym: 'dry', sentence: 'The grass was damp this morning.' },
+      { word: 'damp', meaning: 'slightly wet', synonym: 'moist', antonym: 'dry', sentence: 'The grass was damp this morning.' },
       { word: 'repair', meaning: 'make work again', synonym: 'fix', antonym: 'break', sentence: 'Uncle helped repair the chair.' },
       { word: 'shallow', meaning: 'not deep', synonym: '—', antonym: 'deep', sentence: 'Toddlers swim in the shallow end.' },
     ],

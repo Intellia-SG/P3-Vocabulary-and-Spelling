@@ -131,8 +131,8 @@ export function DashboardPage({
 
   return (
     <div className="ds-dashboard">
-      <Card tone="hero" padding="lg" className="ds-welcome-banner">
-        <div className="ds-banner-copy">
+      <section className="v2-page-hero is-violet" aria-label="Student learning dashboard summary">
+        <div className="ds-banner-copy" style={{ flex: '1 1 360px' }}>
           <Badge tone={hasStarted ? 'brand' : 'accent'}>
             {hasStarted ? 'Continue Learning' : 'Ready to Begin'}
           </Badge>
@@ -144,46 +144,48 @@ export function DashboardPage({
               ? `${completedLessons.length} of ${totalLessons} lessons completed and ${solvedPracticeIds.length} of ${totalPractice} practice questions solved.`
               : 'Start with Lesson 1 to build vocabulary and spelling step by step across all 12 Primary 3 topics.'}
           </p>
-          <div className="ds-banner-actions">
-            <Button variant="primary" size="md" onClick={recommended.onAction}>
+          <div className="ds-banner-actions" style={{ marginTop: 18 }}>
+            <button type="button" className="v2-btn v2-btn-amber" onClick={recommended.onAction}>
               <span>{recommended.actionLabel}</span>
               <Icon name="arrow-right" size={16} />
-            </Button>
-            <Button variant="outline" size="md" onClick={onOpenLessons}>
+            </button>
+            <button type="button" className="v2-btn v2-btn-glass" onClick={onOpenLessons}>
               <span>Browse All 12 Lessons</span>
-            </Button>
+            </button>
           </div>
         </div>
 
-        <div className="ds-banner-companion" aria-hidden="true">
-          <AnimeActor character={hero} mood={hasStarted ? 'excited' : 'normal'} size={78} />
-          <AnimeActor character="pip" mood="idea" size={64} />
+        <div className="v2-dash-companions" aria-hidden="true">
+          <img src="./assets/v2/pip-v2.jpg" alt="" className="v2-dash-pip" />
+          <div className="v2-dash-hero-avatar">
+            <AnimeActor character={hero} mood={hasStarted ? 'excited' : 'normal'} size={58} />
+          </div>
         </div>
-      </Card>
+      </section>
 
       <section className="ds-stats-grid" aria-label="Real learning progress">
-        <Card padding="md" className="ds-stat-card">
+        <Card padding="md" className="ds-stat-card is-kpi-violet">
           <div className="ds-stat-head">
             <span className="ds-stat-label">Lessons Completed</span>
-            <span className="ds-stat-icon is-brand" aria-hidden="true"><Icon name="book" size={16} /></span>
+            <span className="ds-stat-icon is-brand" aria-hidden="true"><Icon name="book" size={18} /></span>
           </div>
           <div className="ds-stat-value">{completedLessons.length} <span>/ {totalLessons}</span></div>
           <ProgressBar value={completedLessons.length} max={totalLessons} tone="brand" size="sm" />
         </Card>
 
-        <Card padding="md" className="ds-stat-card">
+        <Card padding="md" className="ds-stat-card is-kpi-teal">
           <div className="ds-stat-head">
             <span className="ds-stat-label">Practice Completion</span>
-            <span className="ds-stat-icon is-teal" aria-hidden="true"><Icon name="compass" size={16} /></span>
+            <span className="ds-stat-icon is-teal" aria-hidden="true"><Icon name="compass" size={18} /></span>
           </div>
           <div className="ds-stat-value">{solvedPracticeIds.length} <span>/ {totalPractice}</span></div>
           <ProgressBar value={solvedPracticeIds.length} max={totalPractice} tone="teal" size="sm" />
         </Card>
 
-        <Card padding="md" className="ds-stat-card">
+        <Card padding="md" className="ds-stat-card is-kpi-amber">
           <div className="ds-stat-head">
             <span className="ds-stat-label">Best Assessment</span>
-            <span className="ds-stat-icon is-accent" aria-hidden="true"><Icon name="award" size={16} /></span>
+            <span className="ds-stat-icon is-accent" aria-hidden="true"><Icon name="award" size={18} /></span>
           </div>
           <div className="ds-stat-value">
             {bestScore !== null ? (
