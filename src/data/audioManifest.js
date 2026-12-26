@@ -1,4 +1,4 @@
-// Uses browser SpeechSynthesis (en-GB) via sound.js fallback for all narration.
+// Static ElevenLabs MP3 narration is resolved via src/utils/audioMap.js in sound.js.
 export const AUDIO_MANIFEST = {};
 
 export function getAudioPath() {

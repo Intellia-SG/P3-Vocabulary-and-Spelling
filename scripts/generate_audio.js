@@ -1,11 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MODULE_META } from '../src/data/moduleMeta.js';
-import { LESSONS } from '../src/data/lessonsData.js';
-import { PRACTICE_WORLDS } from '../src/data/practiceData.js';
-import { CHALLENGE_ROUNDS } from '../src/data/challengeData.js';
-import { ASSESSMENT_ITEMS, WRITING_PERFORMANCE_TASK } from '../src/data/assessmentData.js';
+import { createServer } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -26,12 +22,11 @@ function loadEnvLocal() {
 }
 
 const STYLE_SETTINGS = {
-  celebration: { stability: 0.12, similarity_boost: 0.45, style: 0.75, use_speaker_boost: true },
-  encouragement: { stability: 0.16, similarity_boost: 0.50, style: 0.65, use_speaker_boost: true },
-  question: { stability: 0.20, similarity_boost: 0.55, style: 0.55, use_speaker_boost: true },
-  emphasis: { stability: 0.16, similarity_boost: 0.50, style: 0.60, use_speaker_boost: true },
-  thinking: { stability: 0.24, similarity_boost: 0.60, style: 0.35, use_speaker_boost: true },
-  statement: { stability: 0.20, similarity_boost: 0.55, style: 0.50, use_speaker_boost: true },
+  celebration: { stability: 0.25, similarity_boost: 0.65, style: 0.55, use_speaker_boost: true },
+  encouragement: { stability: 0.30, similarity_boost: 0.65, style: 0.45, use_speaker_boost: true },
+  question: { stability: 0.35, similarity_boost: 0.70, style: 0.35, use_speaker_boost: true },
+  thinking: { stability: 0.35, similarity_boost: 0.70, style: 0.30, use_speaker_boost: true },
+  statement: { stability: 0.32, similarity_boost: 0.70, style: 0.35, use_speaker_boost: true },
 };
 
 function slugify(text, idx) {
@@ -43,12 +38,54 @@ function slugify(text, idx) {
   return `audio_${clean || 'line'}_${idx}.mp3`;
 }
 
-// Collect exact strings passed to AudioButton / playAudioById across all pages
-function collectPhrases() {
+function toNaturalSpeech(text) {
+  return String(text)
+    .replace(/_{2,}/g, ' ... ')
+    .replace(/\s*↔\s*/g, ', opposite of ')
+    .replace(/\s+\/\s+/g, ' or ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function generateOne(apiKey, voiceId, rawText, style, outFile) {
+  const ttsText = toNaturalSpeech(rawText);
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+    method: 'POST',
+    headers: {
+      'xi-api-key': apiKey,
+      'Content-Type': 'application/json',
+      Accept: 'audio/mpeg',
+    },
+    body: JSON.stringify({
+      text: ttsText,
+      model_id: 'eleven_multilingual_v2',
+      voice_settings: STYLE_SETTINGS[style] || STYLE_SETTINGS.statement,
+    }),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`ElevenLabs ${res.status}: ${errText}`);
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length <= 500) {
+    throw new Error(`Unexpected small audio payload (${buf.length} bytes)`);
+  }
+  fs.writeFileSync(outFile, buf);
+}
+
+async function collectAllRequired(vite) {
+  const { ALL_LESSONS, getAllWordBankEntries } = await vite.ssrLoadModule('/src/data/curriculumLessons.js');
+  const { MODULE_META } = await vite.ssrLoadModule('/src/data/moduleMeta.js');
+  const { PRACTICE_WORLDS } = await vite.ssrLoadModule('/src/data/practiceData.js');
+  const { CHALLENGE_ROUNDS } = await vite.ssrLoadModule('/src/data/challengeData.js');
+  const { ASSESSMENT_ITEMS, WRITING_PERFORMANCE_TASK } = await vite.ssrLoadModule('/src/data/assessmentData.js');
+
   const seen = new Set();
   const list = [];
   const add = (text, style = 'statement') => {
-    const t = typeof text === 'string' ? text.trim() : '';
+    const t = typeof text === 'string' ? text.trim().replace(/\s+/g, ' ') : '';
     if (!t || seen.has(t)) return;
     seen.add(t);
     list.push({ text: t, style });
@@ -61,133 +98,115 @@ function collectPhrases() {
   add('Not quite right.', 'encouragement');
   add('Challenge complete! You built every sentence cleanly.', 'celebration');
 
-  for (const lesson of LESSONS) {
-    if (lesson.story) add(lesson.story.lines.join(' '), 'encouragement');
-    add(`Lesson ${lesson.number}: ${lesson.title}. ${lesson.subtitle}`, 'statement');
-    add(`${lesson.title}. ${lesson.intro} ${lesson.definition}`, 'statement');
-    add(lesson.examples.join(' '), 'statement');
-    add(lesson.mistakes.map((m) => `Avoid: ${m.wrong} Better: ${m.right} Why: ${m.why}`).join(' '), 'statement');
-    add(lesson.summary.join(' '), 'statement');
-    for (const sec of lesson.sections) {
-      add(`${sec.title}. ${sec.points.map((pt) => `${pt.name}. ${pt.desc}`).join(' ')}`, 'statement');
-    }
-    for (const qc of lesson.quickChecks) {
-      add(qc.question, 'question');
-      add(qc.hint, 'thinking');
-      add(qc.explanation, 'encouragement');
-    }
-  }
-
-  for (const world of PRACTICE_WORLDS) {
-    add(`${world.title}. ${world.subtitle}`, 'statement');
-    for (const q of world.questions) {
+  for (const w of PRACTICE_WORLDS) {
+    add(`${w.title}. ${w.subtitle}`, 'statement');
+    for (const q of w.questions) {
       add(q.question, 'question');
       add(q.hint, 'thinking');
       add(q.explanation, 'encouragement');
     }
   }
-
-  for (const ch of CHALLENGE_ROUNDS) {
-    add(ch.clue, 'statement');
-    add(ch.hint, 'thinking');
-    add(ch.explanation, 'encouragement');
-    add(ch.expected.join(' '), 'celebration');
+  for (const c of CHALLENGE_ROUNDS) {
+    add(c.clue, 'statement');
+    add(c.hint, 'thinking');
+    add(c.explanation, 'encouragement');
+    add(c.expected.join(' '), 'celebration');
   }
-
+  for (const word of ['wednesday', 'tomorrow', 'necessary', 'cupboard', 'generous', 'receipt']) {
+    add(word, 'statement');
+  }
   for (const ex of ASSESSMENT_ITEMS) {
     add(ex.question, 'question');
     add(ex.explanation, 'encouragement');
   }
-
   add(WRITING_PERFORMANCE_TASK.prompt, 'statement');
   add(WRITING_PERFORMANCE_TASK.modelAnswer, 'statement');
 
-  // Append per-beat anime episode lines & Hero Power-Up audio at the END to preserve cached indices
-  for (const lesson of LESSONS) {
-    if (!lesson.story) continue;
-    add(lesson.story.lines[0], 'statement');
-    add(lesson.story.lines[1], 'statement');
-    add(lesson.story.lines[2], 'celebration');
-    if (lesson.story.powerPrompt) {
-      add(`${lesson.story.lines[1]} ${lesson.story.powerPrompt}`, 'question');
-    }
-    if (lesson.story.powerWin) {
-      add(lesson.story.powerWin, 'celebration');
-    }
+  for (const l of ALL_LESSONS) {
+    for (const b of l.discover.beats) add(b.line, 'encouragement');
+    for (const g of l.learn.guided) add(g.prompt, 'question');
+    for (const ip of l.practise.independent) add(ip.prompt, 'question');
+    for (const sp of l.remember.spelling) add(sp.word, 'statement');
+    for (const a of l.assess) add(a.prompt, 'question');
+  }
+
+  for (const wb of getAllWordBankEntries()) {
+    add(`${wb.word}. ${wb.sentence}`, 'statement');
   }
 
   return list;
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function generateOne(apiKey, voiceId, text, style, outFile) {
-  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
-    method: 'POST',
-    headers: {
-      'xi-api-key': apiKey,
-      'Content-Type': 'application/json',
-      Accept: 'audio/mpeg',
-    },
-    body: JSON.stringify({
-      text,
-      model_id: 'eleven_multilingual_v2',
-      voice_settings: STYLE_SETTINGS[style] || STYLE_SETTINGS.statement,
-    }),
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`ElevenLabs ${res.status}: ${errText}`);
-  }
-  const buf = Buffer.from(await res.arrayBuffer());
-  fs.writeFileSync(outFile, buf);
+function writeAudioMap(audioMap) {
+  const mapContent = `// Auto-generated by scripts/generate_audio.js\nexport const audioMap = ${JSON.stringify(audioMap, null, 2)};\n`;
+  fs.writeFileSync(AUDIO_MAP_PATH, mapContent, 'utf8');
 }
 
 async function main() {
+  const limitArgIdx = process.argv.indexOf('--limit');
+  const limit = limitArgIdx !== -1 ? Number(process.argv[limitArgIdx + 1]) : Infinity;
+
   const env = loadEnvLocal();
   const apiKey = process.env.VITE_ELEVENLABS_API_KEY || env.VITE_ELEVENLABS_API_KEY;
-  const voiceId = process.env.VITE_ELEVENLABS_VOICE_ID || env.VITE_ELEVENLABS_VOICE_ID || 'Xb7hH8MSUJpSbSDYk0k2';
-  if (!apiKey) {
-    console.error('Missing VITE_ELEVENLABS_API_KEY in .env.local');
+  const voiceId = process.env.VITE_ELEVENLABS_VOICE_ID || env.VITE_ELEVENLABS_VOICE_ID;
+  if (!apiKey || !voiceId) {
+    console.error('Missing VITE_ELEVENLABS_API_KEY or VITE_ELEVENLABS_VOICE_ID in .env.local');
     process.exit(1);
   }
 
   fs.mkdirSync(AUDIO_DIR, { recursive: true });
-  const phrases = collectPhrases();
-  console.log(`Total narration phrases: ${phrases.length}`);
+  const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' });
+  try {
+    const { audioMap: existingMap } = await vite.ssrLoadModule('/src/utils/audioMap.js');
+    const audioMap = { ...existingMap };
+    const required = await collectAllRequired(vite);
 
-  const audioMap = {};
-  let generated = 0;
-  let skipped = 0;
-
-  for (let i = 0; i < phrases.length; i++) {
-    const { text, style } = phrases[i];
-    const fileName = slugify(text, i);
-    const outFile = path.join(AUDIO_DIR, fileName);
-    const publicPath = `./assets/audio/${fileName}`;
-    audioMap[text] = publicPath;
-
-    if (fs.existsSync(outFile) && fs.statSync(outFile).size > 500) {
-      skipped += 1;
-      continue;
-    }
-
-    try {
-      await generateOne(apiKey, voiceId, text, style, outFile);
-      generated += 1;
-      if (generated % 20 === 0 || i === phrases.length - 1) {
-        console.log(`Progress: ${i + 1}/${phrases.length} (generated ${generated}, cached ${skipped})`);
+    let reused = 0;
+    const missing = [];
+    for (const item of required) {
+      const existingUrl = audioMap[item.text];
+      const existingPath = existingUrl ? path.join(ROOT, 'public', existingUrl.replace(/^\.\//, '')) : null;
+      if (existingPath && fs.existsSync(existingPath) && fs.statSync(existingPath).size > 500) {
+        reused += 1;
+      } else {
+        missing.push(item);
       }
-      await sleep(350);
-    } catch (err) {
-      console.error(`Failed at #${i} (${fileName}): ${err.message}`);
-      break;
     }
-  }
 
-  const mapContent = `// Auto-generated by scripts/generate_audio.js\nexport const audioMap = ${JSON.stringify(audioMap, null, 2)};\n`;
-  fs.writeFileSync(AUDIO_MAP_PATH, mapContent, 'utf8');
-  console.log(`Wrote ${Object.keys(audioMap).length} entries to src/utils/audioMap.js (generated: ${generated}, cached: ${skipped})`);
+    console.log(`Audit: ${required.length} required | ${reused} reused | ${missing.length} missing`);
+
+    let nextIdx = Object.keys(audioMap).length;
+    let generated = 0;
+
+    for (const item of missing) {
+      if (generated >= limit) break;
+      const fileName = slugify(item.text, nextIdx);
+      nextIdx += 1;
+      const outFile = path.join(AUDIO_DIR, fileName);
+      const publicPath = `./assets/audio/${fileName}`;
+
+      if (!fs.existsSync(outFile) || fs.statSync(outFile).size <= 500) {
+        await generateOne(apiKey, voiceId, item.text, item.style, outFile);
+        generated += 1;
+        audioMap[item.text] = publicPath;
+        if (generated % 15 === 0 || generated === missing.length) {
+          writeAudioMap(audioMap);
+          console.log(`Generated ${generated}/${Math.min(missing.length, limit)} (total mapped: ${Object.keys(audioMap).length})`);
+        }
+        await sleep(180);
+      } else {
+        audioMap[item.text] = publicPath;
+      }
+    }
+
+    writeAudioMap(audioMap);
+    console.log(`Finished. Reused: ${reused}, Newly generated: ${generated}, Total entries in audioMap.js: ${Object.keys(audioMap).length}`);
+  } finally {
+    await vite.close();
+  }
 }
 
-main();
+main().catch((err) => {
+  console.error(err.message);
+  process.exit(1);
+});

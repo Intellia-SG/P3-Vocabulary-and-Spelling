@@ -1,9 +1,7 @@
 // Zero-overlap single-channel audio controller:
-// 1. Plays static pre-generated ElevenLabs MP3 files from AUDIO_MANIFEST first
-//    (zero API calls or secrets in browser code).
-// 2. Falls back gracefully to browser SpeechSynthesis (en-GB) if a file is not yet
-//    generated or fails to load.
-// 3. Provides gentle Web Audio feedback tones (tap, correct, retry, celebrate).
+// 1. Plays static pre-generated ElevenLabs MP3 files from audioMap.js / AUDIO_MANIFEST
+//    exclusively (zero API calls, secrets, or robotic browser SpeechSynthesis fallback).
+// 2. Provides gentle Web Audio feedback tones (tap, correct, retry, celebrate).
 
 import { getAudioPath } from '../data/audioManifest';
 import { audioMap } from './audioMap';
@@ -61,49 +59,8 @@ export function stopNarration() {
     currentAudio = null;
   }
 
-  try {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  } catch {
-    // ignore
-  }
-
   if (state.playing || state.loading || state.url || state.reason === 'blocked') {
     emit({ playing: false, loading: false, url: null, reason: 'stopped' });
-  }
-}
-
-function fallbackSpeechSynthesis(text, token, tag) {
-  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    if (token === playbackToken) emit({ playing: false, loading: false, url: null });
-    return false;
-  }
-  try {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-GB';
-    utter.rate = 0.9;
-    utter.pitch = 1.02;
-
-    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const gbVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-gb'));
-    if (gbVoice) utter.voice = gbVoice;
-
-    emit({ playing: true, loading: false, url: tag });
-    utter.onend = () => {
-      if (token !== playbackToken) return;
-      emit({ playing: false, loading: false, url: null, reason: 'ended' });
-    };
-    utter.onerror = () => {
-      if (token !== playbackToken) return;
-      emit({ playing: false, loading: false, url: null });
-    };
-
-    window.speechSynthesis.speak(utter);
-    return true;
-  } catch {
-    if (token === playbackToken) emit({ playing: false, loading: false, url: null });
-    return false;
   }
 }
 
@@ -122,7 +79,10 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
   const token = playbackToken;
   const resolvedUrl = fileUrl || lookupAudioUrl(fallbackText);
   if (!resolvedUrl || typeof Audio === 'undefined') {
-    return fallbackSpeechSynthesis(fallbackText, token, tag);
+    if (token === playbackToken) {
+      emit({ playing: false, loading: false, url: null, reason: 'missing' });
+    }
+    return false;
   }
 
   const audio = new Audio();
@@ -132,11 +92,10 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
   currentAudio = audio;
   emit({ playing: false, loading: true, url: tag, reason: null });
 
-  const failToFallback = () => {
+  const handleLoadError = () => {
     if (token !== playbackToken) return;
     currentAudio = null;
-    if (fallbackText) fallbackSpeechSynthesis(fallbackText, token, tag);
-    else emit({ playing: false, loading: false, url: null, reason: 'error' });
+    emit({ playing: false, loading: false, url: null, reason: 'error' });
   };
 
   audio.onended = () => {
@@ -144,7 +103,7 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
     currentAudio = null;
     emit({ playing: false, loading: false, url: null, reason: 'ended' });
   };
-  audio.onerror = failToFallback;
+  audio.onerror = handleLoadError;
 
   const p = audio.play();
   if (p && typeof p.then === 'function') {
@@ -174,7 +133,7 @@ export function playAudioFile(fileUrl, fallbackText, enabled, tag = fileUrl) {
         }
         return;
       }
-      failToFallback();
+      handleLoadError();
     });
   }
   return true;
@@ -187,10 +146,7 @@ export function playAudioById(id, fallbackText, enabled) {
 
 export function speakText(text, enabled, tag = text) {
   const fileUrl = getAudioPath(tag) || lookupAudioUrl(text);
-  if (fileUrl) return playAudioFile(fileUrl, text, enabled, tag);
-  stopNarration();
-  if (!enabled || !text) return false;
-  return fallbackSpeechSynthesis(text, playbackToken, tag);
+  return playAudioFile(fileUrl, text, enabled, tag);
 }
 
 function getCtx() {
