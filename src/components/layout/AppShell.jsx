@@ -7,24 +7,42 @@ import { stopNarration, subscribeAudioState } from '../../utils/sound';
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Home', mobileLabel: 'Home', icon: 'home' },
   { id: 'lessons', label: 'Lessons', mobileLabel: 'Lessons', icon: 'book' },
-  { id: 'revision', label: 'Word Book', mobileLabel: 'Word Book', icon: 'bookmark' },
   { id: 'practice', label: 'Practice', mobileLabel: 'Practice', icon: 'compass' },
-  { id: 'challenge', label: 'Word Games', mobileLabel: 'Games', icon: 'gamepad', desktopOnly: true },
+  { id: 'revision', label: 'Revision', mobileLabel: 'Revision', icon: 'bookmark' },
   { id: 'quiz', label: 'Assessment', mobileLabel: 'Exam', icon: 'check-circle' },
-  { id: 'finish', label: 'Progress', mobileLabel: 'Progress', icon: 'award', desktopOnly: true },
 ];
 
 const STAGE_TITLES = {
   welcome: MODULE_META.title,
-  dashboard: 'Home Dashboard',
+  dashboard: 'Home',
   lessons: 'Lessons',
-  revision: 'My Word Book & Revision',
-  practice: 'Practice Sets',
+  revision: 'Word Book & Revision',
+  practice: 'Practice',
   challenge: 'Word Games',
   quiz: 'Assessment',
   results: 'Assessment Results',
   finish: 'Progress & Certificate',
 };
+
+function BrandEmblem({ compact = false }) {
+  return (
+    <span className={`ds-brand-mark ${compact ? 'ds-brand-mark-sm' : ''}`} aria-hidden="true">
+      <svg width={compact ? 18 : 20} height={compact ? 18 : 20} viewBox="0 0 24 24" fill="none">
+        <path
+          d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H11.2V18.5H6.5C5.4 18.5 4.5 17.6 4.5 16.5V6.5Z"
+          fill="#FFFFFF"
+          fillOpacity="0.92"
+        />
+        <path
+          d="M19.5 6.5C19.5 5.4 18.6 4.5 17.5 4.5H12.8V18.5H17.5C18.6 18.5 19.5 17.6 19.5 16.5V6.5Z"
+          fill="#D1F7F0"
+          fillOpacity="0.95"
+        />
+        <circle cx="18.5" cy="5.5" r="2.5" fill="#FFB454" />
+      </svg>
+    </span>
+  );
+}
 
 export function AppShell({
   stage,
@@ -32,6 +50,7 @@ export function AppShell({
   completedLessonsCount = 0,
   totalLessonsCount = 12,
   soundEnabled = true,
+  lessonFocus = null,
   onToggleSound,
   onOpenSettings,
   onHome,
@@ -42,48 +61,88 @@ export function AppShell({
   useEffect(() => subscribeAudioState(setAudio), []);
 
   const heroName = hero === 'mei' ? 'Mei' : 'Leo';
-  const activeNavId = stage === 'results' ? 'quiz' : stage;
+  const activeNavId = stage === 'results' ? 'quiz' : stage === 'challenge' ? 'practice' : stage;
 
-  // Focused top-bar-only shell on the Welcome screen (no sidebar clutter during onboarding)
+  const renderUtilities = ({ compact = false } = {}) => (
+    <div className="ds-topbar-actions">
+      {!lessonFocus && stage !== 'welcome' ? (
+        <button
+          type="button"
+          className={`ds-progress-chip ${stage === 'finish' ? 'is-active' : ''}`}
+          onClick={() => onGo('finish')}
+          aria-label={`Progress and certificate: ${completedLessonsCount} of ${totalLessonsCount} lessons completed`}
+          title="View Progress & Certificate"
+        >
+          <Icon name="award" size={15} />
+          <span>{completedLessonsCount}/{totalLessonsCount}</span>
+        </button>
+      ) : null}
+
+      {audio.playing ? (
+        <button
+          type="button"
+          className="ds-btn ds-btn-accent ds-btn-sm"
+          onClick={() => stopNarration()}
+          aria-label="Stop narration"
+        >
+          <Icon name="stop" size={14} />
+          <span className="ds-hide-xs">Stop</span>
+        </button>
+      ) : null}
+
+      <button
+        type="button"
+        className={`ds-btn ${soundEnabled ? 'ds-btn-outline' : 'ds-btn-soft'} ds-btn-sm ds-sound-btn`}
+        onClick={onToggleSound}
+        aria-label={soundEnabled ? 'Mute sound' : 'Unmute sound'}
+        aria-pressed={soundEnabled}
+      >
+        <Icon name={soundEnabled ? 'sound-on' : 'sound-off'} size={17} />
+        <span className="ds-hide-xs">{soundEnabled ? 'Sound On' : 'Muted'}</span>
+      </button>
+
+      <button
+        type="button"
+        className={compact ? 'ds-icon-btn' : 'ds-profile-chip'}
+        onClick={onOpenSettings}
+        aria-label={`Learning settings (${heroName})`}
+        title="Settings & Companion"
+      >
+        {compact ? (
+          <Icon name="settings" size={18} />
+        ) : (
+          <>
+            <span className="ds-profile-avatar" aria-hidden="true">
+              <AnimeActor character={hero} mood="normal" size={28} />
+            </span>
+            <span className="ds-hide-md">{heroName}</span>
+            <Icon name="settings" size={15} className="ds-profile-gear" />
+          </>
+        )}
+      </button>
+    </div>
+  );
+
+  // Welcome Shell
   if (stage === 'welcome') {
     return (
       <div className="ds-welcome-shell">
-        <header className="ds-topbar ds-topbar-welcome no-print">
-          <div className="ds-topbar-welcome-inner">
+        <header className="ds-topnav no-print">
+          <div className="ds-topnav-inner">
             <button type="button" className="ds-brand" onClick={onHome} aria-label="Intellia Primary 3 Home">
-              <span className="ds-brand-mark" aria-hidden="true">I</span>
+              <BrandEmblem />
               <span className="ds-brand-copy">
                 <strong className="ds-brand-name">Intellia</strong>
-                <span className="ds-brand-sub">Primary 3 · AEIS English</span>
+                <span className="ds-brand-sub">Primary 3 · Vocabulary &amp; Spelling</span>
               </span>
             </button>
 
-            <div className="ds-topbar-actions">
-              {audio.playing ? (
-                <button type="button" className="ds-btn ds-btn-accent ds-btn-sm" onClick={() => stopNarration()}>
-                  <Icon name="stop" size={14} />
-                  <span className="ds-hide-xs">Stop Audio</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                className={`ds-btn ${soundEnabled ? 'ds-btn-outline' : 'ds-btn-soft'} ds-btn-sm`}
-                onClick={onToggleSound}
-                aria-label={soundEnabled ? 'Mute sound' : 'Unmute sound'}
-                aria-pressed={soundEnabled}
-              >
-                <Icon name={soundEnabled ? 'sound-on' : 'sound-off'} size={17} />
-                <span className="ds-hide-xs">{soundEnabled ? 'Sound On' : 'Muted'}</span>
+            <div className="ds-topnav-welcome-right">
+              <button type="button" className="ds-btn ds-btn-outline ds-btn-sm ds-hide-xs" onClick={() => onGo('dashboard')}>
+                <span>Dashboard</span>
+                <Icon name="arrow-right" size={15} />
               </button>
-              <button
-                type="button"
-                className="ds-icon-btn"
-                onClick={onOpenSettings}
-                aria-label="Open Settings"
-                title="Settings"
-              >
-                <Icon name="settings" size={18} />
-              </button>
+              {renderUtilities({ compact: true })}
             </div>
           </div>
         </header>
@@ -93,99 +152,93 @@ export function AppShell({
     );
   }
 
+  // Focused Active Lesson Navigation Mode (Back + Phase Progress + Sound, zero distraction)
+  if (lessonFocus) {
+    const { lesson, phaseIdx = 0, onExit } = lessonFocus;
+    const totalPhases = lesson?.phases?.length || 6;
+    const currentPhase = lesson?.phases?.[phaseIdx] || lesson?.phases?.[0];
+
+    return (
+      <div className="ds-app-shell is-focused-mode">
+        <header className="ds-topnav ds-topnav-focus no-print" aria-label="Focused lesson header">
+          <div className="ds-topnav-inner ds-focus-inner">
+            <div className="ds-focus-left">
+              <button type="button" className="ds-btn ds-btn-outline ds-btn-sm" onClick={onExit}>
+                <Icon name="back" size={16} />
+                <span>All Lessons</span>
+              </button>
+              <div className="ds-focus-lesson-tag ds-hide-sm">
+                <span className="ds-focus-code">{lesson.code}</span>
+                <span className="ds-focus-title">{lesson.title}</span>
+              </div>
+            </div>
+
+            <div className="ds-focus-progress" aria-label={`Phase ${phaseIdx + 1} of ${totalPhases}: ${currentPhase?.label}`}>
+              <div className="ds-focus-dots" aria-hidden="true">
+                {(lesson.phases || []).map((p, idx) => (
+                  <span
+                    key={p.id}
+                    className={`ds-focus-dot ${idx === phaseIdx ? 'is-current' : idx < phaseIdx ? 'is-done' : ''}`}
+                  />
+                ))}
+              </div>
+              <span className="ds-focus-phase-text">
+                Phase {phaseIdx + 1}/{totalPhases}
+                <span className="ds-hide-xs"> · {currentPhase?.label}</span>
+              </span>
+            </div>
+
+            {renderUtilities({ compact: true })}
+          </div>
+        </header>
+
+        <main className="ds-main-content is-focused">{children}</main>
+      </div>
+    );
+  }
+
+  // Standard Full-Width Top Navigation Studio Shell
   return (
     <div className="ds-app-shell">
-      <aside className="ds-sidebar no-print" aria-label="Main navigation">
-        <div className="ds-sidebar-top">
-          <button type="button" className="ds-brand" onClick={onHome} aria-label="Go to Welcome page">
-            <span className="ds-brand-mark" aria-hidden="true">I</span>
-            <span className="ds-brand-copy">
-              <strong className="ds-brand-name">Intellia</strong>
-              <span className="ds-brand-sub">P3 Vocabulary &amp; Spelling</span>
-            </span>
-          </button>
+      <header className="ds-topnav no-print" aria-label="Main navigation header">
+        <div className="ds-topnav-inner">
+          <div className="ds-topnav-left">
+            <button type="button" className="ds-brand" onClick={onHome} aria-label="Go to Welcome page">
+              <BrandEmblem compact />
+              <span className="ds-brand-copy">
+                <strong className="ds-brand-name">Intellia</strong>
+                <span className="ds-brand-sub ds-hide-sm">P3 Vocabulary &amp; Spelling</span>
+              </span>
+            </button>
+            <span className="ds-mobile-stage-title ds-tablet-only">{STAGE_TITLES[stage] || MODULE_META.title}</span>
+          </div>
 
-          <nav className="ds-sidebar-nav" aria-label="Sections">
+          <nav className="ds-topnav-links" aria-label="Primary sections">
             {NAV_ITEMS.map((item) => {
               const active = activeNavId === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
-                  className={`ds-nav-item ${active ? 'is-active' : ''}`}
+                  className={`ds-topnav-link ${active ? 'is-active' : ''}`}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => onGo(item.id)}
                 >
-                  <Icon name={item.icon} size={18} />
+                  <Icon name={item.icon} size={17} />
                   <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
+
+          {renderUtilities()}
         </div>
+      </header>
 
-        <div className="ds-sidebar-footer">
-          <button type="button" className="ds-profile-btn" onClick={onOpenSettings} aria-label="Open learner settings">
-            <span className="ds-profile-avatar" aria-hidden="true">
-              <AnimeActor character={hero} mood="normal" size={34} />
-            </span>
-            <span className="ds-profile-copy">
-              <strong>{heroName}</strong>
-              <small>{completedLessonsCount}/{totalLessonsCount} lessons done</small>
-            </span>
-            <Icon name="settings" size={16} className="ds-profile-gear" />
-          </button>
-        </div>
-      </aside>
-
-      <div className="ds-app-body">
-        <header className="ds-topbar no-print">
-          <div className="ds-topbar-left">
-            <button type="button" className="ds-brand ds-mobile-only" onClick={onHome} aria-label="Intellia Home">
-              <span className="ds-brand-mark ds-brand-mark-sm" aria-hidden="true">I</span>
-            </button>
-            <span className="ds-topbar-title">{STAGE_TITLES[stage] || MODULE_META.title}</span>
-          </div>
-
-          <div className="ds-topbar-actions">
-            <span className="ds-progress-pill ds-hide-sm" aria-label={`${completedLessonsCount} of ${totalLessonsCount} lessons completed`}>
-              {completedLessonsCount} / {totalLessonsCount} Lessons
-            </span>
-
-            {audio.playing ? (
-              <button type="button" className="ds-btn ds-btn-accent ds-btn-sm" onClick={() => stopNarration()} aria-label="Stop narration">
-                <Icon name="stop" size={14} />
-                <span className="ds-hide-xs">Stop</span>
-              </button>
-            ) : null}
-
-            <button
-              type="button"
-              className={`ds-btn ${soundEnabled ? 'ds-btn-outline' : 'ds-btn-soft'} ds-btn-sm ds-sound-btn`}
-              onClick={onToggleSound}
-              aria-label={soundEnabled ? 'Mute sound' : 'Unmute sound'}
-              aria-pressed={soundEnabled}
-            >
-              <Icon name={soundEnabled ? 'sound-on' : 'sound-off'} size={17} />
-              <span className="ds-hide-xs">{soundEnabled ? 'Sound On' : 'Muted'}</span>
-            </button>
-
-            <button
-              type="button"
-              className="ds-icon-btn ds-mobile-only"
-              onClick={onOpenSettings}
-              aria-label="Open Settings"
-            >
-              <Icon name="settings" size={18} />
-            </button>
-          </div>
-        </header>
-
-        <main className="ds-main-content">{children}</main>
-      </div>
+      <main className="ds-main-content">{children}</main>
 
       <nav className="ds-mobile-nav no-print" aria-label="Mobile navigation">
-        {NAV_ITEMS.filter((i) => !i.desktopOnly).map((item) => {
+        {NAV_ITEMS.map((item) => {
           const active = activeNavId === item.id;
           return (
             <button
@@ -195,7 +248,7 @@ export function AppShell({
               aria-current={active ? 'page' : undefined}
               onClick={() => onGo(item.id)}
             >
-              <Icon name={item.icon} size={20} />
+              <Icon name={item.icon} size={19} />
               <span>{item.mobileLabel}</span>
             </button>
           );

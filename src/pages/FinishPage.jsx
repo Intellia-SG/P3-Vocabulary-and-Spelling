@@ -98,7 +98,7 @@ export function FinishPage({
       {isModuleComplete ? (
         <div className="certificate-sheet" aria-hidden="true">
           <MasteryBadge size={118} label="COMPLETE" />
-          <h1 style={{ fontFamily: 'Nunito, sans-serif', color: '#1e3a8a', fontSize: 32, marginTop: 12 }}>
+          <h1 style={{ fontFamily: 'Nunito, sans-serif', color: '#24213d', fontSize: 32, marginTop: 12 }}>
             Intellia Primary 3 Certificate
           </h1>
           <p style={{ fontSize: 18 }}>Awarded to</p>

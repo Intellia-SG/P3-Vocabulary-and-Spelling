@@ -300,19 +300,16 @@ export function SixPhaseLesson({
 
   return (
     <div className="v01-shell" aria-label={`${lesson.code}: ${lesson.title}`}>
-      {/* Lesson Top Bar */}
+      {/* Lesson Banner */}
       <div className="v01-top">
         <div className="v01-top-left">
-          <Button variant="outline" size="sm" onClick={() => { stopNarration(); onBackToLessons?.(); }}>
-            <Icon name="back" size={16} />
-            <span>All Lessons</span>
-          </Button>
           <div className="v01-title-block">
             <div className="v01-badge-row">
               <Badge tone="brand">{lesson.code}</Badge>
               <span className="v01-meta-time">{lesson.estimatedTime}</span>
             </div>
             <h1 className="v01-main-title">{lesson.title}</h1>
+            <p className="v01-subtitle">{lesson.subtitle}</p>
           </div>
         </div>
         <span className="v01-sitting-note">
@@ -384,8 +381,8 @@ export function SixPhaseLesson({
                     <strong>{curBeat.character === 'leo' ? (hero === 'mei' ? 'Mei' : 'Leo') : curBeat.speaker}</strong>
                     <span className="v01-role-pill">{curBeat.role}</span>
                     {curBeat.highlight ? (
-                      <span className="v01-role-pill" style={{ marginLeft: 6, background: '#fef3c7', color: '#92400e' }}>
-                        {curBeat.highlight}
+                      <span className="v01-role-pill is-spotlight">
+                        Spotlight: {curBeat.highlight}
                       </span>
                     ) : null}
                   </div>

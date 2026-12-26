@@ -416,9 +416,9 @@ export function PracticePage({
           </div>
 
           <div className="palette-legend">
-            <div className="legend-item"><span className="legend-dot" style={{ background: '#1d4ed8' }} /> Current</div>
-            <div className="legend-item"><span className="legend-dot" style={{ background: '#15803d' }} /> Solved</div>
-            <div className="legend-item"><span className="legend-dot" style={{ background: '#ffffff', border: '1.5px solid #cbd5e1' }} /> Remaining</div>
+            <div className="legend-item"><span className="legend-dot" style={{ background: '#5b49db' }} /> Current</div>
+            <div className="legend-item"><span className="legend-dot" style={{ background: '#0f766e' }} /> Solved</div>
+            <div className="legend-item"><span className="legend-dot" style={{ background: '#ffffff', border: '1.5px solid #d0c8eb' }} /> Remaining</div>
           </div>
 
           <div className="sidebar-stats">

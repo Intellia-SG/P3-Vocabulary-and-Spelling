@@ -270,7 +270,7 @@ export function QuizPage({
                     >
                       <span className="choice-key">{LETTERS[idx]}</span>
                       <span>{opt}</span>
-                      {picked ? <span className="choice-status" style={{ color: '#1d4ed8' }}><Icon name="check" size={16} /> Selected</span> : null}
+                      {picked ? <span className="choice-status" style={{ color: '#5b49db' }}><Icon name="check" size={16} /> Selected</span> : null}
                     </button>
                   );
                 })}
@@ -335,10 +335,10 @@ export function QuizPage({
             </div>
 
             <div className="palette-legend">
-              <div className="legend-item"><span className="legend-dot" style={{ background: '#1d4ed8' }} /> Current</div>
+              <div className="legend-item"><span className="legend-dot" style={{ background: '#5b49db' }} /> Current</div>
               <div className="legend-item"><span className="legend-dot" style={{ background: '#0f766e' }} /> Answered</div>
               <div className="legend-item"><span className="legend-dot" style={{ background: '#f59e0b', borderRadius: '50%' }} /> Flagged</div>
-              <div className="legend-item"><span className="legend-dot" style={{ background: '#ffffff', border: '1.5px solid #cbd5e1' }} /> Blank</div>
+              <div className="legend-item"><span className="legend-dot" style={{ background: '#ffffff', border: '1.5px solid #d0c8eb' }} /> Blank</div>
             </div>
 
             <div className="sidebar-stats">

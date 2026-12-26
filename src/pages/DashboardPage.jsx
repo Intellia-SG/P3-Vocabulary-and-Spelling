@@ -174,10 +174,10 @@ export function DashboardPage({
         <Card padding="md" className="ds-stat-card">
           <div className="ds-stat-head">
             <span className="ds-stat-label">Practice Completion</span>
-            <span className="ds-stat-icon is-success" aria-hidden="true"><Icon name="compass" size={16} /></span>
+            <span className="ds-stat-icon is-teal" aria-hidden="true"><Icon name="compass" size={16} /></span>
           </div>
           <div className="ds-stat-value">{solvedPracticeIds.length} <span>/ {totalPractice}</span></div>
-          <ProgressBar value={solvedPracticeIds.length} max={totalPractice} tone="success" size="sm" />
+          <ProgressBar value={solvedPracticeIds.length} max={totalPractice} tone="teal" size="sm" />
         </Card>
 
         <Card padding="md" className="ds-stat-card">
@@ -267,7 +267,7 @@ export function DashboardPage({
         </button>
 
         <button type="button" className="ds-quick-card" onClick={onOpenPractice}>
-          <span className="ds-quick-icon is-brand" aria-hidden="true"><Icon name="compass" size={20} /></span>
+          <span className="ds-quick-icon is-teal" aria-hidden="true"><Icon name="compass" size={20} /></span>
           <span className="ds-quick-copy">
             <strong>Practice Sets</strong>
             <small>{totalPractice} guided questions with hints and audio</small>

@@ -1,54 +1,54 @@
 :root {
-  /* Sunny Storybook Explorer Visual Tokens (Original P3 Theme) */
-  --bg-page-top: #e0f2fe;
-  --bg-page-mid: #f8fafc;
-  --bg-page-end: #fef9c3;
+  /* Intellia P3 Vocabulary & Spelling — Violet, Teal & Warm Amber Tokens */
+  --bg-page-top: #f7f5ff;
+  --bg-page-mid: #f7f5ff;
+  --bg-page-end: #f7f5ff;
 
-  --purple-deep: #0c4a6e;
-  --purple-dark: #0369a1;
-  --purple-primary: #0284c7;
-  --purple-bright: #0ea5e9;
-  --purple-soft: #e0f2fe;
-  --purple-border: #bae6fd;
+  --purple-deep: #24213d;
+  --purple-dark: #4a38c4;
+  --purple-primary: #5b49db;
+  --purple-bright: #6d5ce7;
+  --purple-soft: #f4f2ff;
+  --purple-border: #d5cefc;
 
-  --teal: #059669;
-  --teal-soft: #d1fae5;
-  --blue: #2563eb;
-  --blue-soft: #dbeafe;
-  --amber: #d97706;
-  --amber-soft: #fef3c7;
-  --rose: #e11d48;
-  --rose-soft: #ffe4e6;
-  --emerald: #10b981;
-  --emerald-soft: #d1fae5;
+  --teal: #0f766e;
+  --teal-soft: #edfcf9;
+  --blue: #5b49db;
+  --blue-soft: #eae6fe;
+  --amber: #b45309;
+  --amber-soft: #fff9ee;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --emerald: #0f766e;
+  --emerald-soft: #edfcf9;
 
   --surface: #ffffff;
-  --surface-warm: #fffbeb;
-  --surface-muted: #f1f5f9;
-  --text: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --border-warm: #fde68a;
+  --surface-warm: #fff9ee;
+  --surface-muted: #fbf9ff;
+  --text: #24213d;
+  --text-body: #3a3656;
+  --text-muted: #5c577a;
+  --border: #e7e2f6;
+  --border-warm: #fed79b;
 
-  --color-success: #059669;
-  --color-success-soft: #d1fae5;
-  --color-retry: #d97706;
-  --color-retry-soft: #fef3c7;
+  --color-success: #0f766e;
+  --color-success-soft: #edfcf9;
+  --color-retry: #b45309;
+  --color-retry-soft: #fff9ee;
 
   --font-body: 'Andika', system-ui, -apple-system, sans-serif;
   --font-heading: 'Nunito', 'Andika', system-ui, -apple-system, sans-serif;
 
   --radius-sm: 12px;
   --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 3px 12px rgba(2, 132, 199, 0.08);
-  --shadow-card: 0 14px 36px rgba(14, 165, 233, 0.12);
-  --shadow-cta: 0 10px 24px rgba(2, 132, 199, 0.32);
-  --shadow-focus: 0 0 0 3px #fbbf24, 0 0 0 6px #0284c7;
-  --ease-ui: 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  --max-width: 1100px;
+  --shadow-sm: 0 3px 12px rgba(36, 33, 61, 0.05);
+  --shadow-card: 0 12px 32px rgba(91, 73, 219, 0.08);
+  --shadow-cta: 0 8px 20px rgba(91, 73, 219, 0.24);
+  --shadow-focus: 0 0 0 3px #fed79b, 0 0 0 6px #5b49db;
+  --ease-ui: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 1180px;
 }

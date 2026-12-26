@@ -31,7 +31,7 @@ export function ResultsPage({
 
   const gradeBand =
     percentage >= 85 ? 'Distinction' : percentage >= 70 ? 'Merit' : percentage >= 50 ? 'Developing' : 'Keep Practising';
-  const bandColor = percentage >= 70 ? '#15803d' : percentage >= 50 ? '#1d4ed8' : '#b45309';
+  const bandColor = percentage >= 70 ? '#0f766e' : percentage >= 50 ? '#5b49db' : '#9a4a04';
 
   const strongTopics = CORE_TOPICS.filter((t) => byTopic[t.id]?.correct === byTopic[t.id]?.total && byTopic[t.id]?.total > 0);
   const weakTopics = CORE_TOPICS.filter((t) => (byTopic[t.id]?.correct ?? 0) < (byTopic[t.id]?.total ?? 1));
@@ -201,7 +201,7 @@ export function ResultsPage({
         {CORE_TOPICS.map((t, idx) => {
           const stat = byTopic[t.id] || { correct: 0, total: 0 };
           const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
-          const fill = pct === 100 ? '#15803d' : pct >= 50 ? '#1d4ed8' : '#b45309';
+          const fill = pct === 100 ? '#0f766e' : pct >= 50 ? '#5b49db' : '#b45309';
           return (
             <div key={t.id} className="report-bar-row">
               <div className="report-bar-label">{t.code} · {t.title}</div>

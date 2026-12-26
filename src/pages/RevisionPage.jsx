@@ -287,6 +287,18 @@ export function RevisionPage({
                 <option value="revision">Topics Needing Revision</option>
               </select>
             </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, flexWrap: 'wrap', gap: 8 }}>
+              <span className="ds-muted-meta">Showing {filteredWords.length} of {allWords.length} curated words</span>
+              {(search || topicFilter !== 'ALL' || statusFilter !== 'all') ? (
+                <button
+                  type="button"
+                  className="ds-btn ds-btn-outline ds-btn-sm"
+                  onClick={() => { setSearch(''); setTopicFilter('ALL'); setStatusFilter('all'); }}
+                >
+                  Clear Filters
+                </button>
+              ) : null}
+            </div>
           </Card>
 
           {filteredWords.length === 0 ? (

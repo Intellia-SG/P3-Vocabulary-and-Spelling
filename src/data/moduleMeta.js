@@ -21,18 +21,18 @@ export const STAGES = [
 ];
 
 export const CARD_THEMES = [
-  { accent: '#4f46e5', border: '#c7d2fe', bg: '#eef2ff', badge: 'linear-gradient(135deg,#3730a3,#6366f1)' },
-  { accent: '#1d4ed8', border: '#bfdbfe', bg: '#eff6ff', badge: 'linear-gradient(135deg,#1e3a8a,#2563eb)' },
-  { accent: '#7c3aed', border: '#ddd6fe', bg: '#f5f3ff', badge: 'linear-gradient(135deg,#5b21b6,#8b5cf6)' },
-  { accent: '#0284c7', border: '#bae6fd', bg: '#f0f9ff', badge: 'linear-gradient(135deg,#075985,#0284c7)' },
-  { accent: '#b45309', border: '#fde68a', bg: '#fffbeb', badge: 'linear-gradient(135deg,#92400e,#d97706)' },
-  { accent: '#0f766e', border: '#99f6e4', bg: '#f0fdfa', badge: 'linear-gradient(135deg,#115e59,#0d9488)' },
-  { accent: '#be185d', border: '#fbcfe8', bg: '#fdf2f8', badge: 'linear-gradient(135deg,#9d174d,#ec4899)' },
-  { accent: '#4338ca', border: '#c7d2fe', bg: '#f3f2ff', badge: 'linear-gradient(135deg,#312e81,#6366f1)' },
-  { accent: '#047857', border: '#a7f3d0', bg: '#ecfdf5', badge: 'linear-gradient(135deg,#065f46,#10b981)' },
-  { accent: '#c2410c', border: '#fed7aa', bg: '#fff7ed', badge: 'linear-gradient(135deg,#9a3412,#f97316)' },
-  { accent: '#6d28d9', border: '#ddd6fe', bg: '#f5f3ff', badge: 'linear-gradient(135deg,#4c1d95,#7c3aed)' },
-  { accent: '#0369a1', border: '#bae6fd', bg: '#f0f9ff', badge: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' },
+  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4a38c4,#6d5ce7)' },
+  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#0f766e,#14b8a6)' },
+  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#b45309,#f59e0b)' },
+  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4338ca,#6d5ce7)' },
+  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#115e59,#14b8a6)' },
+  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#9a4a04,#f59e0b)' },
+  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4a38c4,#6d5ce7)' },
+  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#0f766e,#14b8a6)' },
+  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#b45309,#f59e0b)' },
+  { accent: '#5b49db', border: '#d5cefc', bg: '#f4f2ff', badge: 'linear-gradient(155deg,#4338ca,#6d5ce7)' },
+  { accent: '#0f766e', border: '#a7efe3', bg: '#edfcf9', badge: 'linear-gradient(155deg,#115e59,#14b8a6)' },
+  { accent: '#9a4a04', border: '#fed79b', bg: '#fff9ee', badge: 'linear-gradient(155deg,#9a4a04,#f59e0b)' },
 ];
 
 export const CORE_TOPICS = [

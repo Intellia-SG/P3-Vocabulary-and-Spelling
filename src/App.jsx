@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CORE_TOPICS, STAGES } from './data/moduleMeta';
+import { ALL_LESSONS } from './data/curriculumLessons';
 import { ASSESSMENT_ITEMS } from './data/assessmentData';
 import { PRACTICE_WORLDS } from './data/practiceData';
 import { AppShell } from './components/layout/AppShell';
@@ -364,6 +365,18 @@ export default function App() {
   };
 
   const result = lastResult || scoreAssessment(ASSESSMENT_ITEMS, quizAnswers);
+  const focusedLesson = stage === 'lessons' && selectedLessonIdx !== null ? ALL_LESSONS[selectedLessonIdx] || null : null;
+  const lessonFocus = focusedLesson
+    ? {
+        lesson: focusedLesson,
+        phaseIdx: lessonStates[focusedLesson.id]?.phaseIdx || 0,
+        onExit: () => {
+          stopNarration();
+          playSound('tap', soundEnabled);
+          setSelectedLessonIdx(null);
+        },
+      }
+    : null;
 
   return (
     <ErrorBoundary>
@@ -373,6 +386,7 @@ export default function App() {
         completedLessonsCount={completedLessons.length}
         totalLessonsCount={CORE_TOPICS.length}
         soundEnabled={soundEnabled}
+        lessonFocus={lessonFocus}
         onToggleSound={toggleSound}
         onOpenSettings={() => setSettingsOpen(true)}
         onHome={() => go('welcome')}
