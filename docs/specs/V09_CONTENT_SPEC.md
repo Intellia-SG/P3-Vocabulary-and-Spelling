@@ -10,10 +10,10 @@
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
 - **Core Learning (Phases 1–2):**
-  - *Five Senses:* Sight (`sparkling`), Sound (`rustling`, `booming`), Smell (`fragrant`), Taste (`tangy`), Touch (`fluffy`, `crispy`)
-  - *Similes (`as ___ as ___` / `like a ___`):* `as light as a feather`, `as busy as a bee`, `as quiet as a mouse`
-- **Guided Examples (Phase 3):** Replacing tired words (`nice`/`good`), sense matching (`tangy` vs `booming`), simile fit (`sparkled like diamonds`)
-- **Play, Practice & Spelling (Phases 4–5):** `crusty`, `golden`, `creamy`, `velvety`, `sizzling`, `icy`, `as white as snow`, `as soft as cotton`, `as sweet as honey`, `crunchy`, `sticky`, `gentle`; **Typed Spelling:** `sticky`, `crunchy`, `golden`, `gentle`
+  - *Five Senses:* Sight (`sparkling`, `golden`), Sound (`rustling`, `booming`), Smell (`fragrant`), Taste (`tangy`, `sweet`), Touch (`fluffy`, `crispy`, `crunchy`, `velvety`, `sticky`, `gentle`)
+  - *Similes (`as ___ as ___` / `like a ___`):* `as light as a feather`, `as soft as cotton`, `as sweet as honey`, `as busy as a bee`, `as quiet as a mouse`
+- **Guided Examples (Phase 3):** Replacing tired words (`nice`/`good`), sense matching (`tangy` vs `booming`), simile fit (`sparkled like diamonds`, `as white as snow`)
+- **Play, Practice & Spelling (Phases 4–5):** `crusty`, `golden`, `creamy`, `velvety`, `sizzling`, `icy`, `as soft as cotton`, `as sweet as honey`, `crunchy`, `sticky`, `gentle`; **Typed Spelling:** `sticky`, `crunchy`, `golden`, `gentle`
 - **Fresh Assessment (Phase 6):** `slippery`, `bitter`, `shining`, `as flat as a pancake`, `as strong as an ox`, `ice` (`as cold as ice`) *(0% overlap with Phases 1–5!)*
 
 ---
@@ -107,7 +107,7 @@
 3. **Q3 (Sight Context · MCQ):** *"Hundreds of lanterns hung ___ brightly along the festive street."* (`shining` ✓ · `sticky` · `salty` · `quiet`)
 4. **Q4 (Simile Meaning · MCQ):** *"Leo pressed the rolled dough until it was **as flat as a pancake**."* What does this simile show? (`completely smooth and flat` ✓ · `delicious to eat` · `thick and round` · `boiling hot`)
 5. **Q5 (Simile Fit · MCQ):** *"Helping Dad lift the heavy wooden cupboard, Uncle Tan looked **`___`**."* (`as strong as an ox` ✓ · `as light as a feather` · `as quiet as a mouse` · `as white as snow`)
-6. **Q6 (Typed Simile Completion):** *"Complete the simile with one word: 'Without a sweater in winter, my hands felt as cold as ___.'"* → **`ice`** *(or `snow`)*.
+6. **Q6 (Typed Simile Completion):** *"Complete the simile with one word: 'Without a sweater in winter, my hands felt as cold as ___.'"* → **`ice`**.
 
 ---
 

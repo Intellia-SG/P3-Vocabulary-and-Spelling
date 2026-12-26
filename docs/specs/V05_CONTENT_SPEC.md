@@ -71,12 +71,12 @@
 
 ### Phase 4: Play and Practise (8 min — 12 Items)
 **Mini-Game: *Root Scissors & Branch Builder* (6 Items)**
-1. **Peel Root:** Cut both prefix and suffix off `unkindness` → **`kind`** (`unkind` · `kindness`)
-2. **Fit Family Member:** *"The young ___ sang her favourite song on stage."* (`singer` ✓ · `singing` · `sung`)
-3. **Fit Family Member:** *"Please sweep the classroom ___ before going home."* (`cleanly` ✓ · `cleaner` · `cleaned` — `-ly` shows *how* to sweep!)
-4. **Spelling Shift:** Join `paint + -er` → **`painter`** ✓ (`paintr` · `paintter` — ends in consonant pair `nt`, so nothing drops or doubles!)
-5. **Fit Family Member:** *"The ___ mixed yellow and blue paint for the mural."* (`painter` ✓ · `painting` · `painted`)
-6. **Spelling Shift:** Join `happy + -ly` → **`happily`** ✓ (`happyly` · `hapily` — swap `y` → `i` and keep both `p`s!)
+1. **Peel Root:** *"What is the base root word inside **`unkindness`**?"* (`kind` ✓ · `unkind` · `kindness`) — *Remove both `un-` and `-ness`!*
+2. **Fit Family Member:** *"The young ___ sang her favourite song on stage."* (`singer` ✓ · `singing` · `sung`) — *Use `-er` for the person who sings.*
+3. **Fit Family Member:** *"Please sweep the classroom ___ before going home."* (`cleanly` ✓ · `cleaner` · `cleaned`) — *`-ly` shows how the action is done.*
+4. **Spelling Shift:** *"Join `bake + -er` to name someone who bakes:"* (`baker` ✓ · `bakeer` · `bakker`) — *Drop silent `e` before adding `-er`!*
+5. **Fit Family Member:** *"The ___ mixed yellow and blue paint for the mural."* (`painter` ✓ · `painting` · `painted`) — *Use `-er` for the person painting.*
+6. **Spelling Shift:** *"Join `happy + -ly` to tell how someone laughed:"* (`happily` ✓ · `happyly` · `hapily`) — *Swap `y` → `i` and keep both `p`s!*
 
 **Independent Practice (6 Graduated Items — Mixed Formats)**
 1. **[Warm-up · MCQ]** What is the root word of **`acting`**? → **`act`** (`actor`, `action`, `ing`).

@@ -80,7 +80,7 @@
 **Independent Practice (6 Graduated Items — Mixed Formats, including Mini-Dialogue Cloze!)**
 1. **[Warm-up · Place Tool MCQ]** *"Wait at the ___ counter when you are ready to pay for your groceries."* (`checkout` ✓ · `clinic` · `due date` · `playground`)
 2. **[Warm-up · Health Symptom]** *"Because Priya's forehead felt hot at 38.5°C, Mum told the nurse she had a **`___`**."* (`fever` ✓ · `bookmark` · `queue` · `trolley`)
-3. **[Core · Polite Etiquette]** Which request is **most polite** when speaking to a bus driver or shopkeeper? (`"Excuse me, could you please tell me if this bus goes to Clementi?"` ✓ vs *"Tell me now!"* / *"Hey you, stop!"* / *"Do not drive yet!"*)
+3. **[Core · Polite Etiquette]** Which request is **most polite** when speaking to a bus driver or shopkeeper? (`"Excuse me, could you please tell me if this bus goes to Clementi?"` ✓ · `"Tell me now!"` · `"Hey you, stop!"` · `"Do not drive yet!"`)
 4. **[Core · Transport Cloze (2 sentences)]** *"Every morning, many **___** wait neatly behind the yellow line at the MRT platform. They stand aside to let people come out before stepping onto the train."* (`passengers` ✓ · `patients` · `cashiers` · `librarians`)
 5. **[Challenge · `Borrow` vs `Lend` Check]** Which sentence uses **`borrow` or `lend`** accurately? (`Could you borrow me your pen?` ✗ · `I want to lend a comic from the library.` ✗ · `May I borrow your green highlighter until recess?` ✓ · `He borrowed me five dollars yesterday.` ✗)
 6. **[Challenge · Short Typed Response]** *"Type the place word: 'Mum took Leo to see Dr Ong at the neighbourhood ___.'"* → **`clinic`**.

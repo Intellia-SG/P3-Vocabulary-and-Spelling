@@ -11,7 +11,7 @@
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
 - **Core Learning (Phases 1–2):** `fragile` *(Phases 1–2 only)*, `famished` (cause & effect), `timid` (contrast `unlike`), `utensils` (example `such as`), `exhausted` (cause & effect), `downpour` (situation clue)
 - **Guided Examples (Phase 3):** `arid` (`almost no rain`), `spacious` (`room for forty desks and a reading corner`), `soaring` (`gliding high in the air`), `crowded` (`packed full of people`), `livestock` (`farm animals`), `faint` (`very soft and quiet`)
-- **Play, Practice & Spelling (Phases 4–5):** `parched`, `trembling`, `drowsy`, `vanish`, `soaked`, `sturdy`; **Typed Context Inference/Spelling:** `famished`, `soaked`, `timid`, `sturdy`
+- **Play, Practice & Spelling (Phases 4–5):** `parched`, `trembling`, `drowsy`, `vanish`, `soaked`, `sturdy`, `grateful`, `fierce`; **Typed Context Inference/Spelling:** `famished`, `soaked`, `timid`, `sturdy`
 - **Fresh Assessment (Phase 6 — including 1 mini-passage cloze!):** `drenched`, `curious`, `peeked`, `mysterious`, `beneath`, `shivered` *(0% overlap with Phases 1–5!)*
 
 ---
@@ -100,7 +100,7 @@
 4. **Q4–Q5 (Connected Mini-Passage — 3 sentences):**  
    *"Mei opened the storeroom door. A **mysterious** humming sound echoed from the dark corner, yet nobody was there. Looking closer, she spotted a tiny tortoise curled **beneath** an upturned flowerpot!"*
    - **Q4:** What does **`mysterious`** most likely mean here? (`strange and puzzling` ✓ · `bright and sunny` · `salty and tasty` · `round and wooden`)
-   - **Q5:** What does **`beneath`** tell us about where the hedgehog was hiding? (`underneath` ✓ · `far above` · `beside the gate` · `inside a pocket`)
+   - **Q5:** What does **`beneath`** tell us about where the tortoise was hiding? (`underneath` ✓ · `far above` · `beside the gate` · `inside a pocket`)
 5. **Q6 (Typed Context Completion):** *"Type a word meaning 'shook slightly from cold': 'Leo ___ because the icy wind blew through the open window.' (Starts with `sh`.)"* → **`shivered`**.
 
 ---
