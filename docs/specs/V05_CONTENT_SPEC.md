@@ -53,7 +53,8 @@
 
 #### Choosing the Right Affix & Family Role
 - **Front Prefix (`un-` / `dis-`):** Flips meaning (`not` / opposite) — *"Being **`unkind`** hurts feelings."*
-- **Person (`-er` / `-or` / `-ist`):** *"My aunt is a **`baker`** (`-er`), Leo played an **`actor`** (`-or`), and Mei's sister is a **`guitarist`** (`-ist`)."*
+- **Person (`-er` / `-or` / `-ist`):** *"My aunt is a **`baker`** (`-er`), Leo's uncle is an **`actor`** (`-or`), and Mei's sister is a **`guitarist`** (`-ist`)."*
+- **Plural / More-Than-One (`-s`):** *"Three **`players`** ran onto the court."* (Add **`-s`** to show *more than one*, even after another ending like `-er`: `play + -er + -s = players`!)
 - **Describing word (`-ful` = *full of* / `-less` = *without* / `-y`):** *"The puppy is **`playful`**, while the lost chick looked **`helpless`** (*without help*)."*
 - **How-word / Adverb (`-ly`):** *"Speak **`kindly`** to new classmates."* (Tells *how* an action is done; consonant suffix `-ly` leaves base spelling unchanged unless ending in consonant + `y` like `happy → happily`.)
 - **Idea / Feeling noun (`-ness` / `-tion`):** *"Thank you for your **`kindness`**."* Two endings can stack onto one root (`help + -less + -ness = helplessness`), so peel **every** prefix and suffix off to reach the bare root (`help`)!
@@ -93,7 +94,7 @@
 ---
 
 ### Phase 5: Remember (4 min)
-- **Summary:** A root word is the bare trunk before prefixes (`un-`, `dis-`) and suffixes (`-er`, `-or`, `-ist`, `-ful`, `-less`, `-ly`, `-ness`); check all 3 spelling shifts (`drop e`, `1-syllable CVC doubling before vowel suffixes`, and `y → i`).
+- **Summary:** A root word is the bare trunk before prefixes (`un-`, `dis-`) and suffixes (`-s`, `-er`, `-or`, `-ist`, `-ful`, `-less`, `-ly`, `-ness`); check all 3 spelling shifts (`drop e`, `1-syllable CVC doubling before vowel suffixes`, and `y → i`).
 - **3 Common Mistakes:**
   1. `"The root of unhappily is unhappy."` → **`happy`** (peel BOTH `un-` and `-ly`).
   2. `"My cousin is a fast swimer."` → **`swimmer`** (1-syllable CVC `s-w-i-m` doubles `m` before vowel suffix `-er`).
@@ -109,7 +110,7 @@
 2. **Q2 (Person Role · MCQ):** *"The talented ___ drew sketches of tall shophouses."* (`artist` ✓ · `artful` · `art` · `artfully`) — *Use `-ist` for a person who creates art.*
 3. **Q3 (Double-Suffix Root · MCQ):** *"What is the base root word of **`carelessness`**?"* (`care` ✓ · `careless` · `careful` · `less`) — *Peel both stacked suffixes `-less` and `-ness`.*
 4. **Q4 (Noun Family Role · MCQ):** *"When the electricity went out, the room was filled with **`___`**."* (`darkness` ✓ · `darkly` · `darken` · `darker`) — *Noun suffix `-ness` names the condition.*
-5. **Q5 (CVC Double-Consonant Root · MCQ):** *"All twelve **`runners`** lined up at the track." What is the root word of **runners**?* (`run` ✓ · `runner` · `running` · `runn`) — *1-syllable CVC `r-u-n` doubles `n` before vowel suffix `-er`!*
+5. **Q5 (CVC Double-Consonant Root · MCQ):** *"All twelve **`runners`** lined up at the track." What is the root word of **runners**?* (`run` ✓ · `runner` · `running` · `runn`) — *Peel both plural `-s` and vowel suffix `-er`; 1-syllable CVC `r-u-n` doubles `n` before `-er`!*
 6. **Q6 (Typed Person Noun):** *"Type the person word built from the root **`teach`**: 'Mrs Lim is our English ___.'"* → **`teacher`** *(person ending `-er`)*.
 
 ---

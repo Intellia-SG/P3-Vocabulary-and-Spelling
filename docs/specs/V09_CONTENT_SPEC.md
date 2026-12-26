@@ -107,7 +107,7 @@
 1. **Q1 (Sense Fit · MCQ):** *"After rain fell on the mossy path, the stones became wet and ___."* (`slippery` ✓ · `booming` · `fragrant` · `fluffy`)
 2. **Q2 (Taste Context · MCQ):** *"Without any sugar added, the dark cocoa powder tasted ___."* (`bitter` ✓ · `sparkling` · `loud` · `cotton`)
 3. **Q3 (Sight Context · MCQ):** *"Hundreds of lanterns hung ___ brightly along the festive street."* (`shining` ✓ · `sticky` · `salty` · `quiet`)
-4. **Q4 (Simile Meaning · MCQ):** *"Leo pressed the rolled dough until it was **as flat as a pancake**."* What does this simile show? (`completely smooth and flat` ✓ · `delicious to eat` · `thick and round` · `boiling hot`)
+4. **Q4 (Simile Meaning · MCQ):** *"Leo pressed the rolled dough until it was **as flat as a pancake**."* What does this simile show? (`very flat, not thick or rounded` ✓ · `delicious to eat` · `tall and puffy` · `boiling hot`)
 5. **Q5 (Simile Fit · MCQ):** *"Helping Dad lift the heavy wooden cupboard, Uncle Tan looked **`___`**."* (`as strong as an ox` ✓ · `as light as a feather` · `as quiet as a mouse` · `as white as snow`)
 6. **Q6 (Typed Simile Completion):** *"Complete the simile with one word: 'Without a sweater in winter, my hands felt as cold as ___.'"* → **`ice`**.
 
