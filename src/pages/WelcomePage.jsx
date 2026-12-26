@@ -45,7 +45,7 @@ const HIGHLIGHTS = [
   {
     tone: 'teal',
     icon: 'sound-on',
-    title: 'Natural ElevenLabs Voice',
+    title: 'Natural Voice',
     desc: 'Clear studio narration for stories, word banks, practice prompts, and spelling checks.',
   },
   {
