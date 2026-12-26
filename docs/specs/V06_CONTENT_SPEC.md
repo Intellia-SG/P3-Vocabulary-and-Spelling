@@ -73,14 +73,14 @@
 4. **we + will:** (`we'll` ✓ · `wel'l` · `we'l`)
 5. **have + not:** (`haven't` ✓ · `have'nt` · `hadn't`)
 6. **you + are:** (`you're` ✓ · `your` · `youre'`)
-*(Notice: unlike the legacy 3-tap guaranteed-pass game, EVERY item now tests apostrophe placement and irregular traps with specific feedback!)*
+*(Each item tests apostrophe placement and irregular letter-drop traps with specific error feedback.)*
 
 **Independent Practice (6 Graduated Items — Mixed Formats)**
 1. **[Warm-up · MCQ]** What is the expanded form of **`we'll`**? → **`we will`** (`we are`, `we have`, `we were`).
 2. **[Warm-up · Apostrophe Choice]** *"Pick the correct sentence:"* → **`She doesn't like sour lemons.`** ✓ (`does'nt` / `doesnt'`).
 3. **[Core · Odd One Out]** Which word is **NOT** a contraction? → **`its`** ✓ (`it's`, `I'm`, `don't`). *(Explains `its` = belonging, zero dropped letters!)*
 4. **[Core · Dual Fill-in]** *"___ a windy morning, and the flag flapped on ___ pole."* (`It's / its` ✓ · `Its / it's` · `Its / its` · `It's / it's`).
-5. **[Challenge · Proofreading MCQ]** *"Which sentence uses every apostrophe accurately?"* (`They've packed lunches, so they won't be hungry.` ✓ vs `They'v` / `willn't` / `wont'`).
+5. **[Challenge · Proofreading MCQ]** *"Which sentence uses every apostrophe accurately?"* (`They've packed lunches, so they won't be hungry.` ✓ · `They've packed lunches, so they willn't be hungry.` · `They'v packed lunches, so they won't be hungry.` · `They've packed lunches, so they wont' be hungry.`)
 6. **[Challenge · Short Typed Response]** *"Type the contraction for **`did not`** (include the apostrophe!): 'Ravi ___ forget his water bottle.'"* → **`didn't`**. *(UI normalises straight `'` and curly `’` cleanly!)*
 
 ---
@@ -106,7 +106,7 @@
 2. **Q2 (Expansion MCQ):** *"What is the expanded form of **`hasn't`**?"* (`has not` ✓ · `have not` · `had not` · `is not`)
 3. **Q3 (Meaning/Expansion MCQ):** *"Wait at the bus stop — **`they're`** almost here!"* (`they are` ✓ · `they were` · `they have` · `their`)
 4. **Q4 (Modal Contraction MCQ):** *"Leo searched under his bed, yet he **`___`** find his missing shoe."* (`couldn't` ✓ · `could'nt` · `cant'` · `can't`) — Note past tense *"searched"* requires **`couldn't`**!
-5. **Q5 (Negative Modal MCQ):** *"Choose the correctly punctuated sentence:"* (`You shouldn't touch a hot kettle.` ✓ vs `should'nt` / `shouldnt'` / `shoudn't`).
+5. **Q5 (Negative Modal MCQ):** *"Choose the correctly punctuated sentence:"* (`You shouldn't touch a hot kettle.` ✓ · `You should'nt touch a hot kettle.` · `You shouldnt' touch a hot kettle.` · `You shoudn't touch a hot kettle.`)
 6. **Q6 (Typed Production):** *"Shorten **`he is`** with an apostrophe: '___ my cousin from Jurong.'"* → **`He's`** / **`he's`**.
 
 ---

@@ -9,7 +9,6 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-*(Fixes the `"Primary 2 idioms"` typo in old `V-11`, removes untaught `"Break a leg!"` mismatch by teaching it properly in Practice/Understand context, and retires all taught idioms before Phase 6!)*
 - **Core Learning (Phases 1–2):** `a piece of cake` (very easy), `under the weather` (feeling slightly unwell), `all ears` (listening very carefully), `once in a blue moon` (very rarely)
 - **Guided Examples (Phase 3):** Contrast literal vs figurative traps for `spill the beans` (tell a secret), `hit the nail on the head` (be exactly right), `under the weather`
 - **Play, Practice & Recall (Phases 4–5):** All 8 taught expressions practiced cleanly (`a piece of cake`, `under the weather`, `all ears`, `once in a blue moon`, `spill the beans`, `break a leg` [good luck!], `on cloud nine` [very happy], `hit the nail on the head`); **Typed Expression/Keyword Recall:** `weather`, `ears`, `secret` (`spill the beans`), `moon`
@@ -23,7 +22,7 @@
 **Learning Objectives**
 1. Understand that an **idiom** has a special story meaning different from the literal words.
 2. Avoid reading idioms word-for-word when understanding stories.
-3. Use surrounding **Primary 3** story clues to decode and choose fitting idioms. *(Fixes `"Primary 2"` bug!)*
+3. Use surrounding **Primary 3** story clues to decode and choose fitting idioms.
 
 **Story: *The Tea-Table Secret*** (`Pip` Guide · `Leo` Learner · `Mei` Modeler)
 - **Scene 1 — Mei (Modeler):** *"Tell me how the spelling test went, Leo — I am **all ears**!"*
@@ -83,8 +82,8 @@
 2. **[Warm-up · Situation Choice]** *"Right before Priya played the flute solo, her brother waved and whispered, '___!'"* (`Break a leg` ✓ · `Spill the beans` · `Under the weather` · `All ears`)
 3. **[Core · Odd One Out — Positive vs Unwell]** Three expressions fit cheerful or successful moments. Which one does **NOT**? (`under the weather` ✓ · `on cloud nine` · `a piece of cake` · `hit the nail on the head`)
 4. **[Core · Context Completion]** *"Because Leo studied all week, the Primary 3 spelling test felt like **`___`**."* (`a piece of cake` ✓ · `spilling the beans` · `a blue moon` · `under the weather`)
-5. **[Challenge · Trap Check]** Which child understood the idiom **correctly**? (`Ben hid the gift because he did not want to spill the beans.` ✓ vs *Tom swept up beans*, *Ali put soup under the rain*, *Sara measured her ears*).
-6. **[Challenge · Typed Keyword Completion]** *"Complete the idiom with one word: 'Wait — do not **`___`** the beans about the class party!'"* → **`spill`**.
+5. **[Challenge · Trap Check]** Which child understood the idiom **correctly**? (`Ben kept quiet about the gift so he would not spill the beans.` ✓ · `Tom swept baked beans off the floor so he would not spill the beans.` · `Ali stood in the rain under a cloud because he felt under the weather.` · `Sara checked her ears in a mirror to see if she was all ears.`)
+6. **[Challenge · Typed Keyword Completion]** *"Complete the idiom with one word: 'Remember — do not **`___`** the beans about the class party!'"* → **`spill`**.
 
 ---
 
@@ -122,4 +121,4 @@
 
 ## 4. Educator Review Flags
 1. Confirm the 6 fresh Phase 6 idioms (`raining cats and dogs`, `butterflies in my stomach`, `cost an arm and a leg`, `green thumb`, `in hot water`, `lend a helping hand`) are clear enough for P3 students to infer from context even if unseen beforehand.
-2. Confirm replacing `Primary 2` with `Primary 3` across all copy.
+2. Confirm that **Primary 3** level framing replaces any earlier lower-primary references cleanly across all teacher and student copy.

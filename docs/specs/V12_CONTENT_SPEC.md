@@ -9,7 +9,6 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-*(Retires `borrow` from being leaked inside Assessment! Assessment `Q6` flips to typing `lend` cleanly, plus introduces 5 completely fresh daily situation words.)*
 - **Core Learning (Phases 1–2):**
   - *Library:* `librarian`, `shelf`, `due date`, `borrow` *(take temporarily)* vs `lend` *(give temporarily)*
   - *Market / Supermarket:* `cashier`, `receipt`, `trolley`, `change`
@@ -32,7 +31,7 @@
 **Story: *Saturday Errands Around Town*** (`Pip` Guide · `Leo` Learner · `Mei` Modeler)
 - **Scene 1 — Pip (Guide):** *"On Saturday morning, Leo waited in a neat **queue** at the bustling market stall."*
 - **Scene 2 — Mei (Modeler):** *"Watch the friendly **cashier**! She weighed our mangoes, gave Mum her coins as **change**, and handed over a paper **receipt**."*
-- **Scene 3 — Leo (Learner):** *"Later at the library, I asked the librarian politely: 'May I **lend** this dinosaur book home?' Wait — why did Mei giggle?"*
+- **Scene 3 — Leo (Learner):** *"Later at the library, I asked the librarian politely: 'May I **lend** this dinosaur book home?' Why did Mei giggle?"*
 - **Scene 4 — Mei (Modeler):** *"Careful! You **borrow** a book **FROM** the library, and the library **lends** it **TO** you!"*
 - **Scene 5 — Pip (Guide):** *"Different places have their own helpful words — and knowing them helps you speak clearly everywhere! Help Leo pick the right place word."*
 
@@ -104,7 +103,7 @@
 
 ---
 
-### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items, Zero `borrow` Answer Leak!)
+### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 1. **Q1 (Clinic Situation · MCQ):** *"While waiting for Dr Lim to call his name, Leo sat quietly reading a magazine in the **`___`**."* (`waiting room` ✓ · `kitchen` · `checkout` · `playground`)
 2. **Q2 (Supermarket Navigation · MCQ):** *"Mum looked for pasta along the long walking lane between shelves, called an **`___`**."* (`aisle` ✓ · `escalator` · `queue` · `receipt`) — *Silent `s` in `aisle`!*
 3. **Q3 (Library Situation · MCQ):** *"Because Ravi returned his library books two weeks past the due date, he had to pay a small **`___`**."* (`fine` ✓ · `change` · `ticket` · `fare`)

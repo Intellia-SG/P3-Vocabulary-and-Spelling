@@ -13,7 +13,7 @@
   - *Five Senses:* Sight (`sparkling`), Sound (`rustling`, `booming`), Smell (`fragrant`), Taste (`tangy`), Touch (`fluffy`, `crispy`)
   - *Similes (`as ___ as ___` / `like a ___`):* `as light as a feather`, `as busy as a bee`, `as quiet as a mouse`
 - **Guided Examples (Phase 3):** Replacing tired words (`nice`/`good`), sense matching (`tangy` vs `booming`), simile fit (`sparkled like diamonds`)
-- **Play, Practice & Spelling (Phases 4–5):** `crusty`, `golden`, `creamy`, `velvety`, `sizzling`, `icy`, `as white as snow`, `as soft as cotton`, `as brave as a lion`, `crunchy`, `sticky`, `gentle`; **Typed Spelling:** `sticky`, `crunchy`, `golden`, `gentle`
+- **Play, Practice & Spelling (Phases 4–5):** `crusty`, `golden`, `creamy`, `velvety`, `sizzling`, `icy`, `as white as snow`, `as soft as cotton`, `as sweet as honey`, `crunchy`, `sticky`, `gentle`; **Typed Spelling:** `sticky`, `crunchy`, `golden`, `gentle`
 - **Fresh Assessment (Phase 6):** `slippery`, `bitter`, `shining`, `as flat as a pancake`, `as strong as an ox`, `ice` (`as cold as ice`) *(0% overlap with Phases 1–5!)*
 
 ---
@@ -45,10 +45,12 @@
   - **Sight:** `sparkling`, `golden`
   - **Sound:** `rustling` *(soft leaves)*, `booming` *(loud thunder)*
   - **Smell:** `fragrant` *(pleasant floral/herbal scent)*
-  - **Taste:** `tangy` *(sharp citrus)*
-  - **Touch:** `fluffy` *(soft clouds/fur)*, `crispy` *(crunchy crust)*
-- **Tool 2 — Similes (`Comparison Pictures`):** Use **`as ___ as ___`** or **`like a ___`** when comparing a quality clearly:
+  - **Taste:** `tangy` *(sharp citrus)*, `sweet` *(sugary nectar)*
+  - **Touch:** `fluffy` *(soft clouds/fur)*, `crispy` / `crunchy` *(crisp biscuit bite)*, `velvety` *(smooth and plush)*, `sticky` *(tacky glue or syrup)*, `gentle` *(tender and calm)*
+- **Tool 2 — Similes (`Comparison Pictures`):** Use **`as ___ as ___`** or **`like a ___`** when comparing a five-sense quality clearly:
   - `as light as a feather` *(easy to lift)*
+  - `as soft as cotton` *(plush and downy to touch)*
+  - `as sweet as honey` *(rich sugary taste)*
   - `as busy as a bee` *(working non-stop)*
   - `as quiet as a mouse` *(barely making a sound)*
 
@@ -68,20 +70,20 @@
 ---
 
 ### Phase 4: Play and Practise (8 min — 12 Items)
-**Mini-Game: *Five-Sense Story Studio* (6 Real Decision Items — fixes old passive click-through lab!)**
-*Every slot presents 3 options — **2 distractors test wrong senses or contradictions**, so the student must think!*
+**Mini-Game: *Five-Sense Story Studio* (6 Decision Items)**
+*Each item presents 3 options — **2 distractors test wrong senses or contradictions**, so learners verify sense fit!*
 1. *"In the bakery, ___ loaves sat fresh out of the oven."* (Sight/Touch: `crusty, golden` ✓ · `rustling, icy` · `salty, soapy`)
 2. *"A pot of ___ noodles bubbled cheerfully on the hawker stove."* (Sound/Touch: `sizzling` ✓ · `silent` · `freezing`)
 3. *"Mum whipped ___ vanilla icing onto the birthday cake."* (Touch/Taste: `creamy` ✓ · `rustling` · `spiky`)
 4. *"Before adding ice, the lemonade was lukewarm, so we poured in ___ water."* (Touch: `icy` ✓ · `sticky` · `booming`)
-5. *"The kitten's ears felt as ___ as velvet."* (`soft`? Use exact target: `soft` was V-01, so test **`velvety` / `cotton`!** *"The rabbit's white tail looked as soft as ___."*) → **`cotton`** ✓ (`bricks` · `sandpaper`)
-6. *"Before the race began, the fireman rescued the puppy — he was as ___ as a lion."* (`brave` ✓ · `timid` · `noisy`)
+5. *"The rabbit's fluffy tail looked as soft as ___."* (`cotton` ✓ · `bricks` · `sandpaper`) — *Cotton matches fluffy softness; bricks and sandpaper feel hard or rough!*
+6. *"Mum dipped crisp apple slices into golden syrup so they tasted as sweet as ___."* (`honey` ✓ · `vinegar` · `chalk`) — *Honey matches sugary taste; vinegar tastes sour and chalk has no sweetness.*
 
 **Independent Practice (6 Graduated Items — Mixed Formats)**
 1. **[Warm-up · Sense Identification MCQ]** Which word describes **touch / texture**? (`crunchy` ✓ · `fragrant` · `booming` · `golden`)
 2. **[Warm-up · Simile Completion]** *"Mrs Tan worked all morning getting the classroom ready — she was as busy as a ___."* (`bee` ✓ · `pillow` · `rock` · `cloud`)
 3. **[Core · Odd One Out]** Three words describe **pleasant taste or smell**. Which word does **NOT** belong? (`booming` ✓ · `fragrant` · `tangy` · `creamy`)
-4. **[Core · Sentence Upgrade MCQ]** Which sentence uses vivid **five-sense** words instead of plain adjectives? (`Freshly toasted toast smelled buttery and felt crispy.` ✓ vs *"The nice toast was very good."* / *"We saw toast on a plate."* / *"Toast is yellow food."*)
+4. **[Core · Sentence Upgrade MCQ]** Which sentence uses vivid **five-sense** words instead of plain adjectives? (`Warm, golden toast smelled buttery and tasted crispy.` ✓ · `The nice toast was very good.` · `We saw toast on a plate.` · `Toast is yellow food.`)
 5. **[Challenge · Contradiction Spotter]** Which sentence does **NOT** make sense? (`The booming library was as quiet as a mouse.` ✓ · `The golden mango tasted sweet and juicy.` · `Velvety petals drifted across the path.` · `Sizzling pancakes filled the kitchen with a buttery smell.`)
 6. **[Challenge · Short Typed Response]** *"Type a sense word for touch when glue gets on your fingers: 'After the craft lesson, my fingers felt ___.' (Starts with `st`.)"* → **`sticky`**.
 
@@ -99,7 +101,7 @@
 
 ---
 
-### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items)
+### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 1. **Q1 (Sense Fit · MCQ):** *"After rain fell on the mossy path, the stones became wet and ___."* (`slippery` ✓ · `booming` · `fragrant` · `fluffy`)
 2. **Q2 (Taste Context · MCQ):** *"Without any sugar added, the dark cocoa powder tasted ___."* (`bitter` ✓ · `sparkling` · `loud` · `cotton`)
 3. **Q3 (Sight Context · MCQ):** *"Hundreds of lanterns hung ___ brightly along the festive street."* (`shining` ✓ · `sticky` · `salty` · `quiet`)

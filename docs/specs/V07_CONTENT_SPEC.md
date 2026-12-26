@@ -9,8 +9,8 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-- **Core Learning (Phases 1–2):** `fragile` *(taught ONCE here — retired before Practice & Assessment!)*, `famished` (cause & effect), `timid` (contrast `unlike`), `utensils` (example `such as`), `exhausted` (cause & effect), `downpour` (situation clue)
-- **Guided Examples (Phase 3):** `arid` (`almost no rain`), `boisterous` (too hard? use **`generous`**? No V-08! Use **`drenched`**? In Assess! Use **`polite`** in V-01! Use **`blazing`** / **`soared`** / **`spacious`**! Let's use **`spacious`**: `"room for forty desks and a reading corner"`, **`soaring`**: `"high above the HDB rooftops"`, **`faint`**: `"hardly hear her soft whisper"`).
+- **Core Learning (Phases 1–2):** `fragile` *(Phases 1–2 only)*, `famished` (cause & effect), `timid` (contrast `unlike`), `utensils` (example `such as`), `exhausted` (cause & effect), `downpour` (situation clue)
+- **Guided Examples (Phase 3):** `arid` (`almost no rain`), `spacious` (`room for forty desks and a reading corner`), `soaring` (`gliding high in the air`), `crowded` (`packed full of people`), `livestock` (`farm animals`), `faint` (`very soft and quiet`)
 - **Play, Practice & Spelling (Phases 4–5):** `parched`, `trembling`, `drowsy`, `vanish`, `soaked`, `sturdy`; **Typed Context Inference/Spelling:** `famished`, `soaked`, `timid`, `sturdy`
 - **Fresh Assessment (Phase 6 — including 1 mini-passage cloze!):** `drenched`, `curious`, `peeked`, `mysterious`, `beneath`, `shivered` *(0% overlap with Phases 1–5!)*
 
@@ -56,13 +56,13 @@
 
 **3 Guided Questions**
 1. **G1 (Cause Clue):** *"The eagle was **soaring** high above the treetops without flapping its wings."* (`gliding high in the air` ✓ · `digging underground` · `swimming slowly`)
-2. **G2 (Contrast Clue):** *"Unlike the bright sunshine at noon, the evening sky turned ___."* (`gloomy`? No, V-01! Use **`dusky`**? Hard → **`dim`**! Even clearer contrast: *"The summer soup was hot, whereas the ice-kachang felt ___."* → **`chilly`**! Or let's use **`vanished`**? Keep G2 fresh: *"Instead of staying awake, the tired puppy grew ___."* → `drowsy`? Used in Phase 4! Use **`calm`** vs **`furious`**? Used V-08! Use **`shallow`**? V-01! Use **`crowded`**: *"Early at 6 a.m., the hawker centre was almost empty, whereas by noon it was ___."* → **`crowded`** ✓ · `quiet` · `tiny`!)
+2. **G2 (Contrast Clue):** *"Early at 6 a.m., the hawker centre was almost empty, whereas by noon it was ___."* (`crowded` ✓ · `quiet` · `tiny`) — *Signal `whereas` contrasts `almost empty` with its opposite!*
 3. **G3 (Example Clue):** *"We saw many farm **livestock**, such as cows, goats, and ducks."* What is **livestock**? (`farm animals` ✓ · `wooden fences` · `wild storms`)
 
 ---
 
 ### Phase 4: Play and Practise (8 min — 12 Items)
-**Mini-Game: *Clue Spotter Detective* (6 Items — Step 1: tap the clue words in the sentence, Step 2: pick what the bold word means — fixing the old 1-sentence lab & silent errors!)**
+**Mini-Game: *Clue Spotter Detective* (6 Items — Step 1: tap the clue words in the sentence, Step 2: pick what the bold word means)**
 1. *"The hiker felt **parched** after walking under the hot sun with no water."* → Clues: `hot sun`, `no water` → Meaning: **`very thirsty`** (`very wet` / `very cold`).
 2. *"The kitten sat **trembling** under the sofa during the loud thunder."* → Clues: `under the sofa`, `loud thunder` → Meaning: **`shaking with fear`** (`purring happily` / `chasing butterflies`).
 3. *"Amir kept yawning and looked **drowsy** after staying up past midnight."* → Clues: `kept yawning`, `past midnight` → Meaning: **`sleepy`** (`hungry` / `noisy`).
@@ -73,7 +73,7 @@
 **Independent Practice (6 Graduated Items — Mixed Formats, including Mini-Passage Cloze!)**
 1. **[Warm-up · MCQ Clue Meaning]** *"Siti felt **grateful** when her neighbour found and returned her lost house keys."* (`thankful` ✓ · `angry` · `careless` · `frightened`)
 2. **[Warm-up · Sentence Completion]** *"We sheltered inside the void deck until the sudden ___ stopped."* (`downpour` ✓ · `sunlight` · `breeze` · `rainbow`)
-3. **[Core · Contrast Cloze]** *"Although the outer shell of the coconut is hard, the white flesh inside is ___."* (`tender` or `soft`? `soft` was V-01 -> **`chewy` / `juicy` / `smooth`** -> **`sweet and white`**? Use **`gentle`** vs **`fierce`**! *"Although the puppy looks ___ when barking, it actually loves cuddles."* → **`fierce`** ✓ · `sleepy` · `tiny` · `polite`!)
+3. **[Core · Contrast Cloze]** *"Although the puppy sounds ___ when barking at the gate, it actually loves gentle cuddles."* (`fierce` ✓ · `sleepy` · `tiny` · `nervous`)
 4. **[Core · Short Passage Cloze (2 sentences)]** *"Last Sunday, Leo visited the Botanical Gardens with his class. Because they walked for two hours in the sun, everyone felt ___ and sat down under a shady banyan tree."* (`exhausted` ✓ · `timid` · `utensils` · `fragile`)
 5. **[Challenge · Signal-Word Pick]** *"Choose the word that fits BOTH clues: 'Our school hall is ___ enough for six hundred students to sit comfortably.'"* (`spacious` ✓ · `crowded` · `faint` · `arid`)
 6. **[Challenge · Typed Word From Context]** *"Type the word from our lesson meaning 'easily scared or shy' in: 'Unlike his bold brother, the ___ mouse hid behind the curtain.' (Starts with `t`.)"* → **`timid`**.
@@ -92,13 +92,13 @@
 
 ---
 
-### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items, Zero `fragile`!)
+### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 *Questions 4–5 form a connected **2-item Mini-Passage Cloze** for true P3 context reading!*
 1. **Q1 (Cause Clue · MCQ):** *"Caught in the heavy rain without a raincoat, Sam arrived home **drenched** from head to toe."* What does **drenched** mean? (`soaked completely wet` ✓ · `warm and cosy` · `dusty and dry` · `neat and clean`)
 2. **Q2 (Situation Clue · MCQ):** *"Inside the locked wooden box was an old brass key and a folded map — Mei felt **curious** about where it led."* What does **curious** mean? (`eager to find out` ✓ · `too tired to look` · `angry at her friend` · `hungry for lunch`)
 3. **Q3 (Context Fit · MCQ):** *"Leo quietly ___ through the small gap in the door to see if his birthday guests had arrived."* (`peeked` ✓ · `shouted` · `stumbled` · `snored`)
 4. **Q4–Q5 (Connected Mini-Passage — 3 sentences):**  
-   *"Mei opened the cellar door. A **mysterious** humming sound echoed from the dark corner, yet nobody was there. Wait — a tiny hedgehog was curled **beneath** an upturned flowerpot!"*
+   *"Mei opened the storeroom door. A **mysterious** humming sound echoed from the dark corner, yet nobody was there. Looking closer, she spotted a tiny tortoise curled **beneath** an upturned flowerpot!"*
    - **Q4:** What does **`mysterious`** most likely mean here? (`strange and puzzling` ✓ · `bright and sunny` · `salty and tasty` · `round and wooden`)
    - **Q5:** What does **`beneath`** tell us about where the hedgehog was hiding? (`underneath` ✓ · `far above` · `beside the gate` · `inside a pocket`)
 5. **Q6 (Typed Context Completion):** *"Type a word meaning 'shook slightly from cold': 'Leo ___ because the icy wind blew through the open window.' (Starts with `sh`.)"* → **`shivered`**.

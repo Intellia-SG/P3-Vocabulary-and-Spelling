@@ -4,7 +4,7 @@
 **Target Learner:** Primary 3 students (ages 8–9)  
 **Recommended Duration:** **~27 minutes** *(Sitting A · Phases 1–3 ≈ 11 min · Sitting B · Phases 4–6 ≈ 16 min)*
 
-> **Curriculum Alignment Disclaimer:** Not yet verified against official MOE Primary 3 or AEIS specifications. See Section 5 for educator review flags.
+> **Curriculum Alignment Disclaimer:** Not yet verified against official MOE Primary 3 or AEIS specifications. See Section 4 for educator review flags.
 
 ---
 
@@ -28,7 +28,7 @@
 
 **Story: *By the East Coast Pier*** (`Pip` Guide · `Leo` Learner · `Mei` Modeler)
 - **Scene 1 — Mei (Modeler):** *"Look through the binoculars at the blue **sea**! I can **see** a white sailboat gliding past."*
-- **Scene 2 — Leo (Learner):** *"Wait — **sea** and **see** sound exactly the same when you say them! And I bought a sweet green **pear** from that stall, and a **pair** of socks earlier."*
+- **Scene 2 — Leo (Learner):** *"Look — **sea** and **see** sound exactly the same when you say them! And I bought a sweet green **pear** from that stall, and a **pair** of socks earlier."*
 - **Scene 3 — Pip (Guide):** *"Good ears, Leo! Words that sound the same but have different spellings and meanings are called **homophones** (`homo` = same, `phone` = sound)."*
 - **Scene 4 — Leo (Learner):** *"So **there** (place), **their** (belonging to them), and **they're** (they are) are homophones too?"*
 - **Scene 5 — Pip (Guide):** *"Yes! Always check the meaning clue inside the sentence before choosing. Help Leo with this sign!"*
@@ -55,7 +55,7 @@
 | Part vs Calm | **piece** (*a slice/bit*) | **peace** (*quiet calm*) | — | *A **pie**ce of **pie**!* |
 | Number vs Prize | **one** (*number 1*) | **won** (*past of win*) | — | *You **w**on a trophy (**w**in → **w**on)!* |
 
-*Note:* Harder upper-primary pairs (`stationary/stationery`, `principal/principle`) are intentionally reserved for Stretch/Extension once core P3 sets are secure.
+*Extension Scope:* Upper-primary pairs (`stationary/stationery`, `principal/principle`) are reserved for optional Stretch Extension once core Primary 3 sets are secure.
 
 ---
 
@@ -82,7 +82,7 @@
 6. *"The baker put a ___ orange inside the pastry."* (`whole` ✓ · `hole` · `hall`) — **Whole** (with *w*) means the entire item; **hole** is an opening.
 
 **Independent Practice (6 Graduated Items — Mixed Formats)**
-1. **[Warm-up · MCQ]** *"Which sentence uses **to / too / two** correctly?"* → **`I walked to school with two friends, and Leo came too.`** (3 distractors swap `to`/`too`/`two`).
+1. **[Warm-up · MCQ]** *"Which sentence uses **to / too / two** correctly?"* (`I walked to school with two friends, and Leo came too.` ✓ · `I walked too school with to friends, and Leo came two.` · `I walked two school with too friends, and Leo came to.` · `I walked to school with too friends, and Leo came to.`)
 2. **[Warm-up · Sentence Completion]** *"There is a red rose ___ growing in our garden."* (`flower` ✓ · `flour` · `floor` · `for`).
 3. **[Core · Spot the Mistake (Odd One Out)]** Which sentence has a homophone mistake? → **`There bringing snacks for the class picnic.`** (`There` → `They're`! Other 3 sentences use `their`/`there`/`to` accurately.)
 4. **[Core · Context Choice]** *"The bookshop is having a big ___ on storybooks today!"* (`sale` ✓ · `sail` · `seal` · `sell`).
@@ -107,7 +107,7 @@
 
 ---
 
-### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items)
+### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 *All 6 pairs are brand new (0% overlap with Phases 1–5):*
 1. **Q1 (MCQ):** *"In the storybook, a brave ___ rode a white horse across the bridge."* (`knight` ✓ · `night` · `kite` · `knit`) — Silent `k` marks the storybook soldier; `night` is darkness.
 2. **Q2 (MCQ):** *"Grandpa told us an exciting ___ about his childhood by the sea."* (`tale` ✓ · `tail` · `tall` · `tell`) — **Tale** is a story; **tail** is at the back of an animal.
@@ -118,7 +118,7 @@
 
 ---
 
-## 3. Remediation & Progress Model
+## 3. Remediation & Retention
 - **`your/you're` or `there/their/they're` error** → route to **Expand-It Test** card in Phase 2.
 - **Noun vs verb homophone error** → highlight clue word showing *thing* (`tail/eight`) vs *action* (`blew/write`).
 - **3-Part Progress:** Completion + Today's Performance (`Needs Revision` 0–3/6, `Developing` 4/6, `Strong Today` 5–6/6) + Later Retention (`Due in 2+ days`, locked same day).

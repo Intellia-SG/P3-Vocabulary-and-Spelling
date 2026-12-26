@@ -40,8 +40,8 @@
 
 ### Phase 2: Understand (4 min)
 - **Visual Analogy:** **Train Engine + Base Carriage + Caboose**
-  - **Prefix (Engine — Front):** Changes the meaning (`pre-` = before!).
-  - **Suffix (Caboose — Back):** Shows *how much*, *without*, or *how an action is done*.
+  - **Prefix (Engine — Front):** Hooks onto the front of a root word to change its meaning (such as `un-`, `re-`, `dis-`, `im-`, or `mis-`).
+  - **Suffix (Caboose — Back):** Hooks onto the back to show *how much*, *without*, *how an action is done*, or *who does it*.
 
 #### Core Prefix & Suffix Guide
 | Part | Position | Meaning | Clear Examples |
@@ -52,6 +52,7 @@
 | **`-ful`** | Back | **full of** *(1 `l` only!)* | `careful` (full of care) |
 | **`-less`** | Back | **without** | `fearless` (without fear) |
 | **`-ly`** | Back | **in that way** *(how)* | `neatly` (in a neat way) |
+| **`-er`** | Back | **person who does** | `baker` (person who bakes) |
 
 ---
 
@@ -73,7 +74,7 @@
 1. *"Let us ___ our answers before handing in the test."* → `re-` + `check` = **`recheck`** (`uncheck` = undo; `mischeck` = not standard)
 2. *"Look! When the sun rises, the dark shadows ___."* → `dis-` + `appear` = **`disappear`** (`unappear` not a real word; `reappear` means come back)
 3. *"Grabbing a toy without saying please is ___."* → `im-` + `polite` = **`impolite`** (`unpolite` wrong prefix; `repolite` invalid)
-4. *"Be ___ not to lose your library card!"* → `care` + ... wait `careful` used in core! Use **`mis-` + `place`**: *"Do not ___ your pencil case!"* → **`misplace`** (`replace` = put new one; `displace` = move away)
+4. *"Do not ___ your pencil case before assembly!"* → `mis-` + `place` = **`misplace`** (`replace` = put a new one; `displace` = move out of place)
 5. *"Thank you for carrying my heavy books — you are so ___!"* → `help` + `-ful` = **`helpful`** (`helpless` = opposite; `helpfull` = wrong spelling!)
 6. *"The class cheered ___ when our team scored!"* → `loud` + `-ly` = **`loudly`** (`louder` = comparing; `loudful` invalid)
 
@@ -99,11 +100,11 @@
 
 ---
 
-### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items)
+### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 1. **Q1 (Meaning MCQ):** *"Leo left toys all over the floor, so his bedroom looked **untidy**."* What does **untidy** mean? (`not neat` ✓ · `very tidy` · `tidy again` · `without toys`)
 2. **Q2 (Prefix MCQ):** *"Instead of throwing away plastic jars, we can ___ them to hold pencils."* (`reuse` ✓ · `unuse` · `disuse` · `misuse`)
 3. **Q3 (Antonym Prefix MCQ):** *"Someone who tells lies instead of the truth is **___**."* (`dishonest` ✓ · `unhonest` · `rehonest` · `mishonest`)
-4. **Q4 (Spelling Trap MCQ):** *"Pick the correctly spelled sentence:"* (`We painted a colourful banner for Sports Day.` ✓ vs `colourfull` / `colorless` / `uncolourful`).
+4. **Q4 (Spelling Trap MCQ):** *"Pick the correctly spelled sentence:"* (`We painted a colourful banner for Sports Day.` ✓ · `We painted a colourfull banner for Sports Day.` · `We painted a colorless banner for Sports Day.` · `We painted an uncolourful banner for Sports Day.`)
 5. **Q5 (Suffix Meaning MCQ):** *"The broken kite could not fly at all — the children felt it was a **hopeless** try."* What does **hopeless** mean? (`without hope` ✓ · `full of hope` · `hope again` · `wrongly hoped`)
 6. **Q6 (Typed Production):** *"Add `-ly` to `soft`: 'Speak ___ inside the baby's room.'"* → **`softly`**.
 

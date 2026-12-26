@@ -9,7 +9,7 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-- **Core Learning (Phases 1–2):** Root `play` (`plays, played, playing, player, playful`), Root `kind` (`kinder, kindly, kindness, unkind`), Root `help` (`helper, helpful`), Root `bake` (`baker, baking` — drop silent `e`), Root `swim` (`swimmer, swimming` — double consonant)
+- **Core Learning (Phases 1–2):** Root `play` (`plays, played, playing, player, playful`), Root `kind` (`kinder, kindly, kindness, unkind`), Root `help` (`helper, helpful`), Root `bake` (`baker, baking` — drop silent `e`), Root `swim` (`swimmer, swimming` — double consonant), Root `guitar` (`guitarist` — `-ist` person noun)
 - **Guided Examples (Phase 3):** `disagreeing → agree`, `happiness → happy` (`y → i`), `players / kindness` sentence role
 - **Play, Practice & Spelling (Phases 4–5):** `act` (`actor, action`), `sing` (`singer, singing`), `clean` (`cleaner, cleanly`), `paint` (`painter, painting`), `happy` (`happiness, happily`); **Typed Spelling:** `swimmer`, `happiness`, `baker`, `helpful`
 - **Fresh Assessment (Phase 6):** `unfairly → fair`, `artist` (`art`), `carelessness → care`, `darkness` (`dark`), `runners → run`, `teacher` (`teach`) *(0% overlap with Phases 1–5!)*
@@ -50,7 +50,7 @@
 | **3. Swap `y` for `i` before `-ness`/`-ly`** | `happy` | Change `y` → `i` + `-ness` | **`happiness`** *(not `happyness`!)* |
 
 #### Choosing the Right Family Role
-- **Person (`-er / -or`):** *"My aunt is a **`baker`**."*
+- **Person (`-er / -or / -ist`):** *"My aunt is a **`baker`** (`-er`), Leo played an **`actor`** (`-or`), and Mei's sister is a **`guitarist`** (`-ist`)."*
 - **Describing word (`-ful / -y`):** *"The puppy is **`playful`**."*
 - **Idea / Feeling noun (`-ness / -tion`):** *"Thank you for your **`kindness`**."*
 
@@ -71,12 +71,12 @@
 
 ### Phase 4: Play and Practise (8 min — 12 Items)
 **Mini-Game: *Root Scissors & Branch Builder* (6 Items)**
-1. **Peel Root:** Cut prefixes/suffixes off `unkindness` → **`kind`**
-2. **Fit Family Member:** *"The young ___ played his violin on stage."* (`actor` ✓ · `acting` · `action` — wait: *"performed in the school play"* → **`actor`**; or use `sing`: *"The young ___ sang her favourite song on stage."* → **`singer`** ✓ · `singing` · `sung`)
-3. **Fit Family Member:** *"Please sweep the classroom ___ before going home."* (`cleanly` ✓ · `cleaner` · `cleaned` — adverb *how* to sweep!)
-4. **Spelling Shift:** Join `paint + -er` → **`painter`** ✓ (`paint` ends in consonant `nt`, so nothing drops/doubles!)
+1. **Peel Root:** Cut both prefix and suffix off `unkindness` → **`kind`** (`unkind` · `kindness`)
+2. **Fit Family Member:** *"The young ___ sang her favourite song on stage."* (`singer` ✓ · `singing` · `sung`)
+3. **Fit Family Member:** *"Please sweep the classroom ___ before going home."* (`cleanly` ✓ · `cleaner` · `cleaned` — `-ly` shows *how* to sweep!)
+4. **Spelling Shift:** Join `paint + -er` → **`painter`** ✓ (`paintr` · `paintter` — ends in consonant pair `nt`, so nothing drops or doubles!)
 5. **Fit Family Member:** *"The ___ mixed yellow and blue paint for the mural."* (`painter` ✓ · `painting` · `painted`)
-6. **Spelling Shift:** Join `happy + -ly` → **`happily`** ✓ (`happyly` · `hapily` — remembers `y → i` + single `p`? Wait: `happy` has `pp` → keeps `pp` + `i` + `ly` = **`happily`**!).
+6. **Spelling Shift:** Join `happy + -ly` → **`happily`** ✓ (`happyly` · `hapily` — swap `y` → `i` and keep both `p`s!)
 
 **Independent Practice (6 Graduated Items — Mixed Formats)**
 1. **[Warm-up · MCQ]** What is the root word of **`acting`**? → **`act`** (`actor`, `action`, `ing`).
@@ -84,7 +84,7 @@
 3. **[Core · Spelling MCQ]** Pick the correctly spelled derived word for someone who swims: **`swimmer`** ✓ (`swimer`, `swimmerer`, `swimmor`).
 4. **[Core · Sentence Role Fit]** *"The pupils laughed ___ at the funny puppet show."* (`happily` ✓ · `happyly` · `happiness` · `happy`).
 5. **[Challenge · Double-Peel Root]** What is the root word of **`unkindly`**? → **`kind`** (`unkind`, `kindly`, `un`).
-6. **[Challenge · Short Typed Response]** *"Type the person word from the root `act`: 'The famous ___ starred in the play.'"* → **`actor`** *(note `-or`!).*
+6. **[Challenge · Short Typed Response]** *"Type the person word built from the root `act`: 'The famous ___ starred in the play.'"* → **`actor`** *(`-or` person ending).*
 
 ---
 
@@ -100,7 +100,7 @@
 
 ---
 
-### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items)
+### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 1. **Q1 (Double-Peel Root · MCQ):** *"What is the base root word of **`unfairly`**?"* (`fair` ✓ · `unfair` · `fairly` · `un`)
 2. **Q2 (Person Role · MCQ):** *"The talented ___ drew sketches of tall shophouses."* (`artist` ✓ · `artful` · `art` · `artfully`)
 3. **Q3 (Double-Suffix Root · MCQ):** *"What is the base root word of **`carelessness`**?"* (`care` ✓ · `careless` · `careful` · `less`)
@@ -116,5 +116,5 @@
 - **3-Part Progress:** Completion · Today's Performance · Later Retention (`Due in 2+ days`, locked same day).
 
 ## 4. Educator Review Flags
-1. Confirm teaching `-or` (`actor`) alongside common `-er` (`baker`, `teacher`) aligns with P3 expectations.
+1. Confirm teaching person nouns with `-er` (`baker`), `-or` (`actor`), and `-ist` (`guitarist`) aligns with Primary 3 expectations.
 2. Verify all 3 orthographic shift rules (`drop e`, `double short-vowel consonant`, `y → i`) match your Primary 3 pacing.

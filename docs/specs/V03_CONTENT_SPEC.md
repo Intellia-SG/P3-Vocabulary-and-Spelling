@@ -9,8 +9,8 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-- **Core Learning (Phases 1–2):** `sunflower`, `butterfly`, `rainbow`, `cupboard`, `classroom`, `backpack`, `teapot`, `football`, `notebook` *(note: removed misleading `fireman/fire engine` "mistake" from old data)*
-- **Guided Examples (Phase 3):** `toothbrush`, `cupboard`, `snowman`, vs non-compound `teacher` (`-er` is an ending, not a word)
+- **Core Learning (Phases 1–2):** `sunflower`, `butterfly`, `rainbow`, `cupboard`, `classroom`, `backpack`, `teapot`, `football`, `notebook`
+- **Guided Examples (Phase 3):** `toothbrush`, `cupboard`, `snowman`, `watermelon`, vs non-compound `teacher` (`-er` is an ending, not a word)
 - **Play, Practice & Spelling (Phases 4–5):** `playground`, `blackboard`, `pancake`, `bedroom`, `waterfall`, `bookshop`, `goldfish`, `moonlight`, `armchair`, `sunshine`; **Typed Spelling:** `cupboard`, `classroom`, `backpack`, `sunshine`
 - **Fresh Assessment (Phase 6):** `lighthouse`, `earring`, `windmill`, `keyboard`, `handbag`, `popcorn` *(0% overlap with Phases 1–5!)*
 
@@ -44,7 +44,7 @@
 - **Rule 2 — Keep Every Letter (Even Quiet Ones!):**
   - `cup + board = cupboard` (keep **both `p` and `b`** — even though you only hear the `b`!)
   - `class + room = classroom` (keep double **`s`**!)
-- **Rule 3 — Beware Fake Compounds:** `painter`, `playing`, `helpful` are **NOT** compounds because `-er`, `-ing`, `-ful` are word endings (taught in V-04), not standalone words! Also watch out for phrases written as two separate words (`ice cream`, `fire engine`).
+- **Rule 3 — Beware Fake Compounds:** `waiter`, `painter`, `playing`, and `helpful` are **NOT** compounds because `-er`, `-ing`, and `-ful` are word endings, not standalone words! Also watch out for two-word phrases written with a space (`ice cream`, `fire engine`).
 
 ---
 
@@ -57,7 +57,7 @@
 **3 Guided Questions**
 1. **G1:** *"Which word is spelled correctly?"* (`snowman` ✓ · `snow man` · `snoman`)
 2. **G2:** *"Which word is **NOT** a compound word?"* (`helpful` ✓ · `raincoat` · `teapot`) — *Hint: Can `-ful` stand alone as a word?*
-3. **G3:** *"We bought a cold slice of ___melon at the fruit stall."* (`water` ✓ · `wood` · `wind`)
+3. **G3:** *"Choose the compound word made from **water + melon**: 'Dad sliced a sweet, juicy ___ at the picnic.'"* (`watermelon` ✓ · `water melon` · `watrmelon`) — *Join both whole words with zero spaces and keep every letter!*
 
 ---
 
@@ -69,14 +69,14 @@
 4. *"A shiny orange ___ swam in the glass tank."* → `gold` + `fish` = **`goldfish`**
 5. *"We hiked to see the cool silver ___ rushing down the cliff."* → `water` + `fall` = **`waterfall`**
 6. *"Grandpa relaxed in his soft living-room ___."* → `arm` + `chair` = **`armchair`**
-*(Wrong pairs show exact reason: e.g. `"gold + ground" isn't a real word — look at the swimming clue!`)*
+*(Incorrect combinations give immediate clue feedback explaining why the paired parts do not form a real word matching the sentence.)*
 
 **Independent Practice (6 Graduated Items — Mixed Formats)**
 1. **[Warm-up · MCQ]** Which word joins `bed + room` accurately? → **`bedroom`** (`bed room`, `bedrom`, `bdroom`).
 2. **[Warm-up · Meaning Builder]** A bright shop that sells books is a **`bookshop`** ✓ (`bookseller`, `bookmark`, `library`).
 3. **[Core · Odd One Out]** Which word is **NOT** a compound word? → **`garden`** ✓ (`moonlight`, `playground`, `goldfish`).
 4. **[Core · Sentence Completion]** *"Silver ___ shone through the bedroom window at midnight."* (`moonlight` ✓ · `sunlight` · `moon light` · `darkness`).
-5. **[Challenge · Proofread]** Which sentence spells every compound word correctly? → **`Mei put her notebook inside her backpack.`** ✓ (distractors split `note book` / `back pack`).
+5. **[Challenge · Proofread]** Which sentence spells every compound word correctly? (`Mei put her notebook inside her backpack.` ✓ · `Mei put her note book inside her backpack.` · `Mei put her notebook inside her back pack.` · `Mei put her notebok inside her bacpack.`)
 6. **[Challenge · Short Typed Response]** *"Join `rain` + `coat` as one word: 'Wear your ___ so you stay dry!'"* → **`raincoat`**.
 
 ---
@@ -95,17 +95,17 @@
 
 ### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
 1. **Q1 (Meaning MCQ):** *"A tall tower with a bright lamp that warns ships near rocks is a ___."* (`lighthouse` ✓ · `lightbulb` · `houseboat` · `sunlight`)
-2. **Q2 (Spelling MCQ):** *"Mum clipped a tiny silver ___ onto her ear."* (`earring` ✓ · `earing` · `ear ring` · `earings`) — Tests keeping **double `r`** (`ear` + `ring`)!
-3. **Q3 (Odd One Out):** Which word is **NOT** a compound word? (`sailor` ✓ · `windmill` · `handbag` · `keyboard`) — Tests `-or` suffix vs 2-word compounds!
-4. **Q4 (Word Parts MCQ):** *"Wait — if you split `keyboard` into two whole words, what do you get?"* (`key + board` ✓ · `keybo + ard` · `key + bord` · `keys + board`)
-5. **Q5 (Proofreading MCQ):** *"Choose the correctly spelled sentence:"* (`She carried her blue handbag to the market.` ✓ vs `hand bag` / `hanbag` / `handebag`).
+2. **Q2 (Spelling MCQ):** *"Mum clipped a tiny silver ___ onto her ear."* (`earring` ✓ · `earing` · `ear ring` · `earings`) — Keep **double `r`** when joining `ear` + `ring`.
+3. **Q3 (Odd One Out):** Which word is **NOT** a compound word? (`waiter` ✓ · `windmill` · `handbag` · `keyboard`) — `-er` in `waiter` is a word ending, not a standalone word.
+4. **Q4 (Word Parts MCQ):** *"If you split `keyboard` into two whole words, which pair do you get?"* (`key + board` ✓ · `keybo + ard` · `key + bord` · `keys + board`)
+5. **Q5 (Proofreading MCQ):** *"Choose the correctly spelled sentence:"* (`She carried her blue handbag to the market.` ✓ · `She carried her blue hand bag to the market.` · `She carried her blue hanbag to the market.` · `She carried her blue handebag to the market.`)
 6. **Q6 (Typed Production):** *"Join `pop` + `corn` into one word: 'We shared warm ___ while watching the cartoon.'"* → **`popcorn`**.
 
 ---
 
 ## 3. Remediation & Retention
 - **Dropped-letter errors** (`earing`, `cuboard`) → route to Phase 2 Rule 2 (`Keep Both Bricks Intact`).
-- **Suffix-as-compound confusion** (`sailor`) → preview V-04/V-05 note showing `-or` isn't a standalone word.
+- **Suffix-as-compound confusion** (`waiter`) → revisit Phase 2 Rule 3 showing `-er` is an ending, not a standalone word.
 - **3-Part Progress:** Lesson Completion · Today's Performance · Later Retention (`Due in 2+ days`, locked same day).
 
 ## 4. Educator Review Flags

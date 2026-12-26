@@ -9,12 +9,11 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-*(Fixes the 4× `SEPARATE` repetition and adds authentic dictation + proofreading!)*
 - **Core Learning (Phases 1–2):**
   - *Mnemonics:* `separate` (`sep-A-RAT-e`), `necessary` (1 collar `c`, 2 sleeves `ss`), `because` (**B**ig **E**lephants **C**an **A**lways **U**nderstand **S**mall **E**lephants)
   - *Syllable Chunking:* `Wednesday` (`Wed-nes-day`)
   - *Silent Letters:* `listen` (silent `t`), `know` (silent `k`)
-  - *`i` before `e`:* `friend` (`fri-END`)
+  - *`i` before `e` (except after `c`):* `friend` (`fri-END`), **`ceiling`** (`e` before `i` after `c`)
 - **Guided Examples (Phase 3):** `friend`, `tomorrow`, `listen`
 - **Play, Practice & Spelling (Phases 4–5):** `tomorrow` (`1 m, 2 r`), `different` (`ff` + `er`), `climb` (silent `b`), `island` (silent `s`), `believe` (`i` before `e`), `library` (`lib-rar-y`), `write` (silent `w`); **Typed Dictation Recall:** `tomorrow`, `believe`, `Wednesday`, `library`
 - **Fresh Assessment (Phase 6):** `surprise` (kept `r`!), `February` (`Feb-ru-ary`), `favourite` (`fav-our-ite`), `chocolate` (`choc-o-late`), `knee` (silent `k`), `receive` (`e` before `i` after `c`) *(0% overlap with Phases 1–5!)*
@@ -57,7 +56,7 @@
   4. **Double Letters & `i before e`:**
      - **`tomorrow`** → **1 `m`, 2 `r`s** (`tom + or + row`).
      - **`different`** → **2 `f`s + `er`** (`dif-fer-ent`).
-     - **`friend`** (`fri-END`) & **`believe`** (`i` before `e`).
+     - **`friend`** (`fri-END`), **`believe`** (`i` before `e`), and **`e` before `i` after `c`** when `c` says `/s/` (as in **`ceiling`**).
 
 ---
 
@@ -86,9 +85,9 @@
 **Independent Practice (6 Graduated Items — Heavy Spelling Production!)**
 1. **[Warm-up · Silent Letter MCQ]** Which word keeps a **silent `k`** and is spelled accurately? (`know` ✓ · `now` · `knowe` · `kno`)
 2. **[Warm-up · Double Letter MCQ]** Pick the right spelling: *"I will meet you at the library **`___`** morning."* (`tomorrow` ✓ · `tomorow` · `tommorrow` · `tommorow`)
-3. **[Core · Spot the Error Sentence]** Which sentence has **ZERO** spelling errors? (`My friend rode a bicycle on Wednesday.` ✓ vs `freind` / `Wensday` / `togeather`)
+3. **[Core · Spot the Error Sentence]** Which sentence has **ZERO** spelling errors? (`My friend rode a bicycle on Wednesday.` ✓ · `My freind rode a bicycle on Wednesday.` · `My friend rode a bicycle on Wensday.` · `My friend rode a bicycle togeather.`)
 4. **[Core · Audio Dictation + Typed Spelling]** *"Hear the sentence and type the tricky word: 'Please ___ quietly while Grandpa speaks.' (`listen`)"* → **`listen`**.
-5. **[Challenge · 2-Error Proofreading MCQ]** Choose the sentence that fixes **BOTH** spelling traps cleanly: (`It is necessary to separate wet paintbrushes from dry paper.` ✓ vs `necesary`/`seperate` swaps).
+5. **[Challenge · 2-Error Proofreading MCQ]** Choose the sentence that fixes **BOTH** spelling traps cleanly: (`It is necessary to separate wet paintbrushes from dry paper.` ✓ · `It is necesary to separate wet paintbrushes from dry paper.` · `It is necessary to seperate wet paintbrushes from dry paper.` · `It is neccessary to seperate wet paintbrushes from dry paper.`)
 6. **[Challenge · Typed Correction]** *"Find and fix the misspelled word: 'Did you **rite** your name at the top?'"* → **`write`**.
 
 ---
@@ -112,10 +111,10 @@
 ### Phase 6: Show What You Know (5 min — 6 Fresh Unseen Items, Zero Core Overlap!)
 1. **Q1 (Chunking · MCQ):** *"Dad planned a **`___`** birthday party for Mum!"* (`surprise` ✓ · `suprise` · `surprize` · `suprize`) — *Keep the first `r`: `sur-prise`!*
 2. **Q2 (Syllable Month · MCQ):** *"The shortest month of the year is **`___`**."* (`February` ✓ · `Febuary` · `Febrary` · `Feburary`) — *Chunk: `Feb-ru-ary`!*
-3. **Q3 (UK/SG Spelling · MCQ):** *"Mango sticky rice is Mei's **`___`** dessert."* (`favourite` ✓ · `favrite` · `faverite` · `favoright`) — *Wait: accepts `favorite` in educator review? Singapore MOE uses **British/SG `favourite`**!*
-4. **Q4 (Silent Vowel · MCQ):** *"Choose the correctly spelled sentence:"* (`We shared a bar of dark chocolate after lunch.` ✓ vs `choclate` / `choclat` / `chocolat`) — *Chunk: `choc-o-late`!*
+3. **Q3 (UK/SG Spelling · MCQ):** *"Mango sticky rice is Mei's **`___`** dessert."* (`favourite` ✓ · `favrite` · `faverite` · `favoright`) — Uses Singapore/British **`favourite`** spelling with `u`.
+4. **Q4 (Silent Vowel · MCQ):** *"Choose the correctly spelled sentence:"* (`We shared a bar of dark chocolate after lunch.` ✓ · `We shared a bar of dark choclate after lunch.` · `We shared a bar of dark choclat after lunch.` · `We shared a bar of dark chocolat after lunch.`) — Chunk **`choc-o-late`** keeps the silent `o`!
 5. **Q5 (Silent `k` · Typed Dictation/Fill-in):** *"Leo fell on the court and grazed his **`___`**."* *(Silent `k` before `n`!)* → **`knee`**.
-6. **Q6 (`e` before `i` after `c` · Typed/Choice):** *"Did you **`___`** the parcel I posted last week?"* (`receive` ✓ · `recieve` · `receve` · `riceive`) — *Rule taught in `i before e (except after c)`!*
+6. **Q6 (`e` before `i` after `c` · Choice):** *"Did you **`___`** the parcel I posted last week?"* (`receive` ✓ · `recieve` · `receve` · `riceive`) — Follows **`e` before `i` after `c`** (like `ceiling`!).
 
 ---
 
