@@ -9,7 +9,7 @@
 ---
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
-- **Core Learning (Phases 1–2):** Root `play` (`plays, played, playing, player, playful`), Root `kind` (`kinder, kindly, kindness, unkind`), Root `help` (`helper, helpful`), Root `bake` (`baker, baking` — drop silent `e`), Root `swim` (`swimmer, swimming` — double consonant), Root `guitar` (`guitarist` — `-ist` person noun)
+- **Core Learning (Phases 1–2):** Root `play` (`plays, played, playing, player, playful`), Root `kind` (`kinder, kindly, kindness, unkind`), Root `help` (`helper, helpful, helpless, helplessness`), Root `bake` (`baker, baking` — drop silent `e`), Root `swim` (`swimmer, swimming` — CVC double consonant), Root `guitar` (`guitarist` — `-ist` person noun)
 - **Guided Examples (Phase 3):** `disagreeing → agree`, `happiness → happy` (`y → i`), `players / kindness` sentence role
 - **Play, Practice & Spelling (Phases 4–5):** `act` (`actor, action`), `sing` (`singer, singing`), `clean` (`cleaner, cleanly`), `paint` (`painter, painting`), `happy` (`happiness, happily`); **Typed Spelling:** `swimmer`, `happiness`, `baker`, `helpful`
 - **Fresh Assessment (Phase 6):** `unfairly → fair`, `artist` (`art`), `carelessness → care`, `darkness` (`dark`), `runners → run`, `teacher` (`teach`) *(0% overlap with Phases 1–5!)*
@@ -22,7 +22,7 @@
 **Learning Objectives**
 1. Peel off prefixes and suffixes to find the base **root word** inside longer words.
 2. Recognise words that grow from the same root family.
-3. Apply simple spelling rules (`y → i`, drop silent `e`, double short-vowel letter) when family words grow.
+3. Apply spelling rules (`y → i`, drop silent `e`, and double final consonant in 1-syllable **CVC** words before vowel-starting suffixes) when family words grow.
 
 **Story: *The Library Word Tree*** (`Pip` Guide · `Leo` Learner · `Mei` Modeler)
 - **Scene 1 — Mei (Modeler):** *"Look at this poster in the school library! Written on the tree trunk is the short word **kind**."*
@@ -46,13 +46,17 @@
 | Rule | Root Word | What Changes | New Word |
 | --- | --- | --- | --- |
 | **1. Drop silent `e` before `-er`/`-ing`** | `bake` | Drop final `e` + add `-er` | **`baker`** *(not `bakeer`!)* |
-| **2. Double last letter after short vowel** | `swim` | Double `m` + add `-er` | **`swimmer`** *(not `swimer`!)* |
+| **2. Double final consonant in 1-syllable CVC roots before vowel suffixes** | `swim` | **1 short vowel + 1 consonant (`CVC`)** before vowel suffix (`-er`, `-ing`, `-ed`) → double `m` | **`swimmer`** *(not `swimer`!)* |
 | **3. Swap `y` for `i` before `-ness`/`-ly`** | `happy` | Change `y` → `i` + `-ness` | **`happiness`** *(not `happyness`!)* |
 
-#### Choosing the Right Family Role
-- **Person (`-er / -or / -ist`):** *"My aunt is a **`baker`** (`-er`), Leo played an **`actor`** (`-or`), and Mei's sister is a **`guitarist`** (`-ist`)."*
-- **Describing word (`-ful / -y`):** *"The puppy is **`playful`**."*
-- **Idea / Feeling noun (`-ness / -tion`):** *"Thank you for your **`kindness`**."*
+- **When NOT to Double:** Only double when a 1-syllable base ends in **consonant–short vowel–consonant (`CVC`)** *and* the suffix starts with a vowel (`swim + -er = swimmer`). Do **not** double if the base ends in two consonants (`help → helper`), has two vowels together (`clean → cleaner`), or takes a consonant-starting suffix (`kind + -ness = kindness`, `kind + -ly = kindly`).
+
+#### Choosing the Right Affix & Family Role
+- **Front Prefix (`un-` / `dis-`):** Flips meaning (`not` / opposite) — *"Being **`unkind`** hurts feelings."*
+- **Person (`-er` / `-or` / `-ist`):** *"My aunt is a **`baker`** (`-er`), Leo played an **`actor`** (`-or`), and Mei's sister is a **`guitarist`** (`-ist`)."*
+- **Describing word (`-ful` = *full of* / `-less` = *without* / `-y`):** *"The puppy is **`playful`**, while the lost chick looked **`helpless`** (*without help*)."*
+- **How-word / Adverb (`-ly`):** *"Speak **`kindly`** to new classmates."* (Tells *how* an action is done; consonant suffix `-ly` leaves base spelling unchanged unless ending in consonant + `y` like `happy → happily`.)
+- **Idea / Feeling noun (`-ness` / `-tion`):** *"Thank you for your **`kindness`**."* Two endings can stack onto one root (`help + -less + -ness = helplessness`), so peel **every** prefix and suffix off to reach the bare root (`help`)!
 
 ---
 
@@ -89,10 +93,10 @@
 ---
 
 ### Phase 5: Remember (4 min)
-- **Summary:** A root word is the bare trunk before prefixes/suffixes; family members fill different jobs (person, action, describing, noun); check the 3 spelling shifts (`drop e`, `double letter`, `y → i`).
+- **Summary:** A root word is the bare trunk before prefixes (`un-`, `dis-`) and suffixes (`-er`, `-or`, `-ist`, `-ful`, `-less`, `-ly`, `-ness`); check all 3 spelling shifts (`drop e`, `1-syllable CVC doubling before vowel suffixes`, and `y → i`).
 - **3 Common Mistakes:**
   1. `"The root of unhappily is unhappy."` → **`happy`** (peel BOTH `un-` and `-ly`).
-  2. `"My cousin is a fast swimer."` → **`swimmer`** (double `m` after short vowel `i`).
+  2. `"My cousin is a fast swimer."` → **`swimmer`** (1-syllable CVC `s-w-i-m` doubles `m` before vowel suffix `-er`).
   3. `"She felt great happyness."` → **`happiness`** (`y` changes to `i`).
 - **Curated Word Bank (10 roots/members):** `play / playful`, `kind / kindness`, `help / helper`, `bake / baker`, `swim / swimmer`, `happy / happiness`, `act / actor`, `sing / singer`, `clean / cleanly`, `paint / painter`.
 - **Typed Spelling Recall (4 words):** `swimmer`, `happiness`, `baker`, `helpful`.
@@ -101,12 +105,12 @@
 ---
 
 ### Phase 6: Show What You Know (4 min — 6 Fresh Unseen Items)
-1. **Q1 (Double-Peel Root · MCQ):** *"What is the base root word of **`unfairly`**?"* (`fair` ✓ · `unfair` · `fairly` · `un`)
-2. **Q2 (Person Role · MCQ):** *"The talented ___ drew sketches of tall shophouses."* (`artist` ✓ · `artful` · `art` · `artfully`)
-3. **Q3 (Double-Suffix Root · MCQ):** *"What is the base root word of **`carelessness`**?"* (`care` ✓ · `careless` · `careful` · `less`)
-4. **Q4 (Noun Family Role · MCQ):** *"When the electricity went out, the room was filled with **`___`**."* (`darkness` ✓ · `darkly` · `darken` · `darker`)
-5. **Q5 (Double-Consonant Root · MCQ):** *"All twelve **`runners`** lined up at the track." What is the root word of **runners**?* (`run` ✓ · `runner` · `running` · `runn`)
-6. **Q6 (Typed Person Noun):** *"Type the person word built from the root **`teach`**: 'Mrs Lim is our English ___.'"* → **`teacher`**.
+1. **Q1 (Double-Peel Root · MCQ):** *"What is the base root word of **`unfairly`**?"* (`fair` ✓ · `unfair` · `fairly` · `un`) — *Peel front `un-` and back `-ly`.*
+2. **Q2 (Person Role · MCQ):** *"The talented ___ drew sketches of tall shophouses."* (`artist` ✓ · `artful` · `art` · `artfully`) — *Use `-ist` for a person who creates art.*
+3. **Q3 (Double-Suffix Root · MCQ):** *"What is the base root word of **`carelessness`**?"* (`care` ✓ · `careless` · `careful` · `less`) — *Peel both stacked suffixes `-less` and `-ness`.*
+4. **Q4 (Noun Family Role · MCQ):** *"When the electricity went out, the room was filled with **`___`**."* (`darkness` ✓ · `darkly` · `darken` · `darker`) — *Noun suffix `-ness` names the condition.*
+5. **Q5 (CVC Double-Consonant Root · MCQ):** *"All twelve **`runners`** lined up at the track." What is the root word of **runners**?* (`run` ✓ · `runner` · `running` · `runn`) — *1-syllable CVC `r-u-n` doubles `n` before vowel suffix `-er`!*
+6. **Q6 (Typed Person Noun):** *"Type the person word built from the root **`teach`**: 'Mrs Lim is our English ___.'"* → **`teacher`** *(person ending `-er`)*.
 
 ---
 
@@ -117,4 +121,4 @@
 
 ## 4. Educator Review Flags
 1. Confirm teaching person nouns with `-er` (`baker`), `-or` (`actor`), and `-ist` (`guitarist`) aligns with Primary 3 expectations.
-2. Verify all 3 orthographic shift rules (`drop e`, `double short-vowel consonant`, `y → i`) match your Primary 3 pacing.
+2. Verify the 3 orthographic shift rules (`drop e`, `1-syllable CVC doubling before vowel suffixes`, and `y → i`) match your Primary 3 pacing.

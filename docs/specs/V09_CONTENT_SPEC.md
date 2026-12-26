@@ -10,7 +10,8 @@
 
 ## 1. Word Bank Partitioning (Zero Assessment Leakage)
 - **Core Learning (Phases 1–2):**
-  - *Five Senses:* Sight (`sparkling`, `golden`), Sound (`rustling`, `booming`), Smell (`fragrant`), Taste (`tangy`, `sweet`), Touch (`fluffy`, `crispy`, `crunchy`, `velvety`, `sticky`, `gentle`)
+  - *Five Senses:* Sight (`sparkling`, `golden`), Sound (`rustling`, `booming`), Smell (`fragrant`), Taste (`tangy`, `sweet`), Touch & Texture (`fluffy`, `crispy`, `crunchy`, `velvety`, `sticky`)
+  - *Soft Force / Manner:* `gentle` *(calm wind, voice, or touch — distinct from surface texture)*
   - *Similes (`as ___ as ___` / `like a ___`):* `as light as a feather`, `as soft as cotton`, `as sweet as honey`, `as busy as a bee`, `as quiet as a mouse`
 - **Guided Examples (Phase 3):** Replacing tired words (`nice`/`good`), sense matching (`tangy` vs `booming`), simile fit (`sparkled like diamonds`, `as white as snow`)
 - **Play, Practice & Spelling (Phases 4–5):** `crusty`, `golden`, `creamy`, `velvety`, `sizzling`, `icy`, `as soft as cotton`, `as sweet as honey`, `crunchy`, `sticky`, `gentle`; **Typed Spelling:** `sticky`, `crunchy`, `golden`, `gentle`
@@ -46,7 +47,8 @@
   - **Sound:** `rustling` *(soft leaves)*, `booming` *(loud thunder)*
   - **Smell:** `fragrant` *(pleasant floral/herbal scent)*
   - **Taste:** `tangy` *(sharp citrus)*, `sweet` *(sugary nectar)*
-  - **Touch:** `fluffy` *(soft clouds/fur)*, `crispy` / `crunchy` *(crisp biscuit bite)*, `velvety` *(smooth and plush)*, `sticky` *(tacky glue or syrup)*, `gentle` *(tender and calm)*
+  - **Touch (Texture & Feel):** `fluffy` *(soft clouds/fur)*, `crispy` / `crunchy` *(crisp biscuit bite)*, `velvety` *(smooth and plush)*, `sticky` *(tacky glue or syrup)*
+  - **Strength / Manner (`Light Force`):** `gentle` *(calm and mild, as in a **gentle breeze**, **gentle voice**, or **gentle pat** — distinct from surface textures like `sticky` or `crunchy`)*
 - **Tool 2 — Similes (`Comparison Pictures`):** Use **`as ___ as ___`** or **`like a ___`** when comparing a five-sense quality clearly:
   - `as light as a feather` *(easy to lift)*
   - `as soft as cotton` *(plush and downy to touch)*
@@ -75,7 +77,7 @@
 1. *"In the bakery, ___ loaves sat fresh out of the oven."* (Sight/Touch: `crusty, golden` ✓ · `rustling, icy` · `salty, soapy`)
 2. *"A pot of ___ noodles bubbled cheerfully on the hawker stove."* (Sound/Touch: `sizzling` ✓ · `silent` · `freezing`)
 3. *"Mum whipped ___ vanilla icing onto the birthday cake."* (Touch/Taste: `creamy` ✓ · `rustling` · `spiky`)
-4. *"Before adding ice, the lemonade was lukewarm, so we poured in ___ water."* (Touch: `icy` ✓ · `sticky` · `booming`)
+4. *"After running in the hot sun during PE, Leo pressed a bottle of ___ water from the fridge against his warm cheek."* (Touch: `icy` ✓ · `sticky` · `booming`) — *Freezing cold touch against the skin contrasts cleanly with `sticky` (tacky touch) and `booming` (loud sound)!*
 5. *"The rabbit's fluffy tail looked as soft as ___."* (`cotton` ✓ · `bricks` · `sandpaper`) — *Cotton matches fluffy softness; bricks and sandpaper feel hard or rough!*
 6. *"Mum dipped crisp apple slices into golden syrup so they tasted as sweet as ___."* (`honey` ✓ · `vinegar` · `chalk`) — *Honey matches sugary taste; vinegar tastes sour and chalk has no sweetness.*
 
@@ -96,7 +98,7 @@
   2. `"A smooth diamond of thunder"` → Keep sound words for sounds (`booming`) and touch words for surfaces (`velvety`, `crispy`).
   3. Repeating `"nice"` and `"good"` in every sentence → Use specific sense details.
 - **Curated Word Bank (10 words/phrases):** `fragrant`, `sparkling`, `fluffy`, `crispy`, `booming`, `tangy`, `rustling`, `sizzling`, `as busy as a bee`, `as quiet as a mouse`.
-- **Typed Spelling Recall (4 words):** `sticky` (`ck`), `crunchy` (`ch` + `y`), `golden` (`gold + en`), `gentle` (`g` sounds like `j`, ends `-tle`).
+- **Typed Spelling Recall (4 words):** `sticky` (*"After craft class, glue made my fingers feel ___."* — `ck`), `crunchy` (*"We bit into ___ biscuits at recess."* — `ch` + `y`), `golden` (*"Sunlight turned the clouds ___ before sunset."* — `gold + en`), `gentle` (*"A ___ evening breeze rustled the leaves."* — soft `g`, ends `-tle`).
 - **3 Quick Flips (Which sense?):** `fragrant` (`Smell`), `booming` (`Sound`), `tangy` (`Taste`).
 
 ---
