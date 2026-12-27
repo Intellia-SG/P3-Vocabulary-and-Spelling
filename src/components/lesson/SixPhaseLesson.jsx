@@ -108,10 +108,9 @@ export function SixPhaseLesson({
 
   const [audioState, setAudioState] = useState({ playing: false, loading: false, url: null, reason: null });
   const skipNextAutoKeyRef = useRef(null);
-  const loadedLessonIdRef = useRef(lesson.id);
 
   useEffect(() => subscribeAudioState(setAudioState), []);
-  // Stop active audio cleanly when exiting the lesson
+  // Stop active audio cleanly when exiting or switching lessons (keyed by lesson.id)
   useEffect(() => () => stopNarration(), []);
 
   const isClipActive = (tag) => audioState.url === tag && (audioState.playing || audioState.loading);
@@ -131,82 +130,41 @@ export function SixPhaseLesson({
     else speakText(text, true, tag);
   };
 
-  // Reset local view state when lesson switches cleanly
-  useEffect(() => {
-    setPhaseIdx(savedState?.phaseIdx || 0);
-    setBeatIdx(savedState?.beatIdx || 0);
-    setCheckpointPick(savedState?.checkpointPick || null);
-    setOpenExample(savedState?.openExample || (lesson.learn?.workedExamples?.[0]?.id || 'we-1'));
-    setGuidedPicks(savedState?.guidedPicks || {});
-    setGuidedHints({});
-    setGameIdx(savedState?.gameIdx || 0);
-    setGamePick(savedState?.gamePick || null);
-    setGameScore(savedState?.gameScore || 0);
-    setGameDone(Boolean(savedState?.gameDone));
-    setSnapLeft(null);
-    setSnapRight(null);
-    setSnapFeedback(null);
-    setSpottedClues([]);
-    setClueWarn(false);
-    setIndepPicks(savedState?.indepPicks || {});
-    setIndepTypedMap({
-      ...(savedState?.indepTyped ? { 'ip-6': savedState.indepTyped } : {}),
-      ...(savedState?.indepTypedMap || {}),
-    });
-    setIndepTypedResults({
-      ...(savedState?.indepTypedResult ? { 'ip-6': savedState.indepTypedResult } : {}),
-      ...(savedState?.indepTypedResults || {}),
-    });
-    setSpellingInputs(savedState?.spellingInputs || {});
-    setSpellingChecks(savedState?.spellingChecks || {});
-    setFlipPicks(savedState?.flipPicks || {});
-    setAssessAnswers(savedState?.assessAnswers || {});
-    setAssessSubmitted(Boolean(savedState?.assessSubmitted));
-    setCompletedAt(savedState?.completedAt || null);
-    setRetainedAt(savedState?.retainedAt || null);
-    const nextInitPhaseId = lesson.phases[savedState?.phaseIdx || 0]?.id || 'discover';
-    const nextVisited = Array.isArray(savedState?.visitedPhases) ? savedState.visitedPhases : [];
-    setVisitedPhases(nextVisited.includes(nextInitPhaseId) ? nextVisited : [...nextVisited, nextInitPhaseId]);
-    const nextBeats = Array.isArray(savedState?.seenBeats) ? savedState.seenBeats : [];
-    const nextBeatIdx = savedState?.beatIdx || 0;
-    setSeenBeats(nextInitPhaseId === 'discover' && !nextBeats.includes(nextBeatIdx) ? [...nextBeats, nextBeatIdx] : nextBeats);
-    setSeenExamples(Array.isArray(savedState?.seenExamples) ? savedState.seenExamples : []);
-    setSkippedPhases(Array.isArray(savedState?.skippedPhases) ? savedState.skippedPhases : []);
-    setUnderstandConfirmed(Boolean(savedState?.understandConfirmed));
-    loadedLessonIdRef.current = lesson.id;
-  }, [lesson.id]);
+  // Unified lesson progress snapshot (single source of truth for persistence & phase status)
+  // Because LessonsPage keys <SixPhaseLesson key={lesson.id} />, React resets all local state
+  // and fires stopNarration() unmount cleanup automatically on every lesson switch.
+  const currentStateSnapshot = {
+    phaseIdx,
+    beatIdx,
+    checkpointPick,
+    openExample,
+    guidedPicks,
+    gameIdx,
+    gamePick,
+    gameScore,
+    gameDone,
+    indepPicks,
+    indepTyped: indepTypedMap['ip-6'] || '',
+    indepTypedResult: indepTypedResults['ip-6'] || null,
+    indepTypedMap,
+    indepTypedResults,
+    spellingInputs,
+    spellingChecks,
+    flipPicks,
+    assessAnswers,
+    assessSubmitted,
+    completedAt,
+    retainedAt,
+    visitedPhases,
+    seenBeats,
+    seenExamples,
+    skippedPhases,
+    understandConfirmed,
+  };
 
   // Auto-persist mid-lesson and post-lesson state
   useEffect(() => {
-    if (loadedLessonIdRef.current !== lesson.id) return;
-    onSaveState?.({
-      phaseIdx,
-      beatIdx,
-      checkpointPick,
-      openExample,
-      guidedPicks,
-      gameIdx,
-      gamePick,
-      gameScore,
-      gameDone,
-      indepPicks,
-      indepTyped: indepTypedMap['ip-6'] || '',
-      indepTypedResult: indepTypedResults['ip-6'] || null,
-      indepTypedMap,
-      indepTypedResults,
-      spellingInputs,
-      spellingChecks,
-      flipPicks,
-      assessAnswers,
-      assessSubmitted,
-      completedAt,
-      retainedAt,
-      visitedPhases,
-      seenBeats,
-      seenExamples,
-      skippedPhases,
-      understandConfirmed,
-    });
+    onSaveState?.(currentStateSnapshot);
   }, [
     lesson.id,
     phaseIdx,
@@ -244,37 +202,12 @@ export function SixPhaseLesson({
     setSkippedPhases((prev) => (prev.includes(targetPhaseId) ? prev.filter((id) => id !== targetPhaseId) : prev));
   };
 
-  // Build snapshot object for real phase completion status calculation
-  const currentStateSnapshot = {
-    phaseIdx,
-    beatIdx,
-    checkpointPick,
-    openExample,
-    guidedPicks,
-    gameIdx,
-    gamePick,
-    gameScore,
-    gameDone,
-    indepPicks,
-    indepTypedResult: indepTypedResults['ip-6'] || null,
-    indepTypedResults,
-    spellingChecks,
-    flipPicks,
-    assessAnswers,
-    assessSubmitted,
-    visitedPhases,
-    seenBeats,
-    seenExamples,
-    skippedPhases,
-    understandConfirmed,
-  };
   const phaseSummary = getLessonPhaseSummary(lesson, currentStateSnapshot, {
     legacyCompleted: isLessonMarkedComplete,
   });
 
   // Mark lesson complete automatically once all 6 phases are genuinely completed
   useEffect(() => {
-    if (loadedLessonIdRef.current !== lesson.id) return;
     if (phaseSummary.allCompleted && !isLessonMarkedComplete) {
       onLessonComplete?.(lesson.id);
     }
@@ -282,7 +215,6 @@ export function SixPhaseLesson({
 
   // Persistent scene narration auto-play across Next / Previous / Scene Dots / Lesson changes
   useEffect(() => {
-    if (loadedLessonIdRef.current !== lesson.id) return undefined;
     if (phase.id !== 'discover' || !sceneAutoPlay || !soundEnabled || !curBeat) return undefined;
     const key = `${lesson.id}:${beatIdx}`;
     if (skipNextAutoKeyRef.current === key) {

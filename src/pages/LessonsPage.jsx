@@ -192,6 +192,7 @@ export function LessonsPage({
 
   return (
     <SixPhaseLesson
+      key={lesson.id}
       lesson={lesson}
       hero={hero}
       soundEnabled={soundEnabled}
