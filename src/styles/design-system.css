@@ -115,45 +115,45 @@ body {
 /* ===== Legacy Class Harmonization (eliminates off-brand blues/rainbows) ===== */
 .btn-primary,
 .cta-purple {
-  background: var(--color-brand-600) !important;
-  border-color: var(--color-brand-600) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(91, 73, 219, 0.24) !important;
+  background: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(91, 73, 219, 0.24);
 }
 .btn-primary:hover:not(:disabled),
 .cta-purple:hover:not(:disabled) {
-  background: var(--color-brand-700) !important;
-  border-color: var(--color-brand-700) !important;
+  background: var(--color-brand-700);
+  border-color: var(--color-brand-700);
 }
 .btn-secondary {
-  background: var(--color-teal-700) !important;
-  border-color: var(--color-teal-700) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2) !important;
+  background: var(--color-teal-700);
+  border-color: var(--color-teal-700);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
 }
 .btn-secondary:hover:not(:disabled) {
   filter: brightness(1.06);
 }
 .btn-teal {
-  background: var(--color-teal-700) !important;
-  border: 1.5px solid var(--color-teal-700) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2) !important;
+  background: var(--color-teal-700);
+  border: 1.5px solid var(--color-teal-700);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
 }
 .btn-outline {
-  border-color: var(--color-border-strong) !important;
-  color: var(--color-ink) !important;
-  background: var(--color-surface) !important;
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+  background: var(--color-surface);
 }
 .btn-outline:hover:not(:disabled) {
-  border-color: var(--color-brand-500) !important;
-  background: var(--color-brand-50) !important;
-  color: var(--color-brand-700) !important;
+  border-color: var(--color-brand-500);
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
 }
 .count-pill {
-  background: var(--color-brand-50) !important;
-  border-color: var(--color-brand-200) !important;
-  color: var(--color-brand-700) !important;
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-200);
+  color: var(--color-brand-700);
 }
 .exam-tag {
   background: var(--color-brand-50);
@@ -235,16 +235,16 @@ body {
   border-color: var(--color-teal-700) !important;
 }
 .score-hero {
-  background: linear-gradient(135deg, var(--color-brand-50) 0%, var(--color-teal-50) 100%) !important;
-  border-color: var(--color-brand-200) !important;
+  background: linear-gradient(135deg, var(--color-brand-50) 0%, var(--color-teal-50) 100%);
+  border-color: var(--color-brand-200);
 }
 .score-ring {
-  background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500)) !important;
+  background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500));
   box-shadow: 0 8px 20px rgba(91, 73, 219, 0.25);
 }
 .completion-wrap {
-  background: linear-gradient(145deg, var(--color-brand-50) 0%, #ffffff 55%, var(--color-accent-50) 100%) !important;
-  border: 1.5px solid var(--color-brand-200) !important;
+  background: linear-gradient(145deg, var(--color-brand-50) 0%, #ffffff 55%, var(--color-accent-50) 100%);
+  border: 1.5px solid var(--color-brand-200);
 }
 .feedback-title.is-retry,
 .exam-callout.is-retry .exam-callout-title {
