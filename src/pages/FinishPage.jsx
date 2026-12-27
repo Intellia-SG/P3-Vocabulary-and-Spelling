@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { CORE_TOPICS } from '../data/moduleMeta';
 import { MasteryBadge } from '../components/MasteryBadge';
-import { AudioButton } from '../components/AudioButton';
+import { AudioControl } from '../components/ui/AudioControl';
 import { Icon } from '../components/Icons';
 import { playAudioById, stopNarration } from '../utils/sound';
 
@@ -69,7 +69,7 @@ export function FinishPage({
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
             {isModuleComplete ? (
               <>
-                <AudioButton
+                <AudioControl
                   audioId="module-completed"
                   text="Vocabulary Explorer complete! Well done!"
                   soundEnabled={soundEnabled}

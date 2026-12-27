@@ -9,7 +9,7 @@ import { Card } from '../components/ui/Card';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Icon } from '../components/Icons';
 import { playSound, stopNarration } from '../utils/sound';
-import { formatPhaseProgressLabel, getLessonPhaseSummary } from '../utils/lessonProgress';
+import { formatPhaseProgressLabel, getLessonPhaseSummary, scoreLessonAssess } from '../utils/lessonProgress';
 
 const STRAND_TONES = {
   'Word Meaning': 'violet',
@@ -116,18 +116,10 @@ export function LessonsPage({
             const inProgress = !done && summary.hasStarted;
             const retention = evaluateLessonRetention(saved?.completedAt, saved?.retainedAt);
 
-            let checkScore = null;
-            if (saved?.assessSubmitted && fullLesson?.assess) {
-              checkScore = fullLesson.assess.filter((q) => {
-                const raw = saved.assessAnswers?.[q.id];
-                if (q.inputType === 'text') {
-                  return (q.acceptedAnswers || []).some(
-                    (a) => String(a).toLowerCase() === String(raw || '').trim().replace(/[\u2018\u2019]/g, "'").toLowerCase()
-                  );
-                }
-                return raw === q.answer;
-              }).length;
-            }
+            const checkScore =
+              saved?.assessSubmitted && fullLesson?.assess
+                ? scoreLessonAssess(fullLesson, saved.assessAnswers).score
+                : null;
             const perf = checkScore !== null ? evaluateLessonPerformance(checkScore, fullLesson.assess.length, 0) : null;
             const badgeTone = done ? 'success' : summary.skippedCount > 0 || inProgress || isNext ? 'accent' : 'neutral';
             const badgeLabel = done

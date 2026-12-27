@@ -9,14 +9,17 @@ export function shuffleArray(items, rng = Math.random) {
 
 export function normaliseText(value, caseSensitive = false) {
   if (typeof value !== 'string') return '';
-  const collapsed = value.trim().replace(/\s+/g, ' ');
+  const collapsed = value
+    .replace(/[\u2018\u2019]/g, "'")
+    .trim()
+    .replace(/\s+/g, ' ');
   return caseSensitive ? collapsed : collapsed.toLowerCase();
 }
 
 export function checkAnswer(item, value) {
   if (!item || typeof value !== 'string') return false;
-  if (item.caseSensitive) return normaliseText(value, true) === normaliseText(item.answer, true);
-  return value.trim() === item.answer.trim();
+  const cs = Boolean(item.caseSensitive);
+  return normaliseText(value, cs) === normaliseText(item.answer, cs);
 }
 
 export function checkOrderedTokens(pickedTokens, expectedTokens) {

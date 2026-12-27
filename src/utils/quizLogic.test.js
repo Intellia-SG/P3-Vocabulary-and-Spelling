@@ -9,6 +9,7 @@ import {
   normaliseText,
   scoreAssessment,
 } from './quizLogic';
+import { isAssessItemCorrect, scoreLessonAssess } from './lessonProgress';
 import { ASSESSMENT_ITEMS, WRITING_PERFORMANCE_TASK } from '../data/assessmentData';
 import { PRACTICE_ITEMS, PRACTICE_WORLDS } from '../data/practiceData';
 import { ALL_LESSONS } from '../data/curriculumLessons';
@@ -57,6 +58,34 @@ describe('Primary 3 Vocabulary & Spelling quizLogic', () => {
     expect(checkOrderedTokens(['Mei', 'reads.'], ['Mei', 'reads.'])).toBe(true);
     expect(checkOrderedTokens(['reads.', 'Mei'], ['Mei', 'reads.'])).toBe(false);
     expect(normaliseText('  Hello   world  ')).toBe('hello world');
+    expect(normaliseText('  It\u2019s  a   \u2018test\u2019  ')).toBe("it's a 'test'");
+    expect(normaliseText('  Don\u2019t  ', true)).toBe("Don't");
+  });
+
+  it('checks answers case-insensitively by default while respecting caseSensitive and smart quotes', () => {
+    expect(checkAnswer({ answer: "don't" }, "  DON\u2019T  ")).toBe(true);
+    expect(checkAnswer({ answer: 'Happy', caseSensitive: true }, 'happy')).toBe(false);
+    expect(checkAnswer({ answer: 'Happy', caseSensitive: true }, '  Happy ')).toBe(true);
+    expect(checkAnswer(null, 'a')).toBe(false);
+  });
+
+  it('scores six-phase lesson assessments via shared scoreLessonAssess helper', () => {
+    const mockLesson = {
+      assess: [
+        { id: 'q1', inputType: 'mcq', answer: 'B', trapType: { A: 'same-opposite' } },
+        { id: 'q2', inputType: 'text', acceptedAnswers: ["couldn't", 'could not'] },
+        { id: 'q3', inputType: 'mcq', answer: 'C' },
+      ],
+    };
+    expect(isAssessItemCorrect(mockLesson.assess[1], "  Couldn\u2019t ")).toBe(true);
+    expect(isAssessItemCorrect(mockLesson.assess[1], 'wrong')).toBe(false);
+
+    const res = scoreLessonAssess(mockLesson, { q1: 'A', q2: "COULDN\u2019T" });
+    expect(res.score).toBe(1);
+    expect(res.total).toBe(3);
+    expect(res.traps).toBe(1);
+    expect(res.nonTrapMisses).toBe(0);
+    expect(res.rows.map((r) => r.ok)).toEqual([false, true, false]);
   });
 });
 

@@ -1,5 +1,6 @@
 // Honest phase-level progress tracking for all 12 six-phase lessons.
 // Guarantees that skipping or jumping past a phase NEVER displays a green completion tick.
+import { normaliseText } from './quizLogic';
 
 export const PHASE_STATUS = {
   NOT_STARTED: 'not-started',
@@ -175,4 +176,36 @@ export function formatPhaseProgressLabel(summary, lesson, currentPhaseIdx = 0) {
   const currentLabel = lesson?.phases?.[currentPhaseIdx]?.label || '';
   const skipPart = summary.skippedCount > 0 ? ` · ${summary.skippedCount} skipped` : '';
   return `${summary.completedCount} / ${summary.total} complete${skipPart}${currentLabel ? ` · at ${currentLabel}` : ''}`;
+}
+
+export function isAssessItemCorrect(item, rawAnswer) {
+  if (!item) return false;
+  if (item.inputType === 'text') {
+    const norm = normaliseText(String(rawAnswer ?? ''));
+    return (item.acceptedAnswers || []).some((ans) => normaliseText(String(ans ?? '')) === norm);
+  }
+  return rawAnswer === item.answer;
+}
+
+export function scoreLessonAssess(lesson, assessAnswers) {
+  const assess = safeArray(lesson?.assess);
+  const answers = safeObj(assessAnswers);
+  let score = 0;
+  let traps = 0;
+  let nonTrapMisses = 0;
+
+  const rows = assess.map((q) => {
+    const raw = answers[q.id];
+    const ok = isAssessItemCorrect(q, raw);
+    if (ok) {
+      score += 1;
+    } else if (q.trapType && raw && q.trapType[raw] === 'same-opposite') {
+      traps += 1;
+    } else if (raw) {
+      nonTrapMisses += 1;
+    }
+    return { q, raw, ok };
+  });
+
+  return { score, total: assess.length, traps, nonTrapMisses, rows };
 }

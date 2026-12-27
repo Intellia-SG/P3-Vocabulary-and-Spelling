@@ -2,37 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { CARD_THEMES } from '../data/moduleMeta';
 import { PRACTICE_WORLDS } from '../data/practiceData';
 import { Icon } from '../components/Icons';
-import { AudioButton } from '../components/AudioButton';
+import { AudioControl } from '../components/ui/AudioControl';
 import { buildShuffledOptionsMap, checkAnswer } from '../utils/quizLogic';
+import { renderStemWithBlank } from '../utils/promptMarkup';
 import { playAudioById, playSound, stopNarration } from '../utils/sound';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+const PRACTICE_UNDERLINE_STYLE = { textDecorationThickness: '2.5px', textUnderlineOffset: '3px', fontWeight: 800 };
 
-function renderUnderlineMarkup(text) {
-  if (!text.includes('*')) return text;
-  const parts = text.split(/(\*[^*]+\*)/g);
-  return parts.map((part, idx) =>
-    part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
-      <u key={idx} style={{ textDecorationThickness: '2.5px', textUnderlineOffset: '3px', fontWeight: 800 }}>
-        {part.slice(1, -1)}
-      </u>
-    ) : (
-      part
-    )
-  );
-}
-
-function renderStemWithBlank(questionText, previewWord, status) {
-  if (!questionText.includes('___')) return renderUnderlineMarkup(questionText);
-  const parts = questionText.split('___');
-  const cls = status === 'correct' ? 'exam-blank is-correct' : status === 'retry' ? 'exam-blank is-retry' : 'exam-blank';
-  return (
-    <>
-      {renderUnderlineMarkup(parts[0])}
-      <span className={cls}>{previewWord || '_____'}</span>
-      {renderUnderlineMarkup(parts.slice(1).join('___'))}
-    </>
-  );
+function renderPracticeStem(questionText, previewWord, status) {
+  return renderStemWithBlank(questionText, previewWord, { status, underlineStyle: PRACTICE_UNDERLINE_STYLE });
 }
 
 export function PracticePage({
@@ -215,7 +194,7 @@ export function PracticePage({
                     <div className="practice-mini-track">
                       <div className="practice-mini-fill" style={{ width: `${(solved / totalW) * 100}%` }} />
                     </div>
-                    <AudioButton
+                    <AudioControl
                       audioId={`world-${w.id}-intro`}
                       text={`${w.title}. ${w.subtitle}`}
                       soundEnabled={soundEnabled}
@@ -261,7 +240,7 @@ export function PracticePage({
             Set {String(world.number).padStart(2, '0')} · {world.title}
           </span>
         </div>
-        <AudioButton audioId={`world-${world.id}-intro`} text={`${world.title}. ${world.subtitle}`} soundEnabled={soundEnabled} label="Set Intro" stopLabel="Stop" />
+        <AudioControl audioId={`world-${world.id}-intro`} text={`${world.title}. ${world.subtitle}`} soundEnabled={soundEnabled} label="Set Intro" stopLabel="Stop" />
       </div>
 
       <div className="exam-shell">
@@ -273,7 +252,7 @@ export function PracticePage({
             </div>
 
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <AudioButton audioId={`${item.id}-q`} text={item.question} soundEnabled={soundEnabled} label="Listen" stopLabel="Stop" />
+              <AudioControl audioId={`${item.id}-q`} text={item.question} soundEnabled={soundEnabled} label="Listen" stopLabel="Stop" />
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
@@ -301,7 +280,7 @@ export function PracticePage({
             </div>
 
             <div className="exam-stem">
-              {renderStemWithBlank(item.question, selected, feedback?.state)}
+              {renderPracticeStem(item.question, selected, feedback?.state)}
             </div>
 
             <div className="choice-list" role="radiogroup" aria-label={item.question}>
@@ -334,7 +313,7 @@ export function PracticePage({
                   <div className="exam-callout-title">Hint</div>
                   <div>{item.hint}</div>
                 </div>
-                <AudioButton audioId={`${item.id}-h`} text={item.hint} soundEnabled={soundEnabled} compact label="Listen to hint" />
+                <AudioControl audioId={`${item.id}-h`} text={item.hint} soundEnabled={soundEnabled} compact label="Listen to hint" />
               </div>
             ) : null}
 
@@ -346,7 +325,7 @@ export function PracticePage({
                   <div>{feedback.message}</div>
                 </div>
                 {feedback.state === 'correct' ? (
-                  <AudioButton audioId={`${item.id}-e`} text={item.explanation} soundEnabled={soundEnabled} compact label="Replay explanation" />
+                  <AudioControl audioId={`${item.id}-e`} text={item.explanation} soundEnabled={soundEnabled} compact label="Replay explanation" />
                 ) : null}
               </div>
             ) : null}

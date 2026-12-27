@@ -3,8 +3,9 @@ import { ALL_LESSONS, evaluateLessonPerformance } from '../data/curriculumLesson
 import { CORE_TOPICS } from '../data/moduleMeta';
 import { WRITING_PERFORMANCE_TASK } from '../data/assessmentData';
 import { Icon } from '../components/Icons';
-import { AudioButton } from '../components/AudioButton';
+import { AudioControl } from '../components/ui/AudioControl';
 import { Badge } from '../components/ui/Badge';
+import { scoreLessonAssess } from '../utils/lessonProgress';
 
 export function ResultsPage({
   soundEnabled,
@@ -148,15 +149,7 @@ export function ResultsPage({
                 {ALL_LESSONS.map((l) => {
                   const saved = lessonStates[l.id] || {};
                   const done = completedLessons.includes(l.id);
-                  let phase6Score = null;
-                  if (saved.assessSubmitted) {
-                    phase6Score = l.assess.filter((q) => {
-                      const raw = saved.assessAnswers?.[q.id];
-                      return q.inputType === 'text'
-                        ? (q.acceptedAnswers || []).some((a) => String(a).toLowerCase() === String(raw || '').trim().replace(/[\u2018\u2019]/g, "'").toLowerCase())
-                        : raw === q.answer;
-                    }).length;
-                  }
+                  const phase6Score = saved.assessSubmitted ? scoreLessonAssess(l, saved.assessAnswers).score : null;
                   const perf = phase6Score !== null ? evaluateLessonPerformance(phase6Score, l.assess.length, 0) : null;
                   const examStat = byTopic[l.id] || { correct: 0, total: 1 };
                   return (
@@ -268,7 +261,7 @@ export function ResultsPage({
                         Open {CORE_TOPICS[topicIdx].code}
                       </button>
                     ) : null}
-                    <AudioButton audioId={`${row.id}-e`} text={row.explanation} soundEnabled={soundEnabled} compact label="Listen to explanation" />
+                    <AudioControl audioId={`${row.id}-e`} text={row.explanation} soundEnabled={soundEnabled} compact label="Listen to explanation" />
                   </div>
                 </div>
               </article>

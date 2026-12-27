@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CHALLENGE_ROUNDS } from '../data/challengeData';
 import { MasteryBadge } from '../components/MasteryBadge';
-import { AudioButton } from '../components/AudioButton';
+import { AudioControl } from '../components/ui/AudioControl';
 import { Icon } from '../components/Icons';
 import { checkOrderedTokens } from '../utils/quizLogic';
 import { playAudioById, playSound, speakText, stopNarration } from '../utils/sound';
@@ -458,7 +458,7 @@ export function ChallengePage({ soundEnabled, challengeProgress = {}, onChalleng
               <span className="exam-tag is-slate">Built: {doneCount}/{CHALLENGE_ROUNDS.length}</span>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <AudioButton audioId={`${round.id}-q`} text={round.clue} soundEnabled={soundEnabled} label="Listen" stopLabel="Stop" />
+              <AudioControl audioId={`${round.id}-q`} text={round.clue} soundEnabled={soundEnabled} label="Listen" stopLabel="Stop" />
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
@@ -513,7 +513,7 @@ export function ChallengePage({ soundEnabled, challengeProgress = {}, onChalleng
                   <div className="exam-callout-title">Hint</div>
                   <div>{round.hint}</div>
                 </div>
-                <AudioButton audioId={`${round.id}-h`} text={round.hint} soundEnabled={soundEnabled} compact label="Listen to hint" />
+                <AudioControl audioId={`${round.id}-h`} text={round.hint} soundEnabled={soundEnabled} compact label="Listen to hint" />
               </div>
             ) : null}
 
@@ -524,7 +524,7 @@ export function ChallengePage({ soundEnabled, challengeProgress = {}, onChalleng
                   <div className="exam-callout-title">Spot On!</div>
                   <div>{round.explanation}</div>
                 </div>
-                <AudioButton audioId={`${round.id}-e`} text={round.explanation} soundEnabled={soundEnabled} compact label="Listen to explanation" />
+                <AudioControl audioId={`${round.id}-e`} text={round.explanation} soundEnabled={soundEnabled} compact label="Listen to explanation" />
               </div>
             ) : null}
 

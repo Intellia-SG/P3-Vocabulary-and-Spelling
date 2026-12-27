@@ -13,27 +13,15 @@ import {
   formatPhaseProgressLabel,
   getLessonPhaseSummary,
   getPhaseProgressDetail,
+  scoreLessonAssess,
 } from '../../utils/lessonProgress';
+import { normaliseText } from '../../utils/quizLogic';
+import { renderUnderlineMarkup } from '../../utils/promptMarkup';
 
 const OPT_KEYS = ['A', 'B', 'C', 'D'];
 
-function normalise(val) {
-  return String(val || '')
-    .replace(/[\u2018\u2019]/g, "'")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-}
-
 function renderFormattedPrompt(text) {
-  if (!text || !text.includes('*')) return text;
-  return text.split(/(\*[^*]+\*)/g).map((part, idx) =>
-    part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
-      <u key={idx} className="v01-underline">{part.slice(1, -1)}</u>
-    ) : (
-      part
-    )
-  );
+  return renderUnderlineMarkup(text, 'v01-underline');
 }
 
 export function SixPhaseLesson({
@@ -359,24 +347,7 @@ export function SixPhaseLesson({
     setBeatIdx(nextBeatIdx);
   };
 
-  let score = 0;
-  let traps = 0;
-  let nonTrapMisses = 0;
-  const assessRows = lesson.assess.map((q) => {
-    const raw = assessAnswers[q.id];
-    const ok =
-      q.inputType === 'text'
-        ? (q.acceptedAnswers || []).some((ans) => normalise(ans) === normalise(raw))
-        : raw === q.answer;
-    if (ok) {
-      score += 1;
-    } else if (q.trapType && raw && q.trapType[raw] === 'same-opposite') {
-      traps += 1;
-    } else if (raw) {
-      nonTrapMisses += 1;
-    }
-    return { q, raw, ok };
-  });
+  const { score, traps, nonTrapMisses, rows: assessRows } = scoreLessonAssess(lesson, assessAnswers);
 
   const answeredAssessCount = lesson.assess.filter((q) => String(assessAnswers[q.id] || '').trim().length > 0).length;
   const perf = evaluateLessonPerformance(score, lesson.assess.length, traps);
@@ -1371,7 +1342,7 @@ export function SixPhaseLesson({
                           disabled={!val.trim()}
                           onClick={() => {
                             clearSkipped('practise');
-                            const ok = (q.acceptedAnswers || []).some((ans) => normalise(ans) === normalise(val));
+                            const ok = (q.acceptedAnswers || []).some((ans) => normaliseText(ans) === normaliseText(val));
                             setIndepTypedResults((p) => ({ ...p, [q.id]: ok ? 'ok' : 'retry' }));
                             playSound(ok ? 'correct' : 'retry', soundEnabled);
                             if (!ok) {
@@ -1547,7 +1518,7 @@ export function SixPhaseLesson({
                         disabled={!val.trim()}
                         onClick={() => {
                           clearSkipped('remember');
-                          const ok = normalise(val) === normalise(sp.word);
+                          const ok = normaliseText(val) === normaliseText(sp.word);
                           setSpellingChecks((p) => ({ ...p, [sp.id]: ok ? 'ok' : 'retry' }));
                           playSound(ok ? 'correct' : 'retry', soundEnabled);
                           if (!ok) {
@@ -1561,7 +1532,7 @@ export function SixPhaseLesson({
                               wrongAnswer: val.trim(),
                               correctAnswer: sp.word,
                               inputType: 'text',
-                              acceptedAnswers: [normalise(sp.word)],
+                              acceptedAnswers: [normaliseText(sp.word)],
                               hint: sp.hint,
                               explanation: `Exact spelling: "${sp.word}". ${sp.hint}`,
                             });

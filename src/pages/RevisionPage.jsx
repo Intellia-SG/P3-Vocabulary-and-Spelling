@@ -11,6 +11,8 @@ import { Card } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Icon } from '../components/Icons';
 import { playSound, speakText, stopNarration } from '../utils/sound';
+import { isAssessItemCorrect, scoreLessonAssess } from '../utils/lessonProgress';
+import { normaliseText } from '../utils/quizLogic';
 
 const STRAND_BY_CODE = {
   'V-01': 'violet', 'V-02': 'violet',
@@ -19,30 +21,13 @@ const STRAND_BY_CODE = {
   'V-10': 'amber', 'V-11': 'amber', 'V-12': 'amber',
 };
 
-function normalise(val) {
-  return String(val || '')
-    .replace(/[\u2018\u2019]/g, "'")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
-}
-
 export function getMasteryModelState(lesson, saved, mistakeQueue) {
   const unresolvedCount = mistakeQueue.filter((m) => m.topicId === lesson.id && !m.resolved).length;
   const assessDone = Boolean(saved?.assessSubmitted);
   const completedAt = saved?.completedAt || null;
   const retainedAt = saved?.retainedAt || null;
 
-  let assessScore = 0;
-  if (assessDone) {
-    assessScore = lesson.assess.filter((q) => {
-      const raw = saved?.assessAnswers?.[q.id];
-      if (q.inputType === 'text') {
-        return (q.acceptedAnswers || []).some((a) => normalise(a) === normalise(raw));
-      }
-      return raw === q.answer;
-    }).length;
-  }
+  const assessScore = assessDone ? scoreLessonAssess(lesson, saved?.assessAnswers).score : 0;
 
   const retention = evaluateLessonRetention(completedAt, retainedAt);
   if (retention.status === 'Retained' && unresolvedCount === 0) {
@@ -99,7 +84,7 @@ export function RevisionPage({
   );
 
   const filteredWords = useMemo(() => {
-    const q = normalise(search);
+    const q = normaliseText(search);
     return allWords.filter((entry) => {
       if (topicFilter !== 'ALL' && entry.topicId !== topicFilter) return false;
       const isBookmarked = wordBookBookmarks.includes(entry.id);
@@ -144,7 +129,9 @@ export function RevisionPage({
 
   const handleCheckWordRecall = (entry) => {
     const firstPart = entry.word.split(' / ')[0].replace(/\(.*\)/, '').trim();
-    const ok = normalise(practiceWordInput) === normalise(firstPart) || normalise(practiceWordInput) === normalise(entry.word);
+    const ok =
+      normaliseText(practiceWordInput) === normaliseText(firstPart) ||
+      normaliseText(practiceWordInput) === normaliseText(entry.word);
     if (ok) {
       playSound('correct', soundEnabled);
       setPracticeWordFeedback({ ok: true, text: `Spot on! Exact spelling: "${firstPart}".` });
@@ -161,12 +148,9 @@ export function RevisionPage({
   const handleSubmitRetention = () => {
     if (!activeRetentionLesson) return;
     stopNarration();
-    const correctCount = retentionQuestions.filter((q) => {
-      const raw = retentionAnswers[q.rId] || '';
-      return q.inputType === 'text'
-        ? (q.acceptedAnswers || []).some((a) => normalise(a) === normalise(raw))
-        : raw === q.answer;
-    }).length;
+    const correctCount = retentionQuestions.filter((q) =>
+      isAssessItemCorrect(q, retentionAnswers[q.rId] || '')
+    ).length;
 
     const saved = lessonStates[activeRetentionLesson.id] || {};
     const statusInfo = evaluateLessonRetention(saved.completedAt, saved.retainedAt);
@@ -174,9 +158,7 @@ export function RevisionPage({
     // Record any missed retention answers to Mistake Queue
     retentionQuestions.forEach((q) => {
       const raw = retentionAnswers[q.rId] || '';
-      const ok = q.inputType === 'text'
-        ? (q.acceptedAnswers || []).some((a) => normalise(a) === normalise(raw))
-        : raw === q.answer;
+      const ok = isAssessItemCorrect(q, raw);
       if (!ok) {
         onRecordMistake?.({
           id: `${activeRetentionLesson.id}-ret-${q.id}`,
@@ -518,7 +500,7 @@ export function RevisionPage({
                           disabled={!val.trim()}
                           onClick={() => {
                             const list = m.acceptedAnswers || [m.correctAnswer];
-                            const ok = list.some((a) => normalise(a) === normalise(val));
+                            const ok = list.some((a) => normaliseText(a) === normaliseText(val));
                             setMistakeResults((p) => ({ ...p, [m.id]: ok ? 'ok' : 'retry' }));
                             playSound(ok ? 'correct' : 'retry', soundEnabled);
                             if (ok) onResolveMistake?.(m.id);
@@ -585,9 +567,7 @@ export function RevisionPage({
               <div className="v01-q-stack">
                 {retentionQuestions.map((q, qIdx) => {
                   const raw = retentionAnswers[q.rId] || '';
-                  const ok = q.inputType === 'text'
-                    ? (q.acceptedAnswers || []).some((a) => normalise(a) === normalise(raw))
-                    : raw === q.answer;
+                  const ok = isAssessItemCorrect(q, raw);
                   return (
                     <div key={q.rId} className="v01-q-card">
                       <span className="v01-kicker">Check {qIdx + 1} · {q.kind}</span>

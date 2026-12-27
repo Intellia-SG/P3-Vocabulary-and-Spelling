@@ -5,8 +5,9 @@ import { Icon } from '../components/Icons';
 import { Modal } from '../components/ui/Modal';
 import { Button } from '../components/ui/Button';
 import { SceneImage } from '../components/SceneImage';
-import { AudioButton } from '../components/AudioButton';
+import { AudioControl } from '../components/ui/AudioControl';
 import { playAudioById, playSound, stopNarration } from '../utils/sound';
+import { renderStemWithBlank } from '../utils/promptMarkup';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -14,18 +15,6 @@ function formatElapsed(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-function renderStemWithBlank(text, picked) {
-  if (!text.includes('___')) return text;
-  const parts = text.split('___');
-  return (
-    <>
-      {parts[0]}
-      <span className="exam-blank">{picked || '_____'}</span>
-      {parts.slice(1).join('___')}
-    </>
-  );
 }
 
 export function QuizPage({
@@ -238,7 +227,7 @@ export function QuizPage({
               </div>
 
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <AudioButton audioId={`${item.id}-q`} text={item.question} soundEnabled={soundEnabled} label="Listen" stopLabel="Stop" />
+                <AudioControl audioId={`${item.id}-q`} text={item.question} soundEnabled={soundEnabled} label="Listen" stopLabel="Stop" />
                 <button type="button" className={`btn btn-sm ${isFlagged ? 'btn-accent' : 'btn-outline'}`} onClick={toggleFlag} aria-pressed={isFlagged}>
                   <span>{isFlagged ? '⚑ Flagged for Review' : '⚐ Mark for Review'}</span>
                 </button>
@@ -380,7 +369,7 @@ export function QuizPage({
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
             <p style={{ color: 'var(--text-body)', margin: 0 }}>{task.prompt}</p>
-            <AudioButton audioId="task-picnic-prompt" text={task.prompt} soundEnabled={soundEnabled} compact label="Listen to task prompt" />
+            <AudioControl audioId="task-picnic-prompt" text={task.prompt} soundEnabled={soundEnabled} compact label="Listen to task prompt" />
           </div>
 
           <div className="lesson-hero-row" style={{ marginBottom: 14 }}>
@@ -463,7 +452,7 @@ export function QuizPage({
                 <div className="exam-callout-title">Example Model Answer</div>
                 <div>{task.modelAnswer}</div>
               </div>
-              <AudioButton audioId="task-picnic-model" text={task.modelAnswer} soundEnabled={soundEnabled} compact label="Listen to model answer" />
+              <AudioControl audioId="task-picnic-model" text={task.modelAnswer} soundEnabled={soundEnabled} compact label="Listen to model answer" />
             </div>
           ) : null}
         </article>
