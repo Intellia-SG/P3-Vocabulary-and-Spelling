@@ -154,7 +154,7 @@ export function AppShell({
 
   // Focused Active Lesson Navigation Mode (Back + Phase Progress + Sound, zero distraction)
   if (lessonFocus) {
-    const { lesson, phaseIdx = 0, onExit } = lessonFocus;
+    const { lesson, phaseIdx = 0, phaseStatuses = {}, onExit } = lessonFocus;
     const totalPhases = lesson?.phases?.length || 6;
     const currentPhase = lesson?.phases?.[phaseIdx] || lesson?.phases?.[0];
 
@@ -175,12 +175,25 @@ export function AppShell({
 
             <div className="ds-focus-progress" aria-label={`Phase ${phaseIdx + 1} of ${totalPhases}: ${currentPhase?.label}`}>
               <div className="ds-focus-dots" aria-hidden="true">
-                {(lesson.phases || []).map((p, idx) => (
-                  <span
-                    key={p.id}
-                    className={`ds-focus-dot ${idx === phaseIdx ? 'is-current' : idx < phaseIdx ? 'is-done' : ''}`}
-                  />
-                ))}
+                {(lesson.phases || []).map((p, idx) => {
+                  const st = phaseStatuses[p.id] || 'not-started';
+                  const dotCls =
+                    idx === phaseIdx
+                      ? 'is-current'
+                      : st === 'completed'
+                      ? 'is-done'
+                      : st === 'skipped'
+                      ? 'is-skipped'
+                      : st === 'in-progress'
+                      ? 'is-in-progress'
+                      : '';
+                  return (
+                    <span
+                      key={p.id}
+                      className={`ds-focus-dot ${dotCls}`}
+                    />
+                  );
+                })}
               </div>
               <span className="ds-focus-phase-text">
                 Phase {phaseIdx + 1}/{totalPhases}

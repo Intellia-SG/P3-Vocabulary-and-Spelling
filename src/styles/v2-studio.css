@@ -947,6 +947,89 @@ body {
   background: var(--v2-teal);
   border-color: var(--v2-teal);
 }
+.v01-step.is-in-progress {
+  background: #f5f2ff;
+  border-color: #c8bef8;
+  color: var(--v2-plum);
+}
+.v01-step.is-in-progress .v01-step-num {
+  background: #eae4ff;
+  border-color: #a999f0;
+  color: var(--v2-plum);
+}
+.v01-step.is-skipped {
+  background: var(--v2-honey-bg);
+  border: 2px dashed #e6a947;
+  color: #8a4b06;
+}
+.v01-step.is-skipped .v01-step-num {
+  background: #ffe7ba;
+  border-color: #d98d1a;
+  color: #7a3e04;
+}
+.v01-step-status-tag {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.88;
+  line-height: 1.1;
+  margin-top: 1px;
+}
+
+.ds-focus-dot.is-in-progress {
+  background: #b5a6f5;
+}
+.ds-focus-dot.is-skipped {
+  background: #f5b95b;
+}
+
+.v01-auto-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--v2-lavender-border);
+  background: #f6f2ff;
+  color: var(--v2-muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.v01-auto-toggle.is-on {
+  background: var(--v2-mint-bg);
+  border-color: var(--v2-teal);
+  color: var(--v2-teal-deep);
+}
+.v01-auto-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.v01-understand-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f3efff 0%, #fffdf7 100%);
+  border: 2px solid var(--v2-lavender-border);
+}
+.v01-understand-confirm.is-confirmed {
+  background: var(--v2-mint-bg);
+  border-color: var(--v2-mint-border);
+}
+.v01-understand-confirm p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--v2-ink);
+  font-size: 15px;
+}
 
 /* Phase 1: Goals Ribbon (Mint-Honey Editorial Tint) */
 .v01-obj-card {

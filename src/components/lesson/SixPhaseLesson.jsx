@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { evaluateLessonPerformance, evaluateLessonRetention } from '../../data/curriculumLessons';
 import { AnimeActor } from '../AnimeActors';
 import { Badge } from '../ui/Badge';
@@ -7,6 +7,13 @@ import { Card } from '../ui/Card';
 import { ProgressBar } from '../ui/ProgressBar';
 import { Icon } from '../Icons';
 import { playSound, speakText, stopNarration, subscribeAudioState } from '../../utils/sound';
+import {
+  PHASE_STATUS,
+  computeSkippedOnNavigate,
+  formatPhaseProgressLabel,
+  getLessonPhaseSummary,
+  getPhaseProgressDetail,
+} from '../../utils/lessonProgress';
 
 const OPT_KEYS = ['A', 'B', 'C', 'D'];
 
@@ -33,6 +40,9 @@ export function SixPhaseLesson({
   lesson,
   hero = 'leo',
   soundEnabled = true,
+  sceneAutoPlay = false,
+  onSceneAutoPlayChange,
+  isLessonMarkedComplete = false,
   savedState = null,
   onSaveState,
   onBackToLessons,
@@ -88,9 +98,33 @@ export function SixPhaseLesson({
   const [assessSubmitted, setAssessSubmitted] = useState(Boolean(savedState?.assessSubmitted));
   const [completedAt, setCompletedAt] = useState(savedState?.completedAt || null);
   const [retainedAt, setRetainedAt] = useState(savedState?.retainedAt || null);
+
+  // Honest phase tracking metadata (backward-compatible with pre-fix savedState)
+  const initialPhaseId = lesson.phases[savedState?.phaseIdx || 0]?.id || 'discover';
+  const [visitedPhases, setVisitedPhases] = useState(() => {
+    const base = Array.isArray(savedState?.visitedPhases) ? savedState.visitedPhases : [];
+    return base.includes(initialPhaseId) ? base : [...base, initialPhaseId];
+  });
+  const [seenBeats, setSeenBeats] = useState(() => {
+    const base = Array.isArray(savedState?.seenBeats) ? savedState.seenBeats : [];
+    const cur = savedState?.beatIdx || 0;
+    return initialPhaseId === 'discover' && !base.includes(cur) ? [...base, cur] : base;
+  });
+  const [seenExamples, setSeenExamples] = useState(() =>
+    Array.isArray(savedState?.seenExamples) ? savedState.seenExamples : []
+  );
+  const [skippedPhases, setSkippedPhases] = useState(() =>
+    Array.isArray(savedState?.skippedPhases) ? savedState.skippedPhases : []
+  );
+  const [understandConfirmed, setUnderstandConfirmed] = useState(Boolean(savedState?.understandConfirmed));
+
   const [audioState, setAudioState] = useState({ playing: false, loading: false, url: null, reason: null });
+  const skipNextAutoKeyRef = useRef(null);
+  const loadedLessonIdRef = useRef(lesson.id);
 
   useEffect(() => subscribeAudioState(setAudioState), []);
+  // Stop active audio cleanly when exiting the lesson
+  useEffect(() => () => stopNarration(), []);
 
   const isClipActive = (tag) => audioState.url === tag && (audioState.playing || audioState.loading);
   const renderAudioIcon = (tag, size = 14) =>
@@ -142,10 +176,21 @@ export function SixPhaseLesson({
     setAssessSubmitted(Boolean(savedState?.assessSubmitted));
     setCompletedAt(savedState?.completedAt || null);
     setRetainedAt(savedState?.retainedAt || null);
+    const nextInitPhaseId = lesson.phases[savedState?.phaseIdx || 0]?.id || 'discover';
+    const nextVisited = Array.isArray(savedState?.visitedPhases) ? savedState.visitedPhases : [];
+    setVisitedPhases(nextVisited.includes(nextInitPhaseId) ? nextVisited : [...nextVisited, nextInitPhaseId]);
+    const nextBeats = Array.isArray(savedState?.seenBeats) ? savedState.seenBeats : [];
+    const nextBeatIdx = savedState?.beatIdx || 0;
+    setSeenBeats(nextInitPhaseId === 'discover' && !nextBeats.includes(nextBeatIdx) ? [...nextBeats, nextBeatIdx] : nextBeats);
+    setSeenExamples(Array.isArray(savedState?.seenExamples) ? savedState.seenExamples : []);
+    setSkippedPhases(Array.isArray(savedState?.skippedPhases) ? savedState.skippedPhases : []);
+    setUnderstandConfirmed(Boolean(savedState?.understandConfirmed));
+    loadedLessonIdRef.current = lesson.id;
   }, [lesson.id]);
 
   // Auto-persist mid-lesson and post-lesson state
   useEffect(() => {
+    if (loadedLessonIdRef.current !== lesson.id) return;
     onSaveState?.({
       phaseIdx,
       beatIdx,
@@ -168,6 +213,11 @@ export function SixPhaseLesson({
       assessSubmitted,
       completedAt,
       retainedAt,
+      visitedPhases,
+      seenBeats,
+      seenExamples,
+      skippedPhases,
+      understandConfirmed,
     });
   }, [
     lesson.id,
@@ -190,15 +240,123 @@ export function SixPhaseLesson({
     assessSubmitted,
     completedAt,
     retainedAt,
+    visitedPhases,
+    seenBeats,
+    seenExamples,
+    skippedPhases,
+    understandConfirmed,
   ]);
 
   const phase = lesson.phases[phaseIdx] || lesson.phases[0];
+  const curBeat = lesson.discover.beats[beatIdx] || lesson.discover.beats[0];
+  const currentSceneTag = `${lesson.code.toLowerCase()}-beat-${beatIdx}`;
 
-  const goPhase = (nextIdx) => {
+  // Helper to clear a phase from skippedPhases when the student actively engages in it
+  const clearSkipped = (targetPhaseId) => {
+    setSkippedPhases((prev) => (prev.includes(targetPhaseId) ? prev.filter((id) => id !== targetPhaseId) : prev));
+  };
+
+  // Build snapshot object for real phase completion status calculation
+  const currentStateSnapshot = {
+    phaseIdx,
+    beatIdx,
+    checkpointPick,
+    openExample,
+    guidedPicks,
+    gameIdx,
+    gamePick,
+    gameScore,
+    gameDone,
+    indepPicks,
+    indepTypedResult: indepTypedResults['ip-6'] || null,
+    indepTypedResults,
+    spellingChecks,
+    flipPicks,
+    assessAnswers,
+    assessSubmitted,
+    visitedPhases,
+    seenBeats,
+    seenExamples,
+    skippedPhases,
+    understandConfirmed,
+  };
+  const phaseSummary = getLessonPhaseSummary(lesson, currentStateSnapshot, {
+    legacyCompleted: isLessonMarkedComplete,
+  });
+
+  // Mark lesson complete automatically once all 6 phases are genuinely completed
+  useEffect(() => {
+    if (loadedLessonIdRef.current !== lesson.id) return;
+    if (phaseSummary.allCompleted && !isLessonMarkedComplete) {
+      onLessonComplete?.(lesson.id);
+    }
+  }, [lesson.id, phaseSummary.allCompleted, isLessonMarkedComplete]);
+
+  // Persistent scene narration auto-play across Next / Previous / Scene Dots / Lesson changes
+  useEffect(() => {
+    if (loadedLessonIdRef.current !== lesson.id) return undefined;
+    if (phase.id !== 'discover' || !sceneAutoPlay || !soundEnabled || !curBeat) return undefined;
+    const key = `${lesson.id}:${beatIdx}`;
+    if (skipNextAutoKeyRef.current === key) {
+      skipNextAutoKeyRef.current = null;
+      return undefined;
+    }
+    speakText(curBeat.line, true, currentSceneTag);
+    return undefined;
+  }, [lesson.id, phase.id, beatIdx, sceneAutoPlay, soundEnabled]);
+
+  const handleSceneReadAloud = () => {
+    if (!soundEnabled || !curBeat) return;
+    if (isClipActive(currentSceneTag)) {
+      stopNarration();
+      onSceneAutoPlayChange?.(false);
+    } else {
+      skipNextAutoKeyRef.current = `${lesson.id}:${beatIdx}`;
+      onSceneAutoPlayChange?.(true);
+      speakText(curBeat.line, true, currentSceneTag);
+    }
+  };
+
+  const toggleSceneAutoPlay = () => {
+    if (!soundEnabled) return;
+    const next = !sceneAutoPlay;
+    onSceneAutoPlayChange?.(next);
+    if (!next) {
+      stopNarration();
+    } else if (curBeat && !isClipActive(currentSceneTag)) {
+      skipNextAutoKeyRef.current = `${lesson.id}:${beatIdx}`;
+      speakText(curBeat.line, true, currentSceneTag);
+    }
+  };
+
+  const goPhase = (nextIdx, overrides = {}) => {
     stopNarration();
     playSound('tap', soundEnabled);
+    const snapshot = { ...currentStateSnapshot, ...overrides };
+    const nextSkipped = computeSkippedOnNavigate(lesson, snapshot, phaseIdx, nextIdx);
+    setSkippedPhases(nextSkipped);
+
+    const targetPhaseId = lesson.phases[nextIdx]?.id;
+    if (targetPhaseId) {
+      setVisitedPhases((prev) => (prev.includes(targetPhaseId) ? prev : [...prev, targetPhaseId]));
+      if (targetPhaseId === 'discover') {
+        setSeenBeats((prev) => (prev.includes(beatIdx) ? prev : [...prev, beatIdx]));
+      }
+      if (targetPhaseId === 'learn' && openExample) {
+        setSeenExamples((prev) => (prev.includes(openExample) ? prev : [...prev, openExample]));
+      }
+    }
+
     setPhaseIdx(nextIdx);
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goBeat = (nextBeatIdx) => {
+    stopNarration();
+    playSound('tap', soundEnabled);
+    clearSkipped('discover');
+    setSeenBeats((prev) => (prev.includes(nextBeatIdx) ? prev : [...prev, nextBeatIdx]));
+    setBeatIdx(nextBeatIdx);
   };
 
   let score = 0;
@@ -257,11 +415,19 @@ export function SixPhaseLesson({
     });
 
     setAssessSubmitted(true);
+    clearSkipped('assess');
     if (!completedAt) setCompletedAt(firstCompletedAt);
     if (nextRetainedAt !== retainedAt) setRetainedAt(nextRetainedAt);
 
+    const postSubmitSnapshot = { ...currentStateSnapshot, assessSubmitted: true };
+    const postSummary = getLessonPhaseSummary(lesson, postSubmitSnapshot, {
+      legacyCompleted: isLessonMarkedComplete,
+    });
+
     playSound(score >= 5 ? 'celebrate' : 'correct', soundEnabled);
-    onLessonComplete?.(lesson.id);
+    if (postSummary.allCompleted) {
+      onLessonComplete?.(lesson.id);
+    }
   };
 
   const resetAssess = () => {
@@ -270,7 +436,6 @@ export function SixPhaseLesson({
   };
 
   const curGame = lesson.practise.gameItems[gameIdx];
-  const curBeat = lesson.discover.beats[beatIdx] || lesson.discover.beats[0];
   const gameType = lesson.practise.gameType || 'swap';
 
   const advanceGame = () => {
@@ -302,6 +467,7 @@ export function SixPhaseLesson({
 
   const checkCompoundSnap = () => {
     if (!snapLeft || !snapRight) return;
+    clearSkipped('practise');
     const ok = snapLeft === curGame.answerLeft && snapRight === curGame.answerRight;
     if (ok) {
       if (!snapFeedback?.ok) setGameScore((s) => s + 1);
@@ -343,22 +509,58 @@ export function SixPhaseLesson({
       <nav className="v01-stepper" aria-label="Lesson phases">
         {lesson.phases.map((p, idx) => {
           const active = idx === phaseIdx;
-          const seen = idx < phaseIdx;
+          const st = phaseSummary.statuses[p.id] || PHASE_STATUS.NOT_STARTED;
+          const isCompleted = st === PHASE_STATUS.COMPLETED;
+          const isSkipped = st === PHASE_STATUS.SKIPPED;
+          const isInProgress = st === PHASE_STATUS.IN_PROGRESS;
+          const stepCls = active
+            ? 'is-active'
+            : isCompleted
+            ? 'is-seen'
+            : isSkipped
+            ? 'is-skipped'
+            : isInProgress
+            ? 'is-in-progress'
+            : '';
+          const statusWord = isCompleted
+            ? 'Completed'
+            : isSkipped
+            ? 'Skipped'
+            : isInProgress
+            ? 'In Progress'
+            : 'Not Started';
           return (
             <button
               key={p.id}
               type="button"
-              className={`v01-step ${active ? 'is-active' : seen ? 'is-seen' : ''}`}
+              className={`v01-step ${stepCls}`}
               onClick={() => goPhase(idx)}
               aria-current={active ? 'step' : undefined}
+              aria-label={`Phase ${p.num}: ${p.label} (${statusWord})`}
+              title={`${p.label} — ${statusWord}`}
             >
-              <span className="v01-step-num">{seen ? '✓' : p.num}</span>
-              <span className="v01-step-label">{p.label}</span>
+              <span className="v01-step-num" aria-hidden="true">
+                {isCompleted ? '✓' : isSkipped ? '⏭' : p.num}
+              </span>
+              <span className="v01-step-label">
+                {p.label}
+                {!active && isSkipped ? (
+                  <span className="v01-step-status-tag">Skipped</span>
+                ) : !active && isInProgress ? (
+                  <span className="v01-step-status-tag">In progress</span>
+                ) : null}
+              </span>
             </button>
           );
         })}
       </nav>
-      <ProgressBar value={phaseIdx + 1} max={lesson.phases.length} tone="brand" size="sm" />
+      <ProgressBar
+        value={phaseSummary.completedCount}
+        max={lesson.phases.length}
+        label={formatPhaseProgressLabel(phaseSummary, lesson, phaseIdx)}
+        tone={phaseSummary.allCompleted ? 'success' : 'brand'}
+        size="sm"
+      />
 
       {/* ===== PHASE 1: DISCOVER ===== */}
       {phase.id === 'discover' ? (
@@ -418,53 +620,56 @@ export function SixPhaseLesson({
                   </div>
                 </div>
                 <p className="v01-dialogue-line">“{curBeat.line}”</p>
-                <div className="v01-scene-dots" role="tablist" aria-label="Story scenes">
-                  {lesson.discover.beats.map((b, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      role="tab"
-                      aria-selected={i === beatIdx}
-                      aria-label={`Scene ${i + 1}: ${b.speaker}`}
-                      className={`v01-scene-dot ${i === beatIdx ? 'is-active' : ''}`}
-                      onClick={() => {
-                        stopNarration();
-                        playSound('tap', soundEnabled);
-                        setBeatIdx(i);
-                      }}
-                    />
-                  ))}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+                  <div className="v01-scene-dots" role="tablist" aria-label="Story scenes">
+                    {lesson.discover.beats.map((b, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        role="tab"
+                        aria-selected={i === beatIdx}
+                        aria-label={`Scene ${i + 1}: ${b.speaker}`}
+                        className={`v01-scene-dot ${i === beatIdx ? 'is-active' : ''}`}
+                        onClick={() => goBeat(i)}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className={`v01-auto-toggle ${sceneAutoPlay && soundEnabled ? 'is-on' : ''}`}
+                    disabled={!soundEnabled}
+                    aria-pressed={sceneAutoPlay && soundEnabled}
+                    onClick={toggleSceneAutoPlay}
+                    title={sceneAutoPlay ? 'Turn off automatic narration on next scenes' : 'Automatically read each scene as you move forward or back'}
+                  >
+                    <Icon name={sceneAutoPlay && soundEnabled ? 'sound-on' : 'sound-off'} size={13} />
+                    <span>{sceneAutoPlay && soundEnabled ? 'Auto-read: On' : 'Auto-read: Off'}</span>
+                  </button>
                 </div>
                 <div className="v01-dialogue-controls">
                   <Button
                     variant="outline"
                     size="sm"
                     disabled={beatIdx === 0}
-                    onClick={() => {
-                      stopNarration();
-                      setBeatIdx((b) => Math.max(0, b - 1));
-                    }}
+                    onClick={() => goBeat(Math.max(0, beatIdx - 1))}
                   >
                     Previous
                   </Button>
                   <button
                     type="button"
-                    className={`v2-btn v2-btn-${isClipActive(`${lesson.code.toLowerCase()}-beat-${beatIdx}`) ? 'amber' : 'teal'} v2-btn-sm`}
+                    className={`v2-btn v2-btn-${isClipActive(currentSceneTag) ? 'amber' : 'teal'} v2-btn-sm`}
                     disabled={!soundEnabled}
-                    onClick={() => triggerClip(curBeat.line, `${lesson.code.toLowerCase()}-beat-${beatIdx}`)}
-                    aria-pressed={isClipActive(`${lesson.code.toLowerCase()}-beat-${beatIdx}`)}
+                    onClick={handleSceneReadAloud}
+                    aria-pressed={isClipActive(currentSceneTag)}
                   >
-                    {renderAudioIcon(`${lesson.code.toLowerCase()}-beat-${beatIdx}`, 15)}
-                    <span>Read Aloud</span>
+                    {renderAudioIcon(currentSceneTag, 15)}
+                    <span>{isClipActive(currentSceneTag) ? 'Stop' : 'Read Aloud'}</span>
                   </button>
                   <Button
                     variant="primary"
                     size="sm"
                     disabled={beatIdx >= lesson.discover.beats.length - 1}
-                    onClick={() => {
-                      stopNarration();
-                      setBeatIdx((b) => Math.min(lesson.discover.beats.length - 1, b + 1));
-                    }}
+                    onClick={() => goBeat(Math.min(lesson.discover.beats.length - 1, beatIdx + 1))}
                   >
                     Next Scene
                   </Button>
@@ -486,6 +691,8 @@ export function SixPhaseLesson({
                     type="button"
                     className={`v01-opt-btn ${picked ? (ok ? 'is-right' : 'is-wrong') : ''}`}
                     onClick={() => {
+                      clearSkipped('discover');
+                      setSeenBeats((prev) => (prev.includes(beatIdx) ? prev : [...prev, beatIdx]));
                       setCheckpointPick(opt);
                       playSound(ok ? 'correct' : 'retry', soundEnabled);
                       if (!ok) {
@@ -676,6 +883,41 @@ export function SixPhaseLesson({
               </div>
             </div>
           ))}
+
+          {/* Explicit confirmation for reading-only Understand phase */}
+          <div className={`v01-understand-confirm ${understandConfirmed ? 'is-confirmed' : ''}`}>
+            <p>
+              {understandConfirmed
+                ? '✓ Great! You marked Understand as read.'
+                : 'Finished reading the rules and examples above?'}
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {!understandConfirmed ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => goPhase(Math.min(lesson.phases.length - 1, phaseIdx + 1))}
+                >
+                  Skip for now
+                </Button>
+              ) : null}
+              <Button
+                variant={understandConfirmed ? 'outline' : 'primary'}
+                size="sm"
+                onClick={() => {
+                  setUnderstandConfirmed(true);
+                  clearSkipped('understand');
+                  playSound('correct', soundEnabled);
+                  if (!understandConfirmed) {
+                    goPhase(Math.min(lesson.phases.length - 1, phaseIdx + 1), { understandConfirmed: true });
+                  }
+                }}
+              >
+                <Icon name="check-circle" size={16} />
+                <span>{understandConfirmed ? 'Marked Complete' : 'I Understand — Continue'}</span>
+              </Button>
+            </div>
+          </div>
         </div>
       ) : null}
 
@@ -693,7 +935,14 @@ export function SixPhaseLesson({
                     <button
                       type="button"
                       className="v01-example-trigger"
-                      onClick={() => setOpenExample(isOpen ? null : ex.id)}
+                      onClick={() => {
+                        const nextOpen = isOpen ? null : ex.id;
+                        setOpenExample(nextOpen);
+                        clearSkipped('learn');
+                        if (nextOpen) {
+                          setSeenExamples((prev) => (prev.includes(ex.id) ? prev : [...prev, ex.id]));
+                        }
+                      }}
                       aria-expanded={isOpen}
                     >
                       <span>
@@ -762,6 +1011,7 @@ export function SixPhaseLesson({
                             type="button"
                             className={`v01-opt-btn ${isThis ? (opt === q.answer ? 'is-right' : 'is-wrong') : ''}`}
                             onClick={() => {
+                              clearSkipped('learn');
                               setGuidedPicks((p) => ({ ...p, [q.id]: opt }));
                               const right = opt === q.answer;
                               playSound(right ? 'correct' : 'retry', soundEnabled);
@@ -1030,6 +1280,7 @@ export function SixPhaseLesson({
                               disabled={locked}
                               className={`v01-opt-btn ${picked ? (ok ? 'is-right' : 'is-wrong') : ''}`}
                               onClick={() => {
+                                clearSkipped('practise');
                                 if (!gamePick && ok) setGameScore((s) => s + 1);
                                 setGamePick(opt);
                                 playSound(ok ? 'correct' : 'retry', soundEnabled);
@@ -1119,6 +1370,7 @@ export function SixPhaseLesson({
                           size="sm"
                           disabled={!val.trim()}
                           onClick={() => {
+                            clearSkipped('practise');
                             const ok = (q.acceptedAnswers || []).some((ans) => normalise(ans) === normalise(val));
                             setIndepTypedResults((p) => ({ ...p, [q.id]: ok ? 'ok' : 'retry' }));
                             playSound(ok ? 'correct' : 'retry', soundEnabled);
@@ -1180,6 +1432,7 @@ export function SixPhaseLesson({
                             type="button"
                             className={`v01-opt-btn ${isThis ? (opt === q.answer ? 'is-right' : 'is-wrong') : ''}`}
                             onClick={() => {
+                              clearSkipped('practise');
                               setIndepPicks((p) => ({ ...p, [q.id]: opt }));
                               const right = opt === q.answer;
                               playSound(right ? 'correct' : 'retry', soundEnabled);
@@ -1293,6 +1546,7 @@ export function SixPhaseLesson({
                         size="sm"
                         disabled={!val.trim()}
                         onClick={() => {
+                          clearSkipped('remember');
                           const ok = normalise(val) === normalise(sp.word);
                           setSpellingChecks((p) => ({ ...p, [sp.id]: ok ? 'ok' : 'retry' }));
                           playSound(ok ? 'correct' : 'retry', soundEnabled);
@@ -1413,6 +1667,7 @@ export function SixPhaseLesson({
                           type="button"
                           className={`v01-opt-btn ${pick === choice ? (choice === fl.answer ? 'is-right' : 'is-wrong') : ''}`}
                           onClick={() => {
+                            clearSkipped('remember');
                             setFlipPicks((p) => ({ ...p, [fl.id]: choice }));
                             playSound(choice === fl.answer ? 'correct' : 'retry', soundEnabled);
                           }}
@@ -1498,6 +1753,7 @@ export function SixPhaseLesson({
                           disabled={assessSubmitted}
                           value={raw}
                           onChange={(e) => {
+                            clearSkipped('assess');
                             const val = e.target.value;
                             setAssessAnswers((p) => ({ ...p, [q.id]: val }));
                           }}
@@ -1524,6 +1780,7 @@ export function SixPhaseLesson({
                                 disabled={assessSubmitted}
                                 className={`v01-opt-btn ${cls}`}
                                 onClick={() => {
+                                  clearSkipped('assess');
                                   playSound('tap', soundEnabled);
                                   setAssessAnswers((p) => ({ ...p, [q.id]: opt }));
                                 }}
@@ -1574,7 +1831,11 @@ export function SixPhaseLesson({
                 <div className="v01-progress-triad">
                   <div className="v01-triad-item">
                     <small>Lesson Completion</small>
-                    <strong>Completed</strong>
+                    <strong>
+                      {phaseSummary.allCompleted || isLessonMarkedComplete
+                        ? 'Completed'
+                        : `Incomplete (${phaseSummary.completedCount}/${lesson.phases.length} phases)`}
+                    </strong>
                   </div>
                   <div className="v01-triad-item">
                     <small>Today’s Performance</small>
@@ -1585,6 +1846,20 @@ export function SixPhaseLesson({
                     <strong>{retention.status}</strong>
                   </div>
                 </div>
+
+                {!phaseSummary.allCompleted && !isLessonMarkedComplete ? (
+                  <div className="v01-safety-box" style={{ marginTop: 0 }}>
+                    <Icon name="info" size={18} />
+                    <div>
+                      <strong>Finish skipped phases to complete this lesson:</strong>{' '}
+                      {lesson.phases
+                        .filter((p) => phaseSummary.statuses[p.id] !== PHASE_STATUS.COMPLETED)
+                        .map((p) => `${p.num}. ${p.label}`)
+                        .join(', ')}
+                      .
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className={`v01-feedback is-${perf.tone === 'success' ? 'right' : 'wrong'}`}>
                   <strong>Performance &amp; Next Step:</strong> {perf.message}
@@ -1638,7 +1913,13 @@ export function SixPhaseLesson({
 
         {phaseIdx < lesson.phases.length - 1 ? (
           <Button variant="primary" onClick={() => goPhase(phaseIdx + 1)}>
-            <span>Next: {lesson.phases[phaseIdx + 1].label}</span>
+            <span>
+              {getPhaseProgressDetail(lesson, currentStateSnapshot, phase.id).done
+                ? `Next: ${lesson.phases[phaseIdx + 1].label}`
+                : getPhaseProgressDetail(lesson, currentStateSnapshot, phase.id).partial
+                ? `Continue to ${lesson.phases[phaseIdx + 1].label}`
+                : `Skip to ${lesson.phases[phaseIdx + 1].label}`}
+            </span>
             <Icon name="next" size={16} />
           </Button>
         ) : (

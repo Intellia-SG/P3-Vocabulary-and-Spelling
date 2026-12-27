@@ -36,6 +36,7 @@ export function createDefaultProgress() {
     solvedPracticeIds: [],
     bestScore: null,
     soundEnabled: true,
+    sceneAutoPlay: false,
     writingDraft: '',
     writingChecklist: [],
     examProgress: createEmptyExamProgress(),
@@ -125,6 +126,7 @@ export function normalizeProgress(raw) {
     solvedPracticeIds: [...new Set(safeArray(raw.solvedPracticeIds).filter((x) => typeof x === 'string'))],
     bestScore: typeof raw.bestScore === 'number' && Number.isFinite(raw.bestScore) ? raw.bestScore : null,
     soundEnabled: typeof raw.soundEnabled === 'boolean' ? raw.soundEnabled : true,
+    sceneAutoPlay: typeof raw.sceneAutoPlay === 'boolean' ? raw.sceneAutoPlay : false,
     writingDraft: typeof raw.writingDraft === 'string' ? raw.writingDraft : '',
     writingChecklist: [...new Set(safeArray(raw.writingChecklist).filter((x) => typeof x === 'string'))],
     examProgress: {
@@ -214,6 +216,7 @@ export function resetProgress(keepBestScore = false) {
     ...createDefaultProgress(),
     bestScore: keepBestScore ? prev.bestScore : null,
     soundEnabled: prev.soundEnabled,
+    sceneAutoPlay: false,
   };
   saveProgress(next);
   try {

@@ -9,6 +9,7 @@ import { Card } from '../components/ui/Card';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Icon } from '../components/Icons';
 import { playSound, stopNarration } from '../utils/sound';
+import { formatPhaseProgressLabel, getLessonPhaseSummary } from '../utils/lessonProgress';
 
 const STRAND_TONES = {
   'Word Meaning': 'violet',
@@ -28,6 +29,8 @@ const PHASE_FILTERS = [
 export function LessonsPage({
   hero = 'leo',
   soundEnabled,
+  sceneAutoPlay = false,
+  onSceneAutoPlayChange,
   selectedLessonIdx,
   onSelectLessonIdx,
   completedLessons = [],
@@ -109,7 +112,8 @@ export function LessonsPage({
             const worldTotal = world ? world.questions.length : 5;
 
             const savedPhaseIdx = typeof saved?.phaseIdx === 'number' ? saved.phaseIdx : 0;
-            const inProgress = !done && (savedPhaseIdx > 0 || saved?.checkpointPick || Object.keys(saved?.assessAnswers || {}).length > 0);
+            const summary = getLessonPhaseSummary(fullLesson, saved, { legacyCompleted: done });
+            const inProgress = !done && summary.hasStarted;
             const retention = evaluateLessonRetention(saved?.completedAt, saved?.retainedAt);
 
             let checkScore = null;
@@ -125,6 +129,16 @@ export function LessonsPage({
               }).length;
             }
             const perf = checkScore !== null ? evaluateLessonPerformance(checkScore, fullLesson.assess.length, 0) : null;
+            const badgeTone = done ? 'success' : summary.skippedCount > 0 || inProgress || isNext ? 'accent' : 'neutral';
+            const badgeLabel = done
+              ? 'Completed'
+              : inProgress
+              ? summary.skippedCount > 0
+                ? `${summary.completedCount}/6 · ${summary.skippedCount} Skipped`
+                : `In Progress (${summary.completedCount}/6)`
+              : isNext
+              ? 'Recommended Next'
+              : topicMeta.phase;
 
             return (
               <Card
@@ -139,9 +153,7 @@ export function LessonsPage({
 
                 <div className="ds-lesson-body">
                   <div className="ds-card-eyebrow-row">
-                    <Badge tone={done ? 'success' : inProgress || isNext ? 'accent' : 'neutral'}>
-                      {done ? 'Completed' : inProgress ? `Phase ${savedPhaseIdx + 1}/6` : isNext ? 'Recommended Next' : topicMeta.phase}
-                    </Badge>
+                    <Badge tone={badgeTone}>{badgeLabel}</Badge>
                     <span className="ds-muted-meta">{fullLesson.estimatedTime.split(' (')[0]}</span>
                   </div>
 
@@ -150,9 +162,9 @@ export function LessonsPage({
 
                   <div className="ds-lesson-meta-rows">
                     <ProgressBar
-                      value={done ? 6 : Math.max(inProgress ? savedPhaseIdx + 1 : 0, 0)}
+                      value={done ? 6 : summary.completedCount}
                       max={6}
-                      label={done ? '6 / 6 phases complete' : inProgress ? `Resume at Phase ${savedPhaseIdx + 1} (${fullLesson.phases[savedPhaseIdx]?.label})` : 'Not started yet'}
+                      label={done && !summary.hasAnyMeta ? '6 / 6 phases complete' : formatPhaseProgressLabel(summary, fullLesson, savedPhaseIdx)}
                       tone={done ? 'success' : 'brand'}
                       size="sm"
                     />
@@ -191,6 +203,9 @@ export function LessonsPage({
       lesson={lesson}
       hero={hero}
       soundEnabled={soundEnabled}
+      sceneAutoPlay={sceneAutoPlay}
+      onSceneAutoPlayChange={onSceneAutoPlayChange}
+      isLessonMarkedComplete={completedLessons.includes(lesson.id)}
       savedState={lessonStates[lesson.id] || null}
       onSaveState={(nextState) => onSaveLessonState?.(lesson.id, nextState)}
       onBackToLessons={() => onSelectLessonIdx(null)}

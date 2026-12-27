@@ -8,6 +8,7 @@ import { Card } from '../components/ui/Card';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Icon } from '../components/Icons';
+import { formatPhaseProgressLabel, getLessonPhaseSummary } from '../utils/lessonProgress';
 
 function formatShortDate(iso) {
   if (!iso) return '';
@@ -46,7 +47,10 @@ export function DashboardPage({
   const currentLessonFull = ALL_LESSONS[currentIdx];
   const currentSaved = lessonStates[currentTopic.id] || {};
   const currentPhase = typeof currentSaved?.phaseIdx === 'number' ? currentSaved.phaseIdx : 0;
-  const hasStartedCurrent = currentPhase > 0 || Boolean(currentSaved?.checkpointPick);
+  const currentSummary = getLessonPhaseSummary(currentLessonFull, currentSaved, {
+    legacyCompleted: completedLessons.includes(currentTopic.id),
+  });
+  const hasStartedCurrent = currentSummary.hasStarted;
   const allLessonsDone = completedLessons.length >= totalLessons;
   const currentWorld = PRACTICE_WORLDS.find((w) => w.topicId === currentTopic.id);
   const currentWorldSolved = currentWorld
@@ -210,16 +214,16 @@ export function DashboardPage({
           <h2 className="ds-card-title">{currentTopic.title}</h2>
           <p className="ds-card-desc">{currentTopic.summary}</p>
           <ProgressBar
-            value={completedLessons.includes(currentTopic.id) ? 6 : hasStartedCurrent ? currentPhase + 1 : 0}
+            value={completedLessons.includes(currentTopic.id) ? 6 : currentSummary.completedCount}
             max={6}
             label={
               completedLessons.includes(currentTopic.id)
                 ? `Completed · Topic practice ${currentWorldSolved}/${currentWorldTotal}`
                 : hasStartedCurrent
-                ? `In progress: Phase ${currentPhase + 1} of 6`
+                ? formatPhaseProgressLabel(currentSummary, currentLessonFull, currentPhase)
                 : `Topic practice (${currentWorldSolved}/${currentWorldTotal})`
             }
-            tone="brand"
+            tone={completedLessons.includes(currentTopic.id) ? 'success' : 'brand'}
             size="sm"
           />
           <div className="ds-card-footer">

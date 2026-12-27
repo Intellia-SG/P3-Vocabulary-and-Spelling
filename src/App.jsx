@@ -29,6 +29,7 @@ import {
   saveProgress,
 } from './utils/storage';
 import { playSound, stopNarration } from './utils/sound';
+import { getLessonPhaseSummary } from './utils/lessonProgress';
 
 function stageFromHash() {
   if (typeof window === 'undefined') return null;
@@ -51,6 +52,7 @@ export default function App() {
   const [hero, setHero] = useState(initial.hero || 'leo');
   const [maxStageIndex, setMaxStageIndex] = useState(initial.maxStageIndex || 0);
   const [soundEnabled, setSoundEnabled] = useState(initial.soundEnabled);
+  const [sceneAutoPlay, setSceneAutoPlay] = useState(Boolean(initial.sceneAutoPlay));
   const [completedLessons, setCompletedLessons] = useState(initial.completedLessons);
   const [solvedPracticeIds, setSolvedPracticeIds] = useState(initial.solvedPracticeIds);
   const [bestScore, setBestScore] = useState(initial.bestScore);
@@ -102,6 +104,7 @@ export default function App() {
       solvedPracticeIds,
       bestScore,
       soundEnabled,
+      sceneAutoPlay,
       writingDraft,
       writingChecklist,
       examProgress: {
@@ -129,6 +132,7 @@ export default function App() {
     solvedPracticeIds,
     bestScore,
     soundEnabled,
+    sceneAutoPlay,
     writingDraft,
     writingChecklist,
     examStarted,
@@ -339,6 +343,7 @@ export default function App() {
     setCompletedLessons(cleared.completedLessons);
     setSolvedPracticeIds(cleared.solvedPracticeIds);
     setBestScore(null);
+    setSceneAutoPlay(false);
     setWritingDraft('');
     setWritingChecklist([]);
     setRecentActivity([]);
@@ -366,10 +371,16 @@ export default function App() {
 
   const result = lastResult || scoreAssessment(ASSESSMENT_ITEMS, quizAnswers);
   const focusedLesson = stage === 'lessons' && selectedLessonIdx !== null ? ALL_LESSONS[selectedLessonIdx] || null : null;
+  const focusedSummary = focusedLesson
+    ? getLessonPhaseSummary(focusedLesson, lessonStates[focusedLesson.id] || null, {
+        legacyCompleted: completedLessons.includes(focusedLesson.id),
+      })
+    : null;
   const lessonFocus = focusedLesson
     ? {
         lesson: focusedLesson,
         phaseIdx: lessonStates[focusedLesson.id]?.phaseIdx || 0,
+        phaseStatuses: focusedSummary?.statuses || {},
         onExit: () => {
           stopNarration();
           playSound('tap', soundEnabled);
@@ -432,6 +443,8 @@ export default function App() {
           <LessonsPage
             hero={hero}
             soundEnabled={soundEnabled}
+            sceneAutoPlay={sceneAutoPlay}
+            onSceneAutoPlayChange={setSceneAutoPlay}
             selectedLessonIdx={selectedLessonIdx}
             onSelectLessonIdx={setSelectedLessonIdx}
             completedLessons={completedLessons}
