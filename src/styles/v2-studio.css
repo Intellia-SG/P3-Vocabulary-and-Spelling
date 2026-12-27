@@ -40,8 +40,8 @@
   --v2-muted: #605982;
 
   /* V2 Typography */
-  --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Fredoka', system-ui, -apple-system, sans-serif;
   --font-body: 'Andika', system-ui, -apple-system, sans-serif;
 
   /* V2 Elevation */

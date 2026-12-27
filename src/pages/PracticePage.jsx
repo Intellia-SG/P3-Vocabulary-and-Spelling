@@ -236,7 +236,7 @@ export function PracticePage({
             <Icon name="back" size={16} />
             <span>All Sets</span>
           </button>
-          <span style={{ fontFamily: 'Nunito, sans-serif', fontWeight: 800, fontSize: 19, color: 'var(--text)' }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 19, color: 'var(--text)' }}>
             Set {String(world.number).padStart(2, '0')} · {world.title}
           </span>
         </div>
