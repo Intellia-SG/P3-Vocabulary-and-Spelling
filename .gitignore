@@ -26,6 +26,19 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Temporary testing, screenshot & generated audit artifacts
+docs/audit-screenshots/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+*.bak
+*.tmp
+*.orig
+*-report.json
+qa-report.json
+
 # Reference notes
 \# Number Bonds Audio & Narration Pipeline.txt
 *Number Bonds Audio & Narration Pipeline.txt
